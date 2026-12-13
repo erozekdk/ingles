@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2027">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Inglés EOI">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Inglés EOI · A1 a C2</title>
+<style>
+:root{--z:19px}
+html{font-size:var(--z)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;background:var(--bg);color:var(--tx)}
+body.claro{--bg:#f3efe6;--panel:#fff;--panel2:#ebe6da;--tx:#14161a;--mut:#454b55;--bd:#bdb5a4;--acc:#1c3f94;--accTx:#fff;--ok:#9fe3aa;--okTx:#0b2e12;--mal:#ff9e9e;--malTx:#3a0000;--tuyo:#d46a00;--chip:#e3ddcf;--a1:#8a5a00;--a2:#0f6e6e;--b1:#2b7a3d;--b2:#1c3f94;--c1:#8a2b6d;--c2:#7a1f1f}
+body.oscuro{--bg:#111418;--panel:#1b2027;--panel2:#232a33;--tx:#eef1f5;--mut:#b9c1cc;--bd:#3a4452;--acc:#8fb4ff;--accTx:#0b1220;--ok:#1f6e33;--okTx:#fff;--mal:#8f1d1d;--malTx:#fff;--tuyo:#ffa23a;--chip:#2a323d;--a1:#f0c24b;--a2:#5fd3d0;--b1:#5cc074;--b2:#8fb4ff;--c1:#e28bc8;--c2:#ff9a8a}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:2px solid var(--bd);padding:.45rem .8rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+header h1{font-size:1.05rem;margin:0 .5rem 0 0;cursor:pointer}
+select,button,textarea,input{font:inherit;color:var(--tx)}
+select,input[type=text]{background:var(--panel2);border:2px solid var(--bd);border-radius:.4rem;padding:.25rem .45rem}
+button{background:var(--panel2);border:2px solid var(--bd);border-radius:.45rem;padding:.3rem .75rem;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:disabled{opacity:.55;cursor:default}
+.ops button:disabled,.opsq button:disabled{opacity:1;color:var(--mut)}
+.ops button.ok:disabled,.opsq button.ok:disabled{color:var(--okTx)}.ops button.mal:disabled,.opsq button.mal:disabled{color:var(--malTx)}.ops button.tuyo:disabled,.opsq button.tuyo:disabled{color:var(--tx)}
+button.pri{background:var(--acc);color:var(--accTx);border-color:var(--acc);font-weight:700}
+button.act{outline:3px solid var(--acc)}
+button.rec{background:#b3261e;color:#fff;border-color:#b3261e}
+.grp{display:flex;gap:.3rem;align-items:center;flex-wrap:wrap}
+#efic{margin-left:auto;font-weight:700;background:var(--panel2);padding:.25rem .6rem;border-radius:.4rem;border:2px solid var(--bd);font-size:.9rem}
+main{max-width:1050px;margin:0 auto;padding:1rem}
+.card{background:var(--panel);border:2px solid var(--bd);border-radius:.7rem;padding:1rem 1.2rem;margin-bottom:1rem}
+.meta{color:var(--mut);font-size:.85rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:space-between}
+h2{font-size:1.3rem;margin:.3rem 0 .6rem}h3{font-size:1.1rem;margin:.8rem 0 .3rem}
+.q{font-size:1.25rem;font-weight:600;margin:.5rem 0}
+.en{font-size:1.25rem}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.45rem;margin:.6rem 0}
+.ops button{text-align:left}
+.ops button.ok,.opsq button.ok{background:var(--ok);color:var(--okTx);border-color:var(--ok)}
+.ops button.mal,.opsq button.mal{background:var(--mal);color:var(--malTx);border-color:var(--mal)}
+.ops button.tuyo,.opsq button.tuyo{border:3px dashed var(--tuyo)}
+.opsq{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0 .8rem}
+.opsq button.sel{outline:3px solid var(--acc)}
+.fb{border-radius:.6rem;padding:.7rem 1rem;margin:.6rem 0;border:2px solid var(--bd);background:var(--panel2)}
+.fb.bien{border-color:#2f9e44}.fb.malo{border-color:#d9480f}
+.botones{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0;align-items:center}
+.modgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.6rem}
+.mod{border:2px solid var(--bd);border-radius:.6rem;padding:.6rem .8rem;background:var(--panel2);cursor:pointer}
+.mod:hover{border-color:var(--acc)}
+.mod b{display:block}.mod small{color:var(--mut)}
+.niv{display:inline-block;font-weight:800;padding:0 .45rem;border-radius:.3rem;color:var(--panel);font-size:.85rem}
+.niv.A1{background:var(--a1)}.niv.A2{background:var(--a2)}.niv.C2{background:var(--c2)}.niv.B1{background:var(--b1)}.niv.B2{background:var(--b2)}.niv.C1{background:var(--c1)}.niv.TEST,.niv.EXAM{background:var(--mut)}
+textarea{width:100%;box-sizing:border-box;min-height:7rem;background:var(--panel2);border:2px solid var(--bd);border-radius:.4rem;padding:.5rem}
+input[type=text].gap{min-width:12rem}
+.texto{background:var(--panel2);border-radius:.5rem;padding:.8rem 1rem;white-space:pre-wrap;font-size:1.1rem;line-height:1.65}
+.w{padding:0 .1em;border-radius:.2rem}
+.w.ok{background:var(--ok);color:var(--okTx)}.w.mal{background:var(--mal);color:var(--malTx)}.w.extra{text-decoration:line-through;border:2px dashed var(--tuyo)}
+.leyenda{font-size:.85rem;color:var(--mut)}
+.linea{display:flex;gap:.5rem;align-items:baseline;margin:.25rem 0}
+.linea .quien{font-weight:700;min-width:5.5rem;color:var(--mut)}
+.linea.sonando{background:var(--chip);border-radius:.3rem}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:.35rem .5rem;text-align:left}th{background:var(--panel2)}
+.barra{height:1rem;background:var(--panel2);border-radius:.3rem;overflow:hidden;border:1px solid var(--bd);min-width:6rem}.barra>i{display:block;height:100%;background:var(--acc)}
+.aviso{font-size:.85rem;background:var(--chip);border-radius:.4rem;padding:.3rem .6rem;margin:.4rem 0}
+.temp{font-size:2rem;font-weight:800}
+.oculto{display:none}
+label.chk{display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0;cursor:pointer}
+label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
+.big{font-size:1.6rem;font-weight:800}
+</style>
+<link rel="stylesheet" href="estilo_pro.css">
+</head>
+<body class="claro">
+<header>
+ <h1 id="logo">🇬🇧 Inglés EOI</h1>
+ <select id="selPerfil" title="Perfil"></select>
+ <div class="grp">
+  <button id="bInicio">🏠 Inicio</button>
+  <button id="bVocab">🔁 Vocabulario</button>
+  <button id="bProg">📊 Progreso</button>
+ </div>
+ <div class="grp">
+  <button id="bTema" title="Tema claro / oscuro">🌓</button>
+  <button id="bZmenos" title="Reducir texto">🔍−</button>
+  <button id="bZmas" title="Ampliar texto">🔍+</button>
+ </div>
+ <div id="efic"></div>
+</header>
+<main id="vista"></main>
+
+<script>
+/* ===================== DATOS: registro de módulos ===================== */
+const MODULOS=[];
+function MODULO(m){ MODULOS.push(m); }
+/* Voces (alias → voz neuronal de Microsoft usada por generar_audios.py) */
+const VOCES={gbF:'Sonia (británica)',gbM:'Ryan (británico)',gbF2:'Libby (británica)',gbM2:'Thomas (británico)',usF:'Jenny (americana)',usM:'Guy (americano)',ieF:'Emily (irlandesa)',ieM:'Connor (irlandés)',auF:'Natasha (australiana)',auM:'William (australiano)',esF:'Elvira (española)',esM:'Álvaro (español)'};
+const DESTREZAS={gramatica:'Gramática y uso',vocab:'Vocabulario',lectura:'Comprensión lectora',escucha:'Comprensión oral',escritura:'Producción escrita',oral:'Producción oral',mediacion:'Mediación',prueba:'Prueba de nivel',muestra:'Muestra de formatos',examen:'Simulacro de examen EOI'};
+</script>
+<script src="datos/_lista.js"></script>
+<script src="vocab_core.js"></script>
+<script src="vocab_ui.js"></script><script src="sincro.js"></script><script src="movil.js"></script>
+<script>
+/* ===================== ESTADO Y PERFILES ===================== */
+const LS='inglesEOI_v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function nuevoPerfil(){ return {creado:Date.now(),prueba:null,stats:{tot:{ok:0,n:0},des:{},dias:{},rec:[]},srs:{},hechos:{}}; }
+function cargar(){ try{ const s=JSON.parse(localStorage.getItem(LS)); if(s&&s.perfiles) return s; }catch(e){} return {perfiles:{'Antonio':nuevoPerfil()},actual:'Antonio',aj:{tema:'claro',zoom:19,vel:1}}; }
+let DB=cargar();
+function guardar(){ try{ localStorage.setItem(LS,JSON.stringify(DB)); }catch(e){} }
+const P=()=>DB.perfiles[DB.actual];
+function hoy(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+const pct=o=>o&&o.n?Math.round(100*o.ok/o.n):0;
+function registrar(ok,des){
+  const s=P().stats, inc=o=>{o.n++; if(ok)o.ok++;};
+  inc(s.tot); inc(s.des[des]=s.des[des]||{ok:0,n:0}); inc(s.dias[hoy()]=s.dias[hoy()]||{ok:0,n:0});
+  s.rec.push(ok?1:0); if(s.rec.length>300) s.rec=s.rec.slice(-300);
+  if(run && run.prueba && run.item && run.item.lvl){ const k=des+'|'+run.item.lvl; const r=run.resPrueba[k]=run.resPrueba[k]||{ok:0,n:0}; inc(r); }
+  guardar(); cabecera();
+}
+function cabecera(){
+  const s=P().stats, r=s.rec.slice(-50);
+  $('#efic').innerHTML=`Eficacia: ${pct(s.tot)}% <small>(${s.tot.n})</small> · Últimas 50: ${pct({ok:r.filter(x=>x).length,n:r.length})}%`;
+}
+function aplicarAjustes(){ document.body.className=(DB.aj.tema==='oscuro'?'oscuro':'claro')+(DB.aj.quieto?' quieto':''); document.documentElement.style.setProperty('--z',DB.aj.zoom+'px'); }
+function llenarPerfiles(){
+  const s=$('#selPerfil'); s.innerHTML=Object.keys(DB.perfiles).map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__nuevo">➕ Nuevo perfil…</option>'; s.value=DB.actual;
+}
+
+/* ===================== AUDIO ===================== */
+const faltan=new Set(); let audioActual=null, vozAviso=false;
+function lineaId(base,i){ return base+'_'+String(i+1).padStart(2,'0'); }
+function vozNavegador(alias){
+  const vs=speechSynthesis.getVoices(); const lang=({gb:'en-GB',us:'en-US',ie:'en-IE',au:'en-AU',es:'es-ES'})[String(alias).slice(0,2)]||'en-GB';
+  const fem=/F/.test(alias);
+  const cand=vs.filter(v=>v.lang&&v.lang.replace('_','-').startsWith(lang));
+  const pool=cand.length?cand:vs.filter(v=>v.lang&&v.lang.slice(0,2).toLowerCase()===lang.slice(0,2));
+  const nat=pool.filter(v=>/natural|online|neural|premium|enhanced/i.test(v.name));
+  const p2=nat.length?nat:pool;
+  const g=p2.filter(v=>fem? /female|woman|sonia|libby|jenny|aria|emily|natasha|samantha|susan|hazel|kate|serena|elvira|helena|laura|lucia|monica|paulina/i.test(v.name) : /male|man|ryan|thomas|guy|connor|william|daniel|george|arthur/i.test(v.name) && !/female/i.test(v.name));
+  return (g[0]||p2[0]||null);
+}
+function hablarNavegador(text,alias,rate){
+  return new Promise(res=>{
+    if(!('speechSynthesis' in window)){ res(); return; }
+    const u=new SpeechSynthesisUtterance(text); const v=vozNavegador(alias); if(v){u.voice=v;u.lang=v.lang;} else u.lang=String(alias).startsWith('es')?'es-ES':'en-GB';
+    u.rate=rate||1; u.onend=res; u.onerror=res; speechSynthesis.speak(u);
+    if(!vozAviso){ vozAviso=true; const a=$('#avisoVoz'); if(a) a.classList.remove('oculto'); }
+  });
+}
+function reproducir(id,text,alias){
+  pararAudio();
+  const rate=DB.aj.vel||1;
+  return new Promise(res=>{
+    if(faltan.has(id)){ hablarNavegador(text,alias,rate).then(res); return; }
+    const a=new Audio('audios/'+id+'.mp3'); audioActual=a; a.playbackRate=rate; a.preservesPitch=true;
+    a.onended=()=>res();
+    a.onerror=()=>{ faltan.add(id); if(audioActual===a) hablarNavegador(text,alias,rate).then(res); else res(); };
+    a.play().catch(()=>{ faltan.add(id); hablarNavegador(text,alias,rate).then(res); });
+  });
+}
+function pararAudio(){ if(audioActual){ audioActual.onended=null; audioActual.onerror=null; audioActual.pause(); audioActual=null; } if('speechSynthesis' in window) speechSynthesis.cancel(); }
+let tocandoLista=0;
+async function reproducirLista(lineas,base,onLinea){
+  const yo=++tocandoLista;
+  for(let i=0;i<lineas.length;i++){
+    if(yo!==tocandoLista) return;
+    onLinea&&onLinea(i);
+    await reproducir(lineaId(base,i),lineas[i][1],lineas[i][0]);
+    await new Promise(r=>setTimeout(r,350));
+  }
+  if(yo===tocandoLista) onLinea&&onLinea(-1);
+}
+function selVel(){ return `<label class="leyenda">Velocidad <select class="vel">${[0.75,0.85,1,1.15].map(v=>`<option value="${v}" ${v==(DB.aj.vel||1)?'selected':''}>${v===1?'normal':v+'×'}</option>`).join('')}</select></label>`; }
+function enlazarVel(){ document.querySelectorAll('.vel').forEach(s=>s.onchange=()=>{ DB.aj.vel=+s.value; guardar(); if(audioActual) audioActual.playbackRate=DB.aj.vel; }); }
+const avisoVoz=`<div id="avisoVoz" class="aviso oculto">🔈 Este audio suena con la voz del navegador porque aún no se han generado los audios realistas. Ejecuta <b>generar_audios.py</b> (mira «Cómo generar los audios» en Inicio).</div>`;
+
+/* ===================== MICRÓFONO ===================== */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let grab=null;
+async function grabar(btn, onFin){
+  if(grab){ grab.stop(); return; }
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const rec=new MediaRecorder(st), ch=[];
+    rec.ondataavailable=e=>ch.push(e.data);
+    rec.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); grab=null; btn.classList.remove('rec'); btn.textContent='🎙️ Grabarme';
+      onFin(URL.createObjectURL(new Blob(ch,{type:rec.mimeType||'audio/webm'}))); };
+    rec.start(); grab=rec; btn.classList.add('rec'); btn.textContent='⏹ Parar grabación';
+  }catch(e){ alert('No se puede usar el micrófono: '+e.message+'\nUsa Chrome o Edge y permite el micrófono.'); }
+}
+function reconocer(onTexto,onError){
+  if(!SR){ onError('Tu navegador no tiene reconocimiento de voz. Usa Chrome o Edge.'); return; }
+  const r=new SR(); r.lang='en-GB'; r.interimResults=false; r.maxAlternatives=1;
+  r.onresult=e=>onTexto(e.results[0][0].transcript);
+  r.onerror=e=>onError('Error de reconocimiento: '+e.error);
+  r.start(); return r;
+}
+
+/* ===================== COMPARAR TEXTOS (dictado y voz) ===================== */
+const expandir=s=>s.replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'m\b/g,' am').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/'d\b/g,' would');
+const normW=s=>expandir(s.toLowerCase().replace(/[’‘]/g,"'")).replace(/[^a-z0-9'\s-]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
+function comparar(objetivo,usuario){
+  const a=normW(objetivo), b=normW(usuario);
+  const m=a.length, n=b.length, L=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--) for(let j=n-1;j>=0;j--) L[i][j]= a[i]===b[j] ? L[i+1][j+1]+1 : Math.max(L[i+1][j],L[i][j+1]);
+  const out=[]; let i=0,j=0;
+  while(i<m&&j<n){ if(a[i]===b[j]){ out.push({w:a[i],c:'ok'}); i++; j++; } else if(L[i+1][j]>=L[i][j+1]){ out.push({w:a[i],c:'mal'}); i++; } else { out.push({w:b[j],c:'extra'}); j++; } }
+  while(i<m){ out.push({w:a[i++],c:'mal'}); } while(j<n){ out.push({w:b[j++],c:'extra'}); }
+  const ok=out.filter(x=>x.c==='ok').length;
+  return {html:out.map(x=>`<span class="w ${x.c}">${esc(x.w)}</span>`).join(' '), pct: m?Math.round(100*ok/m):0};
+}
+const leyendaDiff=`<div class="leyenda"><span class="w ok">verde</span> = bien · <span class="w mal">rojo</span> = te faltó o la escribiste mal · <span class="w extra">tachado</span> = sobra</div>`;
+
+/* ===================== NAVEGACIÓN ===================== */
+let run=null;
+const vista=()=>$('#vista');
+function irInicio(){
+  pararAudio(); run=null;
+  const p=P(), niveles=['TEST','A1','A2','B1','B2','C1','C2','EXAM'];
+  let h=`<div class="card"><h2>Hola, ${esc(DB.actual)} 👋</h2>`;
+  if(!p.prueba) h+=`<p>Empieza por la <b>prueba de nivel</b>: mide cada destreza por separado y te dice por dónde empezar.</p>`;
+  else { const n=p.prueba.niveles; h+=`<p><b>Tu nivel estimado</b> (prueba del ${esc(p.prueba.fecha)}): `+Object.entries(n).map(([k,v])=>`${esc(DESTREZAS[k]||k)}: <b>${esc(v)}</b>`).join(' · ')+`</p>`; }
+  const pend=tarjetasPendientes().length;
+  h+=`<div class="botones"><button class="pri" id="bRepaso">🔁 Repasar vocabulario (${pend} pendientes)</button></div></div>`;
+  niveles.forEach(nv=>{
+    const ms=MODULOS.filter(m=> nv==='EXAM'? m.examen : (m.nivel===nv && !m.examen)); if(!ms.length) return;
+    h+=`<div class="card"><h2><span class="niv ${nv}">${nv==='TEST'?'PRUEBA':nv==='EXAM'?'EXAMEN':nv}</span> ${nv==='TEST'?'Empieza aquí':nv==='EXAM'?'Simulacros de examen EOI':'Nivel '+nv}</h2><div class="modgrid">`;
+    ms.forEach(m=>{ const st=progresoModulo(m); h+=`<div class="mod" data-mod="${esc(m.id)}"><b>${esc(m.titulo)}</b><small>${esc(DESTREZAS[m.destreza]||m.destreza)} · ${m.items.length} ejercicios${st?` · ${st}`:''}</small></div>`; });
+    h+='</div></div>';
+  });
+  h+=`<div class="card"><h3>🔈 Cómo generar los audios con voz realista</h3>
+   <p>En Windows: doble clic en <b>GENERAR_AUDIOS.bat</b>. Instala lo necesario y crea los MP3 en la carpeta <b>audios</b> (solo los que falten). Hace falta tener Python instalado e internet.</p>
+   <p class="leyenda">A mano: <code>pip install edge-tts</code> y luego <code>python generar_audios.py</code>.</p>
+   <h3>🎙️ Para que funcione el micrófono</h3>
+   <p>Abre la app con <b>ABRIR_APP.bat</b> (en vez de doble clic en index.html) y usa Chrome o Edge. Así el navegador permite grabarte y el reconocimiento de voz.</p>
+   <p class="leyenda">Mientras no estén, la app usa la voz del navegador. En Edge esa voz ya es bastante natural; en Chrome suena más robótica.</p></div>`;
+  vista().innerHTML=h;
+  document.querySelectorAll('[data-mod]').forEach(d=>d.onclick=()=>{ const m=MODULOS.find(x=>x.id===d.dataset.mod); if(m&&m.examen) abrirExamen(m); else abrirModulo(d.dataset.mod); });
+  $('#bRepaso').onclick=verRepaso;
+}
+function progresoModulo(m){ const h=P().hechos[m.id]; if(m.examen){ const ex=(P().examenes||[]).filter(e=>e.id===m.id); if(!ex.length) return ''; const u=ex[ex.length-1]; return `último: ${u.apto?'APTO':'NO APTO'} (${u.media}%)`; } return h?`hecho ${h.veces}× · ${h.pct}%`:''; }
+
+/* ===================== EJECUTOR DE MÓDULOS ===================== */
+function abrirModulo(id){
+  const m=MODULOS.find(x=>x.id===id); if(!m) return;
+  pararAudio();
+  run={m, i:0, ok:0, n:0, prueba:!!m.prueba, resPrueba:{}, item:null};
+  if(m.intro){ vista().innerHTML=`<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${m.items.length} ejercicios</span></div>${m.intro}<div class="botones"><button class="pri" id="bEmp">Empezar ▶</button></div></div>`; $('#bEmp').onclick=mostrarItem; }
+  else mostrarItem();
+}
+function marco(cuerpo){
+  const m=run.m;
+  return `<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${run.i+1} de ${m.items.length}</span></div>${avisoVoz}${cuerpo}
+  <div class="botones" id="pie"></div><div class="botones" style="margin-top:.8rem"><button id="bSalir">✖ Salir del módulo</button></div></div>`;
+}
+function pie(html){ $('#pie').innerHTML=html; }
+function siguienteBtn(){ pie(`<button class="pri" id="bSig">Siguiente ▶</button>`); $('#bSig').onclick=()=>{ run.i++; mostrarItem(); }; $('#bSig').focus(); }
+function mostrarItem(){
+  pararAudio();
+  const m=run.m;
+  if(run.i>=m.items.length) return finModulo();
+  const it=run.item=barajar(m.items[run.i]);
+  const des=it.des||m.destreza;
+  const R=RENDER[it.t]; if(!R){ run.i++; return mostrarItem(); }
+  vista().innerHTML=marco(R.html(it,des));
+  $('#bSalir').onclick=irInicio;
+  if(vozAviso){ const a=$('#avisoVoz'); if(a) a.classList.remove('oculto'); }
+  R.bind(it,des);
+  enlazarVel();
+}
+/* Baraja las opciones para que la respuesta correcta no esté siempre en el mismo sitio */
+function barajarQ(q){ const idx=q.ops.map((_,i)=>i); shuffle(idx); return {...q, ops:idx.map(i=>q.ops[i]), ok:idx.indexOf(q.ok)}; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function barajar(it){ if(it.t==='mc') return barajarQ(it); if(it.qs) return {...it, qs:it.qs.map(barajarQ)}; return it; }
+function contar(ok){ run.n++; if(ok) run.ok++; }
+
+/* ---------- Tipos de ejercicio ---------- */
+const RENDER={};
+// Opción múltiple
+RENDER.mc={
+  html:(it)=>`${it.ctx?`<div class="texto">${esc(it.ctx)}</div>`:''}<div class="q">${esc(it.q)}</div><div class="ops">${it.ops.map((o,i)=>`<button data-op="${i}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`,
+  bind:(it,des)=>{ document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.op, ok=i===it.ok; registrar(ok,des); contar(ok);
+    document.querySelectorAll('[data-op]').forEach(x=>{ x.disabled=true; if(+x.dataset.op===it.ok) x.classList.add(ok?'ok':'mal'); });
+    if(!ok) b.classList.add('tuyo');
+    $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✅ ¡Correcto!':'❌ No. La correcta era «'+esc(it.ops[it.ok])+'» (en rojo).'}</b>${it.exp?'<br>'+esc(it.exp):''}</div>`;
+    siguienteBtn(); }); }
+};
+// Hueco para escribir
+const normG=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
+RENDER.gap={
+  html:(it)=>`<div class="q">${esc(it.q).replace('___','<input type="text" class="gap" id="gIn" autocomplete="off" autocapitalize="off" spellcheck="false">')}</div>${it.pista?`<div class="leyenda">Pista: ${esc(it.pista)}</div>`:''}<div id="fb"></div>`,
+  bind:(it,des)=>{ pie(`<button class="pri" id="bComp">Comprobar</button>`); const f=()=>{
+      const v=normG($('#gIn').value); if(!v) return; const ok=it.a.map(normG).includes(v); registrar(ok,des); contar(ok);
+      $('#gIn').disabled=true; $('#gIn').style.background=ok?'var(--ok)':'var(--mal)'; $('#gIn').style.color=ok?'var(--okTx)':'var(--malTx)';
+      $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✅ ¡Correcto!':'❌ No. La respuesta era: «'+esc(it.a[0])+'»'}</b>${it.a.length>1?`<br><span class="leyenda">También vale: ${esc(it.a.slice(1).join(' / '))}</span>`:''}${it.exp?'<br>'+esc(it.exp):''}</div>`; siguienteBtn(); };
+    $('#bComp').onclick=f; $('#gIn').onkeydown=e=>{ if(e.key==='Enter') f(); }; $('#gIn').focus(); }
+};
+// Dictado
+RENDER.dict={
+  html:(it)=>`<div class="q">✍️ Dictado: escucha y escribe exactamente lo que oyes.</div><div class="botones"><button class="pri" id="bPlay">▶ Escuchar</button>${selVel()}<span class="leyenda">Puedes escucharlo todas las veces que quieras.</span></div><textarea id="tIn" placeholder="Escribe aquí lo que oyes…" spellcheck="false" autocapitalize="off"></textarea><div id="fb"></div>`,
+  bind:(it,des)=>{ $('#bPlay').onclick=()=>reproducir(it.id,it.text,it.v); pie(`<button class="pri" id="bComp">Comprobar</button>`);
+    $('#bComp').onclick=()=>{ const v=$('#tIn').value; if(!v.trim()) return; const c=comparar(it.text,v); const ok=c.pct>=85; registrar(ok,des); contar(ok);
+      $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✅':'❌'} Has acertado el ${c.pct}% de las palabras.</b><div class="texto" style="margin-top:.4rem">${c.html}</div>${leyendaDiff}<p><b>Frase original:</b> ${esc(it.text)}</p>${it.exp?`<p>${esc(it.exp)}</p>`:''}</div>`; siguienteBtn(); }; }
+};
+// Shadowing (eco)
+RENDER.shadow={
+  html:(it)=>`<div class="q">🗣️ Shadowing: escucha, repite imitando el ritmo y la entonación, y compárate.</div>
+   <div class="texto en" id="sTxt">${esc(it.text)}</div>${it.es?`<div class="leyenda">${esc(it.es)}</div>`:''}
+   <div class="botones"><button class="pri" id="bPlay">▶ Escuchar original</button>${selVel()}<button id="bRec">🎙️ Grabarme</button><button id="bMia" disabled>🔁 Oír mi grabación</button><button id="bAmbas" disabled>⇄ Original + la mía</button></div>
+   <div class="botones"><button id="bSR">🎯 Comprobar pronunciación (reconocimiento de voz)</button><label class="leyenda"><input type="checkbox" id="chkOcultar"> Ocultar el texto (más difícil)</label></div><div id="fb"></div>`,
+  bind:(it,des)=>{ let mia=null;
+    $('#bPlay').onclick=()=>reproducir(it.id,it.text,it.v);
+    $('#chkOcultar').onchange=e=>$('#sTxt').style.filter=e.target.checked?'blur(8px)':'';
+    $('#bRec').onclick=()=>grabar($('#bRec'),url=>{ mia=url; $('#bMia').disabled=false; $('#bAmbas').disabled=false; });
+    $('#bMia').onclick=()=>{ pararAudio(); const a=new Audio(mia); audioActual=a; a.play(); };
+    $('#bAmbas').onclick=async()=>{ await reproducir(it.id,it.text,it.v); await new Promise(r=>setTimeout(r,400)); const a=new Audio(mia); audioActual=a; a.play(); };
+    $('#bSR').onclick=()=>{ $('#bSR').textContent='🎤 Escuchando… di la frase'; reconocer(t=>{ $('#bSR').textContent='🎯 Comprobar pronunciación (reconocimiento de voz)'; const c=comparar(it.text,t);
+        $('#fb').innerHTML=`<div class="fb ${c.pct>=85?'bien':'malo'}"><b>El reconocedor ha entendido el ${c.pct}% de las palabras.</b><div class="texto" style="margin-top:.4rem">${c.html}</div><div class="leyenda">Ha entendido: «${esc(t)}». Las palabras en rojo son las que conviene practicar. Es una ayuda, no un juez: a veces falla con palabras sueltas.</div></div>`; },
+        e=>{ $('#bSR').textContent='🎯 Comprobar pronunciación (reconocimiento de voz)'; $('#fb').innerHTML=`<div class="fb malo">${esc(e)}</div>`; }); };
+    pie(`<span class="leyenda">¿Qué tal te ha salido?</span><button id="bBien">👍 Bien</button><button id="bRep">🔁 Tengo que repetirla más</button>`);
+    $('#bBien').onclick=()=>{ registrar(true,des); contar(true); run.i++; mostrarItem(); };
+    $('#bRep').onclick=()=>{ registrar(false,des); contar(false); run.i++; mostrarItem(); }; }
+};
+// Preguntas sobre un texto o un audio
+function htmlPreguntas(qs){ return qs.map((q,k)=>`<div class="q" style="font-size:1.1rem">${k+1}. ${esc(q.q)}</div><div class="opsq" data-q="${k}">${q.ops.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="exp${k}"></div>`).join(''); }
+function enlazarPreguntas(qs,des,alTerminar){
+  const elegida={};
+  document.querySelectorAll('.opsq').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(g.dataset.hecho) return; g.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); elegida[g.dataset.q]=+b.dataset.i; }));
+  pie(`<button class="pri" id="bComp">Comprobar respuestas</button>`);
+  $('#bComp').onclick=()=>{
+    if(Object.keys(elegida).length<qs.length && !$('#bComp').dataset.aviso){ $('#bComp').dataset.aviso=1; $('#bComp').textContent='Faltan preguntas: pulsa otra vez para comprobar igualmente'; return; }
+    let bien=0;
+    qs.forEach((q,k)=>{ const g=document.querySelector(`.opsq[data-q="${k}"]`); g.dataset.hecho=1; const e=elegida[k]; const ok=e===q.ok; if(ok) bien++;
+      registrar(ok,des); contar(ok);
+      g.querySelectorAll('button').forEach(x=>{ x.disabled=true; if(+x.dataset.i===q.ok) x.classList.add(ok?'ok':'mal'); if(+x.dataset.i===e && !ok) x.classList.add('tuyo'); });
+      if(q.exp) $('#exp'+k).innerHTML=`<div class="leyenda">${ok?'✅':'❌'} ${esc(q.exp)}</div>`; });
+    alTerminar(bien); };
+}
+RENDER.listen={
+  html:(it)=>`<h2>🎧 ${esc(it.titulo)}</h2>${it.ctx?`<p>${esc(it.ctx)}</p>`:''}<div class="botones"><button class="pri" id="bPlay">▶ Escuchar</button><button id="bStop">⏹ Parar</button>${selVel()}</div>
+   <div class="leyenda">Lee primero las preguntas, escucha (puedes repetir) y responde. La transcripción aparece al comprobar.</div><div id="trans" class="oculto"></div>${htmlPreguntas(it.qs)}`,
+  bind:(it,des)=>{
+    const marcar=i=>document.querySelectorAll('#trans .linea').forEach((d,k)=>d.classList.toggle('sonando',k===i));
+    $('#bPlay').onclick=()=>reproducirLista(it.lines,it.id,marcar);
+    $('#bStop').onclick=()=>{ tocandoLista++; pararAudio(); };
+    $('#trans').innerHTML='<h3>Transcripción</h3>'+it.lines.map((l,i)=>`<div class="linea"><button data-l="${i}" title="Escuchar esta frase">▶</button><span class="quien">${esc(l[2]||'')}</span><span class="en">${esc(l[1])}</span></div>`).join('');
+    document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ tocandoLista++; const i=+b.dataset.l; marcar(i); reproducir(lineaId(it.id,i),it.lines[i][1],it.lines[i][0]); });
+    enlazarPreguntas(it.qs,des,()=>{ $('#trans').classList.remove('oculto'); siguienteBtn(); }); }
+};
+RENDER.read={
+  html:(it)=>`<h2>📖 ${esc(it.titulo)}</h2><div class="texto">${esc(it.texto)}</div>${htmlPreguntas(it.qs)}`,
+  bind:(it,des)=>enlazarPreguntas(it.qs,des,()=>siguienteBtn())
+};
+// Tarjetas de vocabulario (presentación; el repaso va aparte)
+RENDER.card={
+  html:(it)=>`<div class="leyenda">Palabra nueva · se añade a tu repaso de vocabulario</div><div class="big">${esc(it.en)}</div><div class="botones"><button id="bPlay">▶ Escuchar</button>${selVel()}</div><div id="rev" class="oculto"><p class="en"><b>${esc(it.es)}</b></p>${it.ex?`<div class="texto">${esc(it.ex)}</div>`:''}</div>`,
+  bind:(it)=>{ $('#bPlay').onclick=()=>reproducir(it.id,it.en+(it.ex?'. '+it.ex:''),it.v||'gbF'); pie(`<button class="pri" id="bVer">Ver significado</button>`);
+    $('#bVer').onclick=()=>{ $('#rev').classList.remove('oculto'); altaTarjeta(it); siguienteBtn(); }; }
+};
+// Escritura y mediación
+function promptCorreccion(it,txt,nivel){
+  return `Actúa como examinador de la Escuela Oficial de Idiomas (nivel ${nivel}). Corrige mi texto en inglés.
+Tarea: ${it.tarea}${it.fuente?`\nTexto fuente: ${it.fuente}`:''}
+Extensión pedida: ${it.palabras||'—'} palabras.
+
+Mi texto:
+"""
+${txt}
+"""
+
+Dame: 1) nota orientativa sobre 10 según los criterios de la EOI (cumplimiento de la tarea, organización, riqueza y corrección), 2) mis errores uno a uno con la corrección y la explicación en español, 3) una versión mejorada al nivel ${nivel}.`;
+}
+function htmlEscribir(it){ return `<h2>${it.t==='med'?'🔄 Mediación':'✍️ Escritura'}</h2><div class="texto">${esc(it.tarea)}</div>${it.fuente?`<h3>Texto fuente</h3><div class="texto">${esc(it.fuente)}</div>`:''}
+   <p class="leyenda">Extensión: ${esc(it.palabras||'')} palabras.</p><textarea id="tIn" placeholder="Escribe tu texto aquí…"></textarea><div class="leyenda" id="cuenta">0 palabras</div>
+   ${it.criterios?`<h3>Antes de entregar, comprueba:</h3>${it.criterios.map(c=>`<label class="chk"><input type="checkbox"> ${esc(c)}</label>`).join('')}`:''}
+   <div id="fb"></div>`; }
+function bindEscribir(it,des){
+  const k='borrador_'+run.m.id+'_'+run.i; const t=$('#tIn'); try{ t.value=localStorage.getItem(k)||''; }catch(e){}
+  const cnt=()=>{ const n=t.value.trim()?t.value.trim().split(/\s+/).length:0; $('#cuenta').textContent=n+' palabras'; try{ localStorage.setItem(k,t.value); }catch(e){} }; t.oninput=cnt; cnt();
+  pie(`<button class="pri" id="bCopy">📋 Copiar para corregir con Claude</button><button id="bModelo">👀 Ver respuesta modelo</button><button id="bSig2">Siguiente ▶</button>`);
+  $('#bCopy').onclick=()=>{ const txt=promptCorreccion(it,t.value,run.m.nivel); copiar(txt,$('#bCopy')); };
+  $('#bModelo').onclick=()=>{ $('#fb').innerHTML=`<div class="fb"><h3>Respuesta modelo</h3><div class="texto en">${esc(it.modelo||'')}</div></div>`; };
+  $('#bSig2').onclick=()=>{ if(t.value.trim()){ registrar(true,des); contar(true); } run.i++; mostrarItem(); };
+}
+RENDER.write={html:htmlEscribir,bind:bindEscribir};
+RENDER.med={html:htmlEscribir,bind:bindEscribir};
+function copiar(txt,btn){
+  const ok=()=>{ btn.textContent='✅ Copiado: pégalo en tu chat con Claude'; };
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok,()=>fallback()); else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); ok();}catch(e){} ta.remove(); }
+}
+// Oral
+RENDER.speak={
+  html:(it)=>`<h2>🗣️ ${it.tipo||'Producción oral'}</h2><div class="texto">${esc(it.tarea)}</div>${it.ayuda?`<h3>Ideas y expresiones útiles</h3><div class="texto en">${esc(it.ayuda)}</div>`:''}
+   <div class="botones"><button class="pri" id="bPrep">⏱ Preparación (${it.prep||60} s)</button><button id="bHabla">⏱ Habla (${it.habla||120} s)</button><span class="temp" id="reloj"></span></div>
+   <div class="botones"><button id="bRec">🎙️ Grabarme</button><button id="bMia" disabled>🔁 Oírme</button></div>
+   <p class="leyenda">Lo mejor: practica esta tarea conmigo por voz. Copia la tarea, pégala en el chat y yo hago de examinador o de compañero; al final te digo tus errores.</p><div id="fb"></div>`,
+  bind:(it,des)=>{ let tm=null, mia=null;
+    const reloj=s=>{ clearInterval(tm); let r=s; const f=()=>{ $('#reloj').textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0'); if(r--<=0){ clearInterval(tm); $('#reloj').textContent='⏰ ¡Tiempo!'; } }; f(); tm=setInterval(f,1000); };
+    $('#bPrep').onclick=()=>reloj(it.prep||60); $('#bHabla').onclick=()=>reloj(it.habla||120);
+    $('#bRec').onclick=()=>grabar($('#bRec'),url=>{ mia=url; $('#bMia').disabled=false; });
+    $('#bMia').onclick=()=>{ const a=new Audio(mia); audioActual=a; a.play(); };
+    pie(`<button class="pri" id="bCopy">📋 Copiar tarea para practicarla con Claude</button><button id="bSig2">Siguiente ▶</button>`);
+    $('#bCopy').onclick=()=>copiar(`Vamos a practicar la parte oral de la EOI, nivel ${run.m.nivel}. Haz de examinador${/diálogo|dialogue|coproducción/i.test(it.tipo||'')?' y de mi compañero de conversación':''}. Tarea: ${it.tarea}\nHabla solo en inglés durante la práctica; al terminar, dime en español mis errores principales y cómo decirlo mejor.`,$('#bCopy'));
+    $('#bSig2').onclick=()=>{ clearInterval(tm); registrar(true,des); contar(true); run.i++; mostrarItem(); }; }
+};
+// Autoevaluación (prueba de nivel)
+RENDER.cando={
+  html:(it)=>`<h2>🗣️ ${esc(it.titulo)}</h2><p>${esc(it.ctx||'')}</p>${it.items.map((c,i)=>`<label class="chk"><input type="checkbox" data-c="${i}"> ${esc(c[1])}</label>`).join('')}`,
+  bind:(it)=>{ pie(`<button class="pri" id="bOk">Guardar y seguir ▶</button>`);
+    $('#bOk').onclick=()=>{ document.querySelectorAll('[data-c]').forEach(c=>{ const lvl=it.items[+c.dataset.c][0]; const k='oral|'+lvl; const r=run.resPrueba[k]=run.resPrueba[k]||{ok:0,n:0}; r.n++; if(c.checked) r.ok++; }); run.i++; mostrarItem(); }; }
+};
+
+/* ===================== FIN DE MÓDULO Y PRUEBA ===================== */
+const ORDEN=['A1','A2','B1','B2','C1','C2'];
+function nivelDe(res,des){
+  const prob=ORDEN.filter(l=>res[des+'|'+l]&&res[des+'|'+l].n);
+  let nivel=prob.length?'inferior a '+prob[0]:'sin datos';
+  for(const l of prob){ const r=res[des+'|'+l]; if(r.ok/r.n>=0.6) nivel=l; else break; }
+  return nivel;
+}
+function finModulo(){
+  const m=run.m, p=P(); const porc=run.n?Math.round(100*run.ok/run.n):0;
+  const h=p.hechos[m.id]=p.hechos[m.id]||{veces:0,pct:0}; h.veces++; h.pct=porc; guardar();
+  let html=`<div class="card"><h2>🏁 Módulo terminado</h2><p class="big">${porc}% de aciertos</p>`;
+  if(m.prueba){
+    const des=['gramatica','vocab','lectura','escucha','oral'];
+    const niveles={}; des.forEach(d=>niveles[d]=nivelDe(run.resPrueba,d));
+    p.prueba={fecha:new Date().toLocaleDateString('es-ES'),niveles,detalle:run.resPrueba}; guardar();
+    html+=`<h3>Tu nivel estimado por destrezas</h3><table><tr><th>Destreza</th><th>Nivel</th><th>Detalle</th></tr>`+des.map(d=>`<tr><td>${esc(DESTREZAS[d])}</td><td><b>${esc(niveles[d])}</b></td><td class="leyenda">${ORDEN.map(l=>{ const r=run.resPrueba[d+'|'+l]; return r&&r.n?`${l}: ${pct(r)}%`:''; }).filter(Boolean).join(' · ')}</td></tr>`).join('')+`</table>
+     <p class="leyenda">Se considera alcanzado un nivel con al menos un 60% en él y en todos los anteriores. La parte oral es una autoevaluación: el nivel oral de verdad lo veremos conversando. Es una estimación orientativa, no un examen oficial.</p>
+     <p>👉 Empieza a trabajar en el nivel <b>siguiente</b> al que te haya salido en cada destreza, sobre todo en escucha y oral.</p>`;
+  }
+  html+=`<div class="botones"><button class="pri" id="bIni">🏠 Volver al inicio</button><button id="bOtra">↺ Repetir módulo</button></div></div>`;
+  vista().innerHTML=html; $('#bIni').onclick=irInicio; $('#bOtra').onclick=()=>abrirModulo(m.id);
+}
+
+/* ===================== SIMULACROS DE EXAMEN ===================== */
+const SECCIONES=[['lectura','Comprensión de textos escritos'],['escucha','Comprensión de textos orales'],['escritura','Producción y coproducción escrita'],['oral','Producción y coproducción oral'],['mediacion','Mediación']];
+let ex=null, exReloj=null;
+function abrirExamen(m){
+  pararAudio(); run=null; clearInterval(exReloj);
+  const orden=SECCIONES.map(x=>x[0]).filter(sc=>m.items.some(it=>it.sec===sc));
+  ex={m, secs:orden, si:-1, items:[], ii:0, res:{}, revisar:[], productivas:[], fin:0};
+  orden.forEach(sc=>ex.res[sc]={ok:0,n:0,notas:[]});
+  vista().innerHTML=`<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel}</span> ${esc(m.titulo)}</span><span>Simulacro</span></div>
+   <h2>📝 ${esc(m.titulo)}</h2>${m.intro||''}
+   <table><tr><th>Parte</th><th>Tiempo orientativo</th></tr>${orden.map(sc=>`<tr><td>${esc(SECCIONES.find(x=>x[0]===sc)[1])}</td><td>${(m.tiempos||{})[sc]||'—'} min</td></tr>`).join('')}</table>
+   <ul><li>No verás si aciertas hasta el final, como en el examen real.</li><li>Cada audio solo se puede escuchar <b>dos veces</b>.</li><li>Las partes de escritura, oral y mediación se puntúan al final: te ayudo yo, copiando tus textos al chat, o puedes autoevaluarte con la rúbrica.</li><li>Para aprobar (APTO) hace falta al menos un <b>50 % en cada parte</b>.</li></ul>
+   <div class="botones"><button class="pri" id="bEmpEx">Empezar el examen ▶</button><button id="bIni">Volver</button></div></div>`;
+  $('#bEmpEx').onclick=sigSeccion; $('#bIni').onclick=irInicio;
+}
+function sigSeccion(){
+  clearInterval(exReloj); pararAudio();
+  ex.si++; if(ex.si>=ex.secs.length) return evaluarProductivas();
+  const sc=ex.secs[ex.si]; ex.items=ex.m.items.filter(it=>it.sec===sc).map(barajar); ex.ii=0;
+  const min=(ex.m.tiempos||{})[sc]||0; ex.fin=Date.now()+min*60000;
+  vista().innerHTML=`<div class="card"><h2>Parte ${ex.si+1} de ${ex.secs.length}: ${esc(SECCIONES.find(x=>x[0]===sc)[1])}</h2><p>${ex.items.length} tarea(s). Tiempo orientativo: <b>${min} minutos</b>.</p><div class="botones"><button class="pri" id="bGo">Empezar esta parte ▶</button></div></div>`;
+  $('#bGo').onclick=()=>{ exReloj=setInterval(pintaReloj,1000); itemExamen(); };
+}
+function pintaReloj(){ const r=Math.max(0,Math.round((ex.fin-Date.now())/1000)); const el=$('#exReloj'); if(el){ el.textContent= r? `⏱ ${Math.floor(r/60)}:${String(r%60).padStart(2,'0')}` : '⏰ Tiempo agotado: termina cuanto antes'; } }
+function marcoEx(c){ const sc=ex.secs[ex.si]; return `<div class="card"><div class="meta"><span><span class="niv ${ex.m.nivel}">${ex.m.nivel}</span> ${esc(SECCIONES.find(x=>x[0]===sc)[1])} · tarea ${ex.ii+1} de ${ex.items.length}</span><span class="big" id="exReloj" style="font-size:1.1rem"></span></div>${avisoVoz}${c}<div class="botones" id="pie"></div><div class="botones" style="margin-top:.8rem"><button id="bAband">✖ Abandonar simulacro</button></div></div>`; }
+function itemExamen(){
+  pararAudio(); tocandoLista++;
+  if(ex.ii>=ex.items.length) return sigSeccion();
+  const it=ex.items[ex.ii], sc=ex.secs[ex.si];
+  let h='';
+  if(it.t==='read') h=`<h2>📖 ${esc(it.titulo)}</h2>${it.ctx?`<p>${esc(it.ctx)}</p>`:''}<div class="texto">${esc(it.texto)}</div>${htmlPreguntas(it.qs)}`;
+  else if(it.t==='listen') h=`<h2>🎧 ${esc(it.titulo)}</h2>${it.ctx?`<p>${esc(it.ctx)}</p>`:''}<div class="botones"><button class="pri" id="bPlay">▶ Escuchar (quedan <span id="nPlay">2</span>)</button></div><div class="leyenda">Lee primero las preguntas. Solo puedes escuchar el audio dos veces.</div>${htmlPreguntas(it.qs)}`;
+  else if(it.t==='write'||it.t==='med') h=htmlEscribir(it);
+  else if(it.t==='speak') h=RENDER.speak.html(it);
+  vista().innerHTML=marcoEx(h); pintaReloj();
+  if(vozAviso){ const a=$('#avisoVoz'); if(a) a.classList.remove('oculto'); }
+  $('#bAband').onclick=()=>{ clearInterval(exReloj); irInicio(); };
+  if(it.t==='read'||it.t==='listen'){
+    if(it.t==='listen'){ let n=2; $('#bPlay').onclick=()=>{ if(n<=0||$('#bPlay').disabled) return; n--; $('#nPlay').textContent=n; $('#bPlay').disabled=true; reproducirLista(it.lines,it.id,()=>{}).then(()=>{ if(n>0) $('#bPlay').disabled=false; }); }; }
+    const eleg={};
+    document.querySelectorAll('.opsq').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ g.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); eleg[g.dataset.q]=+b.dataset.i; }));
+    pie(`<button class="pri" id="bSigEx">Siguiente ▶</button>`);
+    $('#bSigEx').onclick=()=>{
+      it.qs.forEach((q,k)=>{ const ok=eleg[k]===q.ok; ex.res[sc].n++; if(ok) ex.res[sc].ok++; registrar(ok,sc);
+        if(!ok) ex.revisar.push({titulo:it.titulo,q:q.q,tuya:eleg[k]!==undefined?q.ops[eleg[k]]:'(sin responder)',buena:q.ops[q.ok],exp:q.exp||'',trans:it.t==='listen'?it.lines.map(l=>l[1]).join(' '):''}); });
+      ex.ii++; itemExamen(); };
+  } else if(it.t==='write'||it.t==='med'){
+    const t=$('#tIn'); const cnt=()=>{ const n=t.value.trim()?t.value.trim().split(/\s+/).length:0; $('#cuenta').textContent=n+' palabras'; }; t.oninput=cnt;
+    pie(`<button class="pri" id="bSigEx">Entregar y seguir ▶</button>`);
+    $('#bSigEx').onclick=()=>{ ex.productivas.push({sec:sc,it,texto:t.value,nota:null}); ex.ii++; itemExamen(); };
+  } else if(it.t==='speak'){
+    let tm=null, mia=null;
+    const reloj=s=>{ clearInterval(tm); let r=s; const f=()=>{ $('#reloj').textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0'); if(r--<=0){ clearInterval(tm); $('#reloj').textContent='⏰ ¡Tiempo!'; } }; f(); tm=setInterval(f,1000); };
+    $('#bPrep').onclick=()=>reloj(it.prep||60); $('#bHabla').onclick=()=>reloj(it.habla||120);
+    $('#bRec').onclick=()=>grabar($('#bRec'),url=>{ mia=url; $('#bMia').disabled=false; });
+    $('#bMia').onclick=()=>{ const a=new Audio(mia); audioActual=a; a.play(); };
+    pie(`<button class="pri" id="bSigEx">Hecho, seguir ▶</button>`);
+    $('#bSigEx').onclick=()=>{ clearInterval(tm); ex.productivas.push({sec:sc,it,texto:'',nota:null}); ex.ii++; itemExamen(); };
+  }
+}
+const RUBRICA='Cumplimiento de la tarea · Organización y coherencia · Riqueza (vocabulario y estructuras) · Corrección';
+function promptExamen(pr){
+  const it=pr.it, nv=ex.m.nivel;
+  if(pr.it.t==='speak') return `Vamos a hacer la tarea oral de mi simulacro EOI de nivel ${nv}. Haz de examinador${/diálogo|debate|coproducción/i.test(it.tipo||'')?' y de mi compañero':''}. Tarea: ${it.tarea}
+Habla solo en inglés durante la tarea. Al terminar, ponme una nota de 0 a 10 según los criterios de la EOI (${RUBRICA}) y dime en español mis errores principales.`;
+  return promptCorreccion(it,pr.texto,nv)+`\nEs un simulacro de examen: dame la nota sobre 10 de forma clara al principio.`;
+}
+function evaluarProductivas(){
+  clearInterval(exReloj); pararAudio();
+  if(!ex.productivas.length) return resultadoExamen();
+  let h=`<div class="card"><h2>✍️ Puntuar las partes productivas</h2>
+   <p>Para cada tarea, pulsa <b>«Copiar para Claude»</b>, pégalo en el chat conmigo y escribe aquí la nota que te dé. Si prefieres autoevaluarte, usa los 4 criterios de la EOI: <i>${RUBRICA}</i>, de 0 a 2,5 cada uno.</p>`;
+  ex.productivas.forEach((pr,i)=>{ const nom=SECCIONES.find(x=>x[0]===pr.sec)[1];
+    h+=`<div class="fb"><b>${esc(nom)} — ${esc(pr.it.tipo|| (pr.it.t==='med'?'Mediación escrita':'Texto escrito'))}</b><div class="leyenda">${esc(pr.it.tarea)}</div>
+     ${pr.texto?`<div class="texto" style="margin:.4rem 0">${esc(pr.texto)}</div>`:''}
+     <div class="botones"><button data-cp="${i}">📋 Copiar para Claude</button><label>Nota (0-10): <input type="text" inputmode="decimal" data-nota="${i}" style="width:5rem"></label></div></div>`; });
+  h+=`<div class="botones"><button class="pri" id="bRes">Ver resultado final ▶</button></div><div id="msgN" class="leyenda"></div></div>`;
+  vista().innerHTML=h;
+  document.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copiar(promptExamen(ex.productivas[+b.dataset.cp]),b));
+  $('#bRes').onclick=()=>{ let falta=false;
+    document.querySelectorAll('[data-nota]').forEach(inp=>{ const v=parseFloat(String(inp.value).replace(',','.')); if(isNaN(v)) falta=true; else ex.productivas[+inp.dataset.nota].nota=Math.max(0,Math.min(10,v)); });
+    if(falta && !$('#bRes').dataset.aviso){ $('#bRes').dataset.aviso=1; $('#msgN').textContent='Faltan notas: las tareas sin nota contarán como 0. Pulsa otra vez para continuar.'; return; }
+    ex.productivas.forEach(pr=>{ if(pr.nota===null) pr.nota=0; ex.res[pr.sec].notas.push(pr.nota*10); });
+    resultadoExamen(); };
+}
+function resultadoExamen(){
+  const filas=ex.secs.map(sc=>{ const r=ex.res[sc]; const partes=[]; if(r.n) partes.push(100*r.ok/r.n); partes.push(...r.notas); const p=partes.length?Math.round(partes.reduce((a,b)=>a+b,0)/partes.length):0; return [sc,p]; });
+  const media=Math.round(filas.reduce((a,f)=>a+f[1],0)/filas.length);
+  const apto=filas.every(f=>f[1]>=50);
+  const p=P(); p.examenes=p.examenes||[]; p.examenes.push({id:ex.m.id,fecha:new Date().toLocaleDateString('es-ES'),media,apto,partes:Object.fromEntries(filas)}); guardar();
+  let h=`<div class="card"><h2>🏁 Resultado del simulacro</h2><p class="big">${apto?'✅ APTO':'❌ NO APTO'} · media ${media}%</p>
+   <table><tr><th>Parte</th><th>Nota</th><th></th></tr>${filas.map(([sc,v])=>`<tr><td>${esc(SECCIONES.find(x=>x[0]===sc)[1])}</td><td><b>${v}%</b> ${v>=50?'✅':'❌ (menos del 50 %)'}</td><td><div class="barra"><i style="width:${v}%"></i></div></td></tr>`).join('')}</table>
+   <p class="leyenda">Criterio usado: al menos un 50 % en cada parte. Algunas comunidades exigen además una media global mínima (por ejemplo, 65 %): compruébalo en la guía de tu convocatoria. Es un simulacro orientativo, no una nota oficial.</p>`;
+  if(ex.revisar.length){ h+=`<h3>Repasa tus fallos (${ex.revisar.length})</h3>`+ex.revisar.map(r=>`<div class="fb"><b>${esc(r.titulo)}:</b> ${esc(r.q)}<br>Tu respuesta: <span class="w mal">${esc(r.tuya)}</span> · Correcta: <span class="w ok">${esc(r.buena)}</span>${r.exp?`<br><span class="leyenda">${esc(r.exp)}</span>`:''}</div>`).join('');
+    const tr=[...new Set(ex.m.items.filter(it=>it.t==='listen').map(it=>`<h3>🎧 ${esc(it.titulo)}</h3>`+it.lines.map(l=>`<div class="linea"><span class="quien">${esc(l[2]||'')}</span><span class="en">${esc(l[1])}</span></div>`).join('')))].join('');
+    h+=`<details><summary class="botones" style="cursor:pointer">📄 Ver transcripciones de los audios</summary>${tr}</details>`; }
+  h+=`<div class="botones"><button class="pri" id="bIni">🏠 Inicio</button><button id="bOtra">↺ Repetir simulacro</button></div></div>`;
+  vista().innerHTML=h; $('#bIni').onclick=irInicio; $('#bOtra').onclick=()=>abrirExamen(ex.m);
+}
+
+/* ===================== REPASO ESPACIADO DE VOCABULARIO ===================== */
+const INTERVALOS=[0,1,3,7,16,35]; // días por caja
+function todasTarjetas(){ const r={}; MODULOS.forEach(m=>m.items.forEach(it=>{ if(it.t==='card') r[it.id]={...it,nivel:m.nivel}; })); return r; }
+function altaTarjeta(it){ const s=P().srs; if(!s[it.id]){ s[it.id]={caja:0,prox:hoy()}; guardar(); } }
+function tarjetasPendientes(){ const s=P().srs, t=todasTarjetas(), h=hoy(); return Object.keys(s).filter(id=>t[id] && s[id].prox<=h); }
+function verRepaso(){
+  pararAudio(); run=null;
+  const pend=tarjetasPendientes(); const T=todasTarjetas();
+  if(!pend.length){ vista().innerHTML=`<div class="card"><h2>🔁 Repaso de vocabulario</h2><p>No tienes tarjetas pendientes hoy. 🎉 Las palabras nuevas se añaden al hacer los módulos de vocabulario.</p><p class="leyenda">Tienes ${Object.keys(P().srs).length} palabras en tu repaso.</p><div class="botones"><button class="pri" id="bIni">🏠 Inicio</button></div></div>`; $('#bIni').onclick=irInicio; return; }
+  const id=pend[Math.floor(Math.random()*pend.length)], c=T[id], st=P().srs[id];
+  vista().innerHTML=`<div class="card"><div class="meta"><span>🔁 Repaso de vocabulario</span><span>${pend.length} pendientes · caja ${st.caja+1} de ${INTERVALOS.length}</span></div>
+   <div class="big">${esc(c.en)}</div><div class="botones"><button id="bPlay">▶ Escuchar</button>${selVel()}</div>
+   <p class="leyenda">Intenta recordar el significado antes de darle la vuelta.</p><div id="rev" class="oculto"><p class="en"><b>${esc(c.es)}</b></p>${c.ex?`<div class="texto">${esc(c.ex)}</div>`:''}</div>
+   <div class="botones" id="pie"><button class="pri" id="bVer">Dar la vuelta</button></div><div class="botones"><button id="bIni">🏠 Inicio</button></div></div>`;
+  enlazarVel(); $('#bIni').onclick=irInicio;
+  $('#bPlay').onclick=()=>reproducir(c.id,c.en+(c.ex?'. '+c.ex:''),c.v||'gbF');
+  $('#bVer').onclick=()=>{ $('#rev').classList.remove('oculto');
+    $('#pie').innerHTML=`<button id="bNo">❌ No me acordaba</button><button class="pri" id="bSi">✅ Lo sabía</button>`;
+    const fin=ok=>{ registrar(ok,'vocab'); st.caja= ok?Math.min(st.caja+1,INTERVALOS.length-1):0; const d=new Date(); d.setDate(d.getDate()+(ok?INTERVALOS[st.caja]:0)); st.prox= ok? d.toISOString().slice(0,10) : hoy(); if(!ok) st.prox=hoy(); guardar(); verRepaso(); };
+    $('#bNo').onclick=()=>fin(false); $('#bSi').onclick=()=>fin(true); };
+}
+
+/* ===================== PROGRESO ===================== */
+function verProgreso(){
+  pararAudio(); run=null; const p=P(), s=p.stats;
+  let h=`<div class="card"><h2>📊 Progreso de ${esc(DB.actual)}</h2><p class="big">${pct(s.tot)}% <small class="leyenda">de eficacia global en ${s.tot.n} respuestas</small></p>`;
+  if(p.prueba){ h+=`<h3>Nivel estimado (prueba del ${esc(p.prueba.fecha)})</h3><p>`+Object.entries(p.prueba.niveles).map(([k,v])=>`${esc(DESTREZAS[k])}: <b>${esc(v)}</b>`).join(' · ')+'</p>'; }
+  h+=`<h3>Por destreza</h3><table><tr><th>Destreza</th><th>Respuestas</th><th>Eficacia</th><th></th></tr>`;
+  Object.keys(DESTREZAS).filter(k=>s.des[k]).forEach(k=>{ const o=s.des[k]; h+=`<tr><td>${esc(DESTREZAS[k])}</td><td>${o.n}</td><td>${pct(o)}%</td><td><div class="barra"><i style="width:${pct(o)}%"></i></div></td></tr>`; });
+  h+='</table>';
+  const dias=Object.entries(s.dias).sort().slice(-30);
+  h+='<h3>Evolución día a día</h3>'+(dias.length?'<table><tr><th>Día</th><th>Respuestas</th><th>Eficacia</th><th></th></tr>'+dias.map(([d,v])=>`<tr><td>${d.split('-').reverse().join('/')}</td><td>${v.n}</td><td>${pct(v)}%</td><td><div class="barra"><i style="width:${pct(v)}%"></i></div></td></tr>`).join('')+'</table>':'<p>Aún no hay días registrados.</p>');
+  if((p.examenes||[]).length){ h+='<h3>Simulacros de examen</h3><table><tr><th>Fecha</th><th>Examen</th><th>Resultado</th></tr>'+p.examenes.slice(-15).reverse().map(e=>{ const m=MODULOS.find(x=>x.id===e.id); return `<tr><td>${esc(e.fecha)}</td><td>${esc(m?m.titulo:e.id)}</td><td>${e.apto?'✅ APTO':'❌ NO APTO'} · ${e.media}%</td></tr>`; }).join('')+'</table>'; }
+  h+=`<h3>Vocabulario</h3><p>${Object.keys(p.srs).length} palabras en repaso · ${tarjetasPendientes().length} pendientes hoy.</p>
+   <h3>Copia de seguridad</h3><p class="leyenda">Tu progreso se guarda solo en este aparato. Guárdalo en un archivo o pásalo a otro aparato desde la pantalla de copia.</p>
+   <div class="botones"><button class="pri" id="bIrSincro">💾 Copia de seguridad y sincronización</button><button id="bBorrar">🗑 Borrar el progreso de ${esc(DB.actual)}</button></div></div>`;
+  vista().innerHTML=h;
+  $('#bIrSincro').onclick=()=>verSincro();
+  $('#bBorrar').onclick=()=>{ const b=$('#bBorrar'); if(b.dataset.c){ DB.perfiles[DB.actual]=nuevoPerfil(); guardar(); cabecera(); verProgreso(); } else { b.dataset.c=1; b.textContent='¿Seguro? Pulsa otra vez'; } };
+}
+
+/* ===================== ARRANQUE ===================== */
+function iniciar(){
+  if(window.instalarVocabUI&&!window._vxInst){ window._vxInst=1; instalarVocabUI(); }
+  if(window.instalarSincro&&!window._sinInst){ window._sinInst=1; instalarSincro(); }
+  if(window.instalarMovil&&!window._movInst){ window._movInst=1; instalarMovil(); }
+  aplicarAjustes(); llenarPerfiles(); cabecera();
+  $('#selPerfil').onchange=e=>{ const v=e.target.value;
+    if(v==='__nuevo'){ vista().innerHTML=`<div class="card"><h2>Nuevo perfil</h2><input type="text" id="nNom" placeholder="Nombre"><div class="botones"><button class="pri" id="bCrear">Crear</button><button id="bCanc">Cancelar</button></div></div>`;
+      $('#bCrear').onclick=()=>{ const n=$('#nNom').value.trim(); if(!n) return; if(!DB.perfiles[n]) DB.perfiles[n]=nuevoPerfil(); DB.actual=n; guardar(); llenarPerfiles(); cabecera(); irInicio(); };
+      $('#bCanc').onclick=()=>{ llenarPerfiles(); irInicio(); }; return; }
+    DB.actual=v; guardar(); cabecera(); irInicio(); };
+  $('#logo').onclick=irInicio; $('#bInicio').onclick=irInicio; $('#bVocab').onclick=verRepaso; $('#bProg').onclick=verProgreso;
+  $('#bTema').onclick=()=>{ DB.aj.tema=DB.aj.tema==='oscuro'?'claro':'oscuro'; guardar(); aplicarAjustes(); };
+  $('#bZmas').onclick=()=>{ DB.aj.zoom=Math.min(40,DB.aj.zoom+2); guardar(); aplicarAjustes(); };
+  $('#bZmenos').onclick=()=>{ DB.aj.zoom=Math.max(12,DB.aj.zoom-2); guardar(); aplicarAjustes(); };
+  if('speechSynthesis' in window) speechSynthesis.getVoices();
+  irInicio();
+}
+(function(){ const L=(typeof LISTA_DATOS!=='undefined')?LISTA_DATOS:[]; let pend=L.length; if(!pend) return iniciar();
+  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
+</script>
+</body>
+</html>

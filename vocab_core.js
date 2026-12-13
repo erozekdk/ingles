@@ -1,0 +1,57 @@
+/* Núcleo de datos del vocabulario (sin pantalla).
+   Lo usan la app y el script que prepara la lista de audios, así que los
+   identificadores y los textos de audio salen siempre iguales.
+
+   Formato de una entrada de VOCAB:
+   [inglés, tipo, español, categoría, ejemplo en inglés, ejemplo en español, extra]
+   tipo: n sustantivo · v verbo · adj · adv · prep · pron · conj · det · num · int · pv phrasal verb · exp expresión
+   extra: formas irregulares, avisos («incontable»), etc.
+*/
+var VX = [], VXB = [];
+var VX_TIPOS = {n:'sustantivo', v:'verbo', adj:'adjetivo', adv:'adverbio', prep:'preposición', pron:'pronombre', conj:'conjunción', det:'determinante', num:'número', int:'interjección', pv:'phrasal verb', exp:'expresión'};
+var VX_VOCES_EN = ['gbF','usM','gbM','usF','gbF2','gbM2','ieF','auM'];
+var VX_VOCES_ES = ['esF','esM'];
+var VX_USADOS = {};
+var VX_CATS = {};
+function VX_CATEGORIAS(o){ for (var k in o) VX_CATS[k] = o[k]; }
+function vxSlug(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'').slice(0,40) || 'x';
+}
+function vxTextoAudio(t){
+  return String(t).replace(/\([^)]*\)/g, ' ').replace(/\s*[\/·]\s*/g, ', ').replace(/\s+/g, ' ').replace(/\s+([,.?!])/g, '$1').trim();
+}
+function vxAlta(pre, nivel, e, i){
+  var base = pre + vxSlug(e.en) + (nivel === 'BAS' ? '' : '_' + (e.tipo || 'x')), id = base, k = 2;
+  while (VX_USADOS[id]) id = base + '_' + (k++);
+  VX_USADOS[id] = 1;
+  e.id = id; e.nivel = nivel;
+  e.vEn = VX_VOCES_EN[i % VX_VOCES_EN.length];
+  e.vEs = VX_VOCES_ES[i % 2];
+  e.audios = [
+    {id: id + '_en', v: e.vEn, text: e.audEn || vxTextoAudio(e.en)}
+  ];
+  if (e.audEs !== '-') e.audios.push({id: id + '_es', v: e.vEs, text: e.audEs || vxTextoAudio(e.es)});
+  if (e.exEn) e.audios.push({id: id + '_ej', v: e.vEn, text: e.exEn});
+  return e;
+}
+function VOCAB(nivel, lista){
+  var pre = 'vx_' + nivel.toLowerCase() + '_';
+  for (var i = 0; i < lista.length; i++){
+    var x = lista[i];
+    VX.push(vxAlta(pre, nivel, {en:x[0], tipo:x[1], es:x[2], cat:x[3], exEn:x[4], exEs:x[5], extra:x[6]}, i));
+  }
+}
+/* Secciones de «Lo básico». Cada elemento:
+   [inglés, español, extra (lo que se ve en grande: 13, 1st, £…), ejemplo EN, ejemplo ES, texto de audio EN, texto de audio ES] */
+function BASICO(secciones){
+  for (var s = 0; s < secciones.length; s++){
+    var sec = secciones[s];
+    var pre = 'bx_' + sec.id + '_';
+    sec.items = sec.items.map(function(x, i){
+      return vxAlta(pre, 'BAS', {en:x[0], es:x[1], extra:x[2], exEn:x[3], exEs:x[4], audEn:x[5], audEs:x[6], tipo:sec.tipo || 'exp', cat:sec.id}, i);
+    });
+    VXB.push(sec);
+    for (var j = 0; j < sec.items.length; j++) if (!sec.soloLectura) VX.push(sec.items[j]);
+  }
+}

@@ -1,0 +1,115 @@
+MODULO({id:"c2_e1", nivel:"C2", destreza:"escucha", orden:30,
+titulo:"Escucha · Debates, conferencias y entrevistas (6 audios)",
+intro:`<h2>Comprensión oral C2</h2>
+<p>Audios largos, rápidos y naturales, con ironía, dobles sentidos y opiniones que se matizan a lo largo de la conversación. Las preguntas casi nunca piden un dato: piden <b>actitud, intención, implicación y matiz</b>.</p>
+<div class="truco"><b>Claves de C2:</b> distingue lo que alguien <b>dice</b> de lo que <b>quiere decir</b>. Atención a la entonación (sarcasmo), a los <i>hedges</i> (<i>I'd hesitate to say…, arguably…</i>) y a las concesiones (<i>Granted…, That said…</i>) que preparan el «pero» de verdad.</div>
+<p class="leyenda">Escúchalo a velocidad normal desde el principio. Si un audio se te resiste, repásalo frase a frase con la transcripción.</p>`,
+items:[
+{t:"listen",id:"c2_l01",titulo:"The value of expertise",ctx:"Part of a radio discussion about whether we still trust experts.",lines:[
+ ["gbM","There's a widespread view that people have simply stopped listening to experts. Is that fair?","Presenter"],
+ ["gbF","I'd hesitate to put it quite like that. What's eroded isn't so much trust in expertise as trust in the institutions that speak on its behalf.","Professor Hale"],
+ ["gbM","That sounds like a rather fine distinction.","Presenter"],
+ ["gbF","It's anything but. People still ask their doctor about a rash or a plumber about a leak. What they resent is being told what to think by organisations they feel have nothing in common with them.","Professor Hale"],
+ ["gbM","So the experts themselves are partly to blame?","Presenter"],
+ ["gbF","Some of them, yes. Granted, there's a lot of deliberate misinformation out there. But when experts present every finding as settled, and then quietly revise it, they can hardly be surprised if the public becomes cynical. A little more humility would go a long way.","Professor Hale"]],
+ qs:[{q:"According to Professor Hale, what has really declined?",ops:["People's ability to understand science","Trust in the institutions that represent experts","The quality of expert advice","Interest in specialist knowledge"],ok:1},
+     {q:"How does she react to the presenter's suggestion that her distinction is 'rather fine'?",ops:["She partly agrees","She strongly rejects it","She changes the subject","She asks him to explain"],ok:1},
+     {q:"What does she imply experts should do?",ops:["Speak to the public less often","Admit uncertainty more openly","Ignore misinformation","Work more closely with institutions"],ok:1}]},
+{t:"listen",id:"c2_l02",titulo:"A novelist on her craft",ctx:"An interview with a prize-winning novelist.",lines:[
+ ["usF","Your new novel took eleven years to write. Was there ever a point when you thought of abandoning it?","Interviewer"],
+ ["ieF","Oh, constantly. I must have abandoned it a dozen times. The odd thing is that every time I gave up, the characters just carried on living in my head, rather rudely, I thought, as if I owed them something.","Novelist"],
+ ["usF","Critics have described the ending as deliberately unresolved. Was that a conscious choice?","Interviewer"],
+ ["ieF","Well, 'deliberately' makes it sound more strategic than it was. I simply didn't know how it ended, and it seemed dishonest to pretend I did. Readers are perfectly capable of living with a bit of uncertainty. It's publishers who aren't.","Novelist"],
+ ["usF","So you had to fight for that ending?","Interviewer"],
+ ["ieF","Let's just say there were some lively conversations. In the end, they let me have my way, on condition that I wrote a rather more conventional book next time. We'll see about that.","Novelist"]],
+ qs:[{q:"How does the novelist describe her characters when she tried to give up?",ops:["As boring and lifeless","As persistently demanding her attention","As difficult to imagine","As similar to real people she knows"],ok:1},
+     {q:"What does she suggest about the unresolved ending?",ops:["It was a carefully planned strategy","It reflected her genuine uncertainty","It was suggested by her publisher","It was a mistake she regrets"],ok:1},
+     {q:"What does 'We'll see about that' imply?",ops:["She is looking forward to writing a conventional book","She may not keep the promise","She has already started the next book","She agrees completely with the publisher"],ok:1}]},
+{t:"listen",id:"c2_l03",titulo:"Urban planning debate",ctx:"Two urban planners discuss turning a city centre into a car-free zone.",lines:[
+ ["gbM2","The evidence from other European cities is overwhelming. Air quality improves, local shops see more customers, and people actually start using public spaces again.","Mr Ortiz"],
+ ["auF","I don't dispute any of that. My concern is who pays the price. The people who rely on cars are often those with the fewest alternatives: shift workers, carers, people living on the outskirts.","Ms Kerr"],
+ ["gbM2","Which is precisely why the plan includes a new night bus network.","Mr Ortiz"],
+ ["auF","On paper, yes. But we both know the buses are the first thing to be cut when the budget gets tight. I'd want a legal commitment to fund them for at least ten years before I'd back the scheme.","Ms Kerr"],
+ ["gbM2","That's a fair point. Though if we wait for every guarantee, we'll still be having this conversation in twenty years.","Mr Ortiz"],
+ ["auF","Perhaps. But better a slower scheme that's fair than a quick one that isn't.","Ms Kerr"]],
+ qs:[{q:"What is Ms Kerr's main objection?",ops:["The evidence from other cities is weak","The plan may harm people with fewer alternatives","Shops will lose customers","Air quality will not improve"],ok:1},
+     {q:"Why is she sceptical about the night buses?",ops:["They are too expensive to start","Their funding could easily be withdrawn","Nobody uses them","They would increase pollution"],ok:1},
+     {q:"Which best describes Mr Ortiz's final position?",ops:["He completely rejects her concerns","He accepts her point but warns against delaying too long","He agrees to postpone the scheme","He changes his mind entirely"],ok:1}]},
+{t:"listen",id:"c2_l04",titulo:"A lecture on memory",ctx:"Extract from a university lecture.",lines:[
+ ["usM","We tend to think of memory as a kind of recording: we store an event, and later we play it back. Unfortunately, almost nothing about that metaphor is accurate.","Lecturer"],
+ ["usM","Every time we recall something, we don't retrieve the original; we reconstruct it, using whatever information is available at the time, including things we've learnt since.","Lecturer"],
+ ["usM","This is why two people can remember the same event in completely incompatible ways, and both be entirely sincere. It's also why the confidence with which someone remembers something tells us remarkably little about whether it actually happened.","Lecturer"],
+ ["usM","Now, some of you will find this rather alarming, particularly those of you planning a career in law. But I'd argue it's also what makes memory so useful. A system that rewrites itself is, by definition, a system that learns.","Lecturer"]],
+ qs:[{q:"What does the lecturer say about the 'recording' metaphor?",ops:["It is partly accurate","It is fundamentally misleading","It works for recent memories","It was proposed by lawyers"],ok:1},
+     {q:"What does he say about confident memories?",ops:["They are usually accurate","Confidence is a poor guide to accuracy","They are always invented","They are easier to recall"],ok:1},
+     {q:"How does he view the reconstructive nature of memory?",ops:["Only as a serious flaw","As both a problem and an advantage","As irrelevant to everyday life","As something that can be corrected"],ok:1}]},
+{t:"listen",id:"c2_l05",titulo:"Work meeting",ctx:"A manager and a team leader discuss a delayed project.",lines:[
+ ["gbF2","So, where are we with the Henderson account? I was told it would be finished by now.","Manager"],
+ ["ieM","We're getting there. To be honest, the original timeline was always on the optimistic side, and that was before the client changed the brief twice.","Team leader"],
+ ["gbF2","I appreciate that, but we committed to a date, and the client isn't interested in our internal difficulties.","Manager"],
+ ["ieM","Of course. What I'd suggest is that we deliver the core of the project on time and phase in the extra features over the following month. I've sounded them out informally and they didn't seem averse to the idea.","Team leader"],
+ ["gbF2","Didn't seem averse isn't quite the same as agreeing. Put it in writing and get a formal answer by Friday. If they sign off on it, fine.","Manager"],
+ ["ieM","Will do.","Team leader"]],
+ qs:[{q:"How does the team leader explain the delay?",ops:["His team made serious mistakes","The schedule was unrealistic and the client changed the brief","The manager gave unclear instructions","Key staff were on holiday"],ok:1},
+     {q:"What is the manager's attitude to the client's informal reaction?",ops:["She is satisfied with it","She considers it insufficient","She thinks it is negative","She is not interested in it"],ok:1},
+     {q:"What does the manager ask for?",ops:["A new team","Written confirmation from the client","An apology to the client","The full project by Friday"],ok:1}]},
+{t:"listen",id:"c2_l06",titulo:"A comedian on humour",ctx:"A comedian is interviewed on a podcast.",lines:[
+ ["gbM","People often say comedy is just tragedy plus time. Do you buy that?","Host"],
+ ["auM","It's catchy, I'll give it that. But I think it's more about distance than time. You can joke about something terrible that happened this morning, as long as you're far enough away from it emotionally. Or close enough to be allowed.","Comedian"],
+ ["gbM","Allowed by whom?","Host"],
+ ["auM","By the people who were hurt by it. That's the bit a lot of comedians miss. They think the question is 'Is this funny?' when the real question is 'Who's paying for this laugh?' If it's the powerful, carry on. If it's someone who's already had a bad week, maybe pick another target.","Comedian"],
+ ["gbM","Isn't that a bit restrictive for an art form built on breaking rules?","Host"],
+ ["auM","Breaking rules, sure. Kicking people when they're down isn't breaking rules. It's just bullying with better timing.","Comedian"]],
+ qs:[{q:"What is the comedian's view of the saying 'comedy is tragedy plus time'?",ops:["He accepts it completely","He thinks it is memorable but not quite right","He has never heard it","He thinks it is offensive"],ok:1},
+     {q:"According to him, what is the key question in comedy?",ops:["Whether the joke is original","Who is the target of the joke","How long ago the event happened","Whether the audience is large"],ok:1},
+     {q:"What does 'bullying with better timing' suggest?",ops:["Some jokes are just cruelty disguised as comedy","Comedians should work on their timing","Bullies are often funny","Timing is the most important skill"],ok:0}]}
+]});
+
+MODULO({id:"c2_e2", nivel:"C2", destreza:"escucha", orden:31,
+titulo:"Dictados C2 (15 frases)",
+intro:`<h2>Dictados C2</h2><p>Frases largas, a velocidad natural, con estructuras complejas y vocabulario culto. Escribe exactamente lo que oyes, incluida la puntuación que puedas deducir.</p>`,
+items:[
+ ["gbF","Had it not been for her intervention, the negotiations would have collapsed entirely."],
+ ["usM","The findings, albeit preliminary, cast serious doubt on the original hypothesis."],
+ ["gbM","Much as I sympathise with their position, I can't condone the way they went about it."],
+ ["ieF","Little did we know that the decision would have such far-reaching consequences."],
+ ["auM","It's high time the authorities acknowledged the scale of the problem."],
+ ["gbF2","Notwithstanding the recent improvements, there is still considerable room for progress."],
+ ["usF","The sheer complexity of the issue makes any quick solution highly unlikely."],
+ ["gbM2","Were the government to raise taxes again, it would almost certainly lose the election."],
+ ["gbF","Only by addressing the root causes can we hope to bring about lasting change."],
+ ["usM","Strange though it may seem, the most successful applicants had the least experience."],
+ ["ieM","The report was scrutinised by an independent panel, whose conclusions were unequivocal."],
+ ["gbF2","Not until the final chapter does the reader grasp the significance of the opening scene."],
+ ["auF","With hindsight, it's clear that the warning signs had been there all along."],
+ ["gbM","Such was the public outcry that the proposal was withdrawn within a week."],
+ ["usF","For what it's worth, I'd be inclined to take the offer, caveats and all."]
+].map((x,i)=>({t:"dict",id:"c2_d"+String(i+1).padStart(2,"0"),v:x[0],text:x[1]}))
+});
+
+MODULO({id:"c2_e3", nivel:"C2", destreza:"oral", orden:32,
+titulo:"Shadowing C2 (20 frases para argumentar con precisión)",
+intro:`<h2>Shadowing C2</h2><p>Frases para matizar, conceder, rebatir con elegancia y ganar tiempo sin que se note. En C2 la entonación transmite tanto como las palabras: imita también las pausas y el énfasis.</p>`,
+items:[
+ ["gbF","I take your point, but I'd question the assumption behind it.","Entiendo lo que dices, pero yo cuestionaría la premisa."],
+ ["usM","That's a fair point, although I'm not sure it holds in every case.","Es un argumento razonable, aunque no estoy seguro de que valga en todos los casos."],
+ ["gbM","I'd hesitate to go that far, to be honest.","Sinceramente, yo no iría tan lejos."],
+ ["ieF","If anything, the evidence points in the opposite direction.","En todo caso, las pruebas apuntan en la dirección contraria."],
+ ["auM","Let me play devil's advocate for a moment.","Déjame hacer de abogado del diablo un momento."],
+ ["gbF2","Granted, it's not a perfect solution, but it's the best we've got.","De acuerdo, no es una solución perfecta, pero es la mejor que tenemos."],
+ ["usF","That's not to say the old system didn't have its flaws.","Eso no quiere decir que el sistema antiguo no tuviera defectos."],
+ ["gbM2","I think we're talking at cross purposes here.","Creo que estamos hablando de cosas distintas."],
+ ["gbF","To put it bluntly, the figures simply don't add up.","Por decirlo sin rodeos, las cifras no cuadran."],
+ ["usM","It's a moot point whether it would have made any difference.","Es discutible que hubiera cambiado algo."],
+ ["ieM","On balance, I'd say the benefits outweigh the risks.","Sopesándolo todo, diría que los beneficios superan a los riesgos."],
+ ["gbF2","With all due respect, that's a gross oversimplification.","Con todo el respeto, eso es simplificar demasiado."],
+ ["auF","I couldn't agree more, up to a point.","Estoy totalmente de acuerdo, hasta cierto punto."],
+ ["gbM","Let's not lose sight of what really matters here.","No perdamos de vista lo que de verdad importa."],
+ ["usF","How shall I put it? It wasn't exactly a roaring success.","¿Cómo decirlo? No fue precisamente un éxito rotundo."],
+ ["gbF","That's beside the point. The real issue is who pays for it.","Eso no viene al caso. La verdadera cuestión es quién lo paga."],
+ ["usM","I'm inclined to think that the problem lies elsewhere.","Me inclino a pensar que el problema está en otra parte."],
+ ["gbM2","Correct me if I'm wrong, but didn't we agree on this last week?","Corrígeme si me equivoco, pero ¿no lo acordamos la semana pasada?"],
+ ["ieF","It remains to be seen whether the policy will actually work.","Está por ver si la medida funcionará de verdad."],
+ ["auM","All things considered, I think we made the right call.","Teniendo todo en cuenta, creo que tomamos la decisión acertada."]
+].map((x,i)=>({t:"shadow",id:"c2_s"+String(i+1).padStart(2,"0"),v:x[0],text:x[1],es:x[2]}))
+});
