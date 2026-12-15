@@ -103,7 +103,7 @@ label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
  <div id="efic"></div>
 </header>
 <main id="vista"></main>
-<footer class="pie-legal"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="condiciones.html">Condiciones</a><br><small>Imagen de fondo: <a href="https://www.eso.org/public/images/eso0931a/">ESO</a> (NGC 4945), <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, recortada y oscurecida.</small></footer>
+<footer class="pie-legal"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="condiciones.html">Condiciones</a><br><small>Imagen de fondo: <a href="https://www.eso.org/public/images/eso0931a/">ESO</a> (NGC 4945), <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, recortada y oscurecida. Banderas: <a href="https://github.com/twitter/twemoji">Twemoji</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>.</small></footer>
 
 <script>
 /* ===================== DATOS: registro de módulos ===================== */
@@ -176,8 +176,9 @@ function reproducir(id,text,alias){
     if(faltan.has(id)){ hablarNavegador(text,alias,rate).then(res); return; }
     const a=new Audio('audios/'+id+'.mp3'); audioActual=a; a.playbackRate=rate; a.preservesPitch=true;
     a.onended=()=>res();
-    a.onerror=()=>{ faltan.add(id); if(audioActual===a) hablarNavegador(text,alias,rate).then(res); else res(); };
-    a.play().catch(()=>{ faltan.add(id); hablarNavegador(text,alias,rate).then(res); });
+    let planB=false;
+    a.onerror=()=>{ faltan.add(id); if(planB) return; if(audioActual===a){ planB=true; hablarNavegador(text,alias,rate).then(res); } else res(); };
+    a.play().catch(()=>{ faltan.add(id); if(planB) return; planB=true; hablarNavegador(text,alias,rate).then(res); });
   });
 }
 function pararAudio(){ if(audioActual){ audioActual.onended=null; audioActual.onerror=null; audioActual.pause(); audioActual=null; } if('speechSynthesis' in window) speechSynthesis.cancel(); }

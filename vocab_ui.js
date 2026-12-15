@@ -153,7 +153,7 @@ function vxHtmlNivel(cfg){
   <div class="botones" style="margin-top:1rem">
    <button class="pri" id="vxEmp" ${sel.length?'':'disabled'}>▶ Empezar (${Math.min(sel.length, cfg.cant)} de ${sel.length})</button>
    <button id="vxLista" ${sel.length?'':'disabled'}>📋 Ver la lista</button>
-   <label class="chk" style="margin:0"><input type="checkbox" id="vxAuto" ${cfg.auto?'checked':''}> Oír la palabra automáticamente</label>
+   <label class="chk" style="margin:0"><input type="checkbox" id="vxAuto" ${cfg.auto?'checked':''}> Oír la palabra y su frase de ejemplo automáticamente</label>
   </div>`;
 }
 function vxEnlazarNivel(cfg){
@@ -218,7 +218,7 @@ function vxPregunta(){
   let cuerpo;
   if (q.modo === 'elegir'){
     q.ops = shuffle([q.haciaEn ? e.en : e.es].concat(vxDistractores(e, q.haciaEn)));
-    cuerpo = `<div class="ops">${q.ops.map((o,k) => `<button data-op="${k}"><span class="kbd">${k+1}</span> ${esc(o)}</button>`).join('')}</div>`;
+    cuerpo = `<div class="ops dos">${q.ops.map((o,k) => `<button data-op="${k}"><span class="kbd">${k+1}</span> ${esc(o)}</button>`).join('')}</div>`;
   } else {
     cuerpo = `<input type="text" class="escribe" id="vxIn" placeholder="Escríbela ${pide}…" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="botones"><button class="pri" id="vxComp">Comprobar</button><button id="vxNoSe">No lo sé</button></div>`;
@@ -279,9 +279,10 @@ function vxResponder(ok, el, tilde, escrito){
     <div class="resp">
       <span class="lab">🇬🇧 Inglés</span><span><b style="font-size:1.2rem">${esc(e.en)}</b> ${vxBotonAudio(e,'en')} ${e.extra&&e.nivel!=='BAS'?`<span class="leyenda">${esc(e.extra)}</span>`:''}</span>
       <span class="lab">🇪🇸 Español</span><span><b style="font-size:1.2rem">${esc(e.es)}</b> ${vxBotonAudio(e,'es')}</span>
-      ${e.exEn?`<span class="lab">Ejemplo</span><span>${esc(e.exEn)} ${vxBotonAudio(e,'ej')}<br><span class="leyenda">${esc(e.exEs||'')}</span></span>`:''}
+      ${e.exEn?`<span class="lab">Ejemplo</span><span style="font-size:1.15rem">${esc(e.exEn)} ${vxBotonAudio(e,'ej')}<br><span class="leyenda">${esc(e.exEs||'')}</span></span>`:''}
     </div>${!ok&&q.intento<3?'<p class="leyenda">🔁 Te la volveré a preguntar dentro de unas preguntas.</p>':''}</div>`;
   vxEnlazarAudios($('#vxFb'));
+  if (S.cfg.auto && e.exEn) setTimeout(() => { if (vxSes === S && q.respondida && S.cola[S.i] === q) vxAudio(e, 'ej'); }, 450);
   $('#vxPie').innerHTML = `<button class="pri" id="vxSig">Siguiente ▶ <span class="kbd">Intro</span></button>`;
   $('#vxSig').onclick = () => { S.i++; vxPregunta(); };
   setTimeout(() => { const b = $('#vxSig'); if (b) b.focus(); }, 30);
