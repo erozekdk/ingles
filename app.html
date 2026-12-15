@@ -140,8 +140,11 @@ function registrar(ok,des){
 }
 function cabecera(){
   const s=P().stats, r=s.rec.slice(-50);
-  $('#efic').innerHTML=`Eficacia: ${pct(s.tot)}% <small>(${s.tot.n})</small> · Últimas 50: ${pct({ok:r.filter(x=>x).length,n:r.length})}%`;
+  const ab=$('#pEf')&&!$('#pEf').hidden, u50=pct({ok:r.filter(x=>x).length,n:r.length});
+  $('#efic').innerHTML=`<button id="bEf" type="button" aria-haspopup="true" aria-expanded="${ab}" title="Estadísticas: tu eficacia">📊 ${pct(s.tot)}%</button><div id="pEf" class="pest" ${ab?'':'hidden'}><b>Eficacia: ${pct(s.tot)}%</b> <small>(${s.tot.n} respuestas)</small><br>Últimas 50: <b>${u50}%</b></div>`;
 }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#bEf'), p=$('#pEf'); if(!p) return; if(b){ p.hidden=!p.hidden; b.setAttribute('aria-expanded',String(!p.hidden)); } else if(!p.hidden&&!p.contains(e.target)){ p.hidden=true; const bb=$('#bEf'); if(bb) bb.setAttribute('aria-expanded','false'); } });
+document.addEventListener('keydown',e=>{ const p=$('#pEf'); if(e.key==='Escape'&&p&&!p.hidden){ p.hidden=true; const bb=$('#bEf'); if(bb){ bb.setAttribute('aria-expanded','false'); bb.focus(); } } });
 function aplicarAjustes(){ document.body.className='oscuro'+(DB.aj.quieto?' quieto':''); document.documentElement.style.setProperty('--z',DB.aj.zoom+'px'); if(window.fzRefresh)fzRefresh(); }
 window.fzoomApi={min:12,max:40,step:2,get:()=>DB.aj.zoom,set:v=>{DB.aj.zoom=v;guardar();aplicarAjustes();},pct:v=>Math.round(v/19*100)+'%'};
 function llenarPerfiles(){
