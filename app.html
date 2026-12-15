@@ -86,13 +86,18 @@ label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
   <button id="bProg">📊 Progreso</button>
  </div>
  <div class="grp">
-  <button id="bTema" title="Tema claro / oscuro">🌓</button>
+  <div class="ajustes">
+  <button id="bAj" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pAj" title="Ajustes: tamaño del texto y animaciones">⚙️ Ajustes</button>
+  <div id="pAj" class="pajustes" hidden>
+  <button id="bTema" title="Tema claro / oscuro" hidden>🌓</button>
   <div class="zoom" role="group" aria-label="Tamaño del texto">
    <svg class="zl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
    <button class="zb" id="bZmenos" type="button" title="Reducir texto" aria-label="Reducir texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>
    <div class="zdial"></div>
    <button class="zb" id="bZmas" type="button" title="Ampliar texto" aria-label="Ampliar texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
    <output class="zv" aria-live="polite">100%</output>
+  </div>
+  </div>
   </div>
  </div>
  <div id="efic"></div>
@@ -248,7 +253,7 @@ function irInicio(){
   niveles.forEach(nv=>{
     const ms=MODULOS.filter(m=> nv==='EXAM'? m.examen : (m.nivel===nv && !m.examen)); if(!ms.length) return;
     h+=`<div class="card"><h2><span class="niv ${nv}">${nv==='TEST'?'PRUEBA':nv==='EXAM'?'EXAMEN':nv}</span> ${nv==='TEST'?'Empieza aquí':nv==='EXAM'?'Simulacros de examen EOI':'Nivel '+nv}</h2><div class="modgrid">`;
-    ms.forEach(m=>{ const st=progresoModulo(m); h+=`<div class="mod" data-mod="${esc(m.id)}"><b>${esc(m.titulo)}</b><small>${esc(DESTREZAS[m.destreza]||m.destreza)} · ${m.items.length} ejercicios${st?` · ${st}`:''}</small></div>`; });
+    ms.forEach(m=>{ const st=progresoModulo(m); h+=`<div class="mod" data-mod="${esc(m.id)}"><b>${esc(m.titulo)}</b><small>${esc(m.destreza==='escalera'?m.titulo:(DESTREZAS[m.destreza]||m.destreza))} · ${m.items.length} ejercicios${st?` · ${st}`:''}</small></div>`; });
     h+='</div></div>';
   });
   h+=`<div class="card"><h3>🔈 Cómo generar los audios con voz realista</h3>
@@ -645,7 +650,7 @@ function instalarIndice(){
       const c=porNivel[nv]; if(!c) return;
       const ms=MODULOS.filter(m=>nv==='EXAM'?m.examen:(m.nivel===nv&&!m.examen)), hechos=ms.filter(m=>P().hechos[m.id]||(m.examen&&(P().examenes||[]).some(e=>e.id===m.id))).length, pc=ms.length?Math.round(100*hechos/ms.length):0, t=NIV_TXT[nv];
       const d=document.createElement('div'); d.className='hero'; d.tabIndex=0; d.setAttribute('role','button');
-      d.innerHTML=`<div class="gran"><span class="niv ${nv}">${nv==='TEST'?'PRUEBA':nv==='EXAM'?'EXAMEN':nv}</span></div><b>${t[0]}</b><small>${t[1]}</small><small>${ms.length} módulos · ${hechos} hechos (${pc}%)</small><div class="prog" aria-hidden="true"><i style="width:${pc}%"></i></div>`;
+      d.innerHTML=`<div class="gran"><span class="niv ${nv}">${nv==='TEST'?'PRUEBA':nv==='EXAM'?'EXAMEN':nv}</span></div><b>${t[0]}</b><small>${t[1]}</small><small>${ms.length} ${ms.length===1?'módulo':'módulos'} · ${hechos} hechos (${pc}%)</small><div class="prog" aria-hidden="true"><i style="width:${pc}%"></i></div>`;
       const ir=()=>{ secInicio=nv; irInicio(); }; d.onclick=ir; d.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ir(); } };
       g.appendChild(d);
     });
@@ -668,6 +673,12 @@ function iniciar(){
       $('#bCanc').onclick=()=>{ llenarPerfiles(); irInicio(); }; return; }
     DB.actual=v; guardar(); cabecera(); irInicio(); };
   $('#logo').onclick=$('#bInicio').onclick=()=>{ secInicio=null; irInicio(); }; $('#bVocab').onclick=verRepaso; $('#bProg').onclick=verProgreso;
+  (function(){ const bA=$('#bAj'), pA=$('#pAj'); if(!bA||!pA) return;
+    const cierra=()=>{ pA.hidden=true; bA.setAttribute('aria-expanded','false'); };
+    bA.onclick=e=>{ e.stopPropagation(); pA.hidden=!pA.hidden; bA.setAttribute('aria-expanded',String(!pA.hidden)); if(!pA.hidden&&window.fzRefresh) fzRefresh(); };
+    document.addEventListener('click',e=>{ if(!pA.hidden&&!pA.contains(e.target)&&e.target!==bA) cierra(); });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!pA.hidden){ cierra(); bA.focus(); } });
+  })();
   $('#bTema').onclick=()=>{ DB.aj.tema=DB.aj.tema==='oscuro'?'claro':'oscuro'; guardar(); aplicarAjustes(); };
   $('#bZmas').onclick=()=>{ DB.aj.zoom=Math.min(40,DB.aj.zoom+2); guardar(); aplicarAjustes(); };
   $('#bZmenos').onclick=()=>{ DB.aj.zoom=Math.max(12,DB.aj.zoom-2); guardar(); aplicarAjustes(); };
