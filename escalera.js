@@ -16,7 +16,7 @@ var TAM=12;   // frases por sesión y nivel
 function palabras(t){ return String(t).split(/\s+/).filter(Boolean); }
 function trozos(texto,max){
   var out=[], partes=String(texto).match(/[^,;:.!?—]+[,;:.!?—]*/g)||[texto];
-  partes.forEach(function(p){ var w=palabras(p); for(var i=0;i<w.length;i+=max) out.push(w.slice(i,i+max).join(' ')); });
+  partes.forEach(function(p){ var w=palabras(p); for(var i=0;i<w.length;i+=max){ var t=w.slice(i,i+max).join(' ').replace(/[,;:.!?—]+$/,''); if(t) out.push(t); } });
   return out;
 }
 function claveT(t){ return normW(t).join(' '); }
@@ -150,13 +150,17 @@ var INTRO='<p>La misma frase, practicada con <b>cinco métodos</b>, de más ayud
   '<p class="leyenda">Si aciertas, la frase sube al método siguiente; si fallas, baja uno. Las frases empiezan en un método u otro según el nivel. Los trozos suenan con la voz de tu navegador.</p>';
 function construye(L,pool,idMod,titulo){
   if(pool.length<4) return;
-  var E=P().esc||{}, ord=pool.map(function(f){ var e=E[f.id]; return {f:f,p:e&&typeof e.p==='number'?e.p:(INICIO[L]||0),r:Math.random()}; });
-  ord.sort(function(a,b){ return a.p-b.p||a.r-b.r; });
-  var items=ord.slice(0,TAM).map(function(o){
-    var f=o.f, otros=pool.filter(function(x){ return x.id!==f.id; }).map(function(x){ return {t:x.text,s:similitud(f.text,x.text)+Math.random()*.12}; }).sort(function(a,b){ return b.s-a.s; }).slice(0,3).map(function(x){ return x.t; });
-    return {t:'escalera',des:'escalera',id:f.id,v:f.v,text:f.text,es:f.es,lvl:L,otras:otros}; });
-  shuffle(items);
-  MODULO({id:idMod,nivel:L,destreza:'escalera',orden:99,titulo:titulo,intro:INTRO,items:items});
+  function lote(){
+    var E=P().esc||{}, ord=pool.map(function(f){ var e=E[f.id], pend=e&&e.n>0&&!e.dom?0:1; return {f:f,p:e&&typeof e.p==='number'?e.p:(INICIO[L]||0),pr:pend,r:Math.random()}; });
+    ord.sort(function(a,b){ return a.p-b.p||a.pr-b.pr||a.r-b.r; });
+    var items=ord.slice(0,TAM).map(function(o){
+      var f=o.f, otros=pool.filter(function(x){ return x.id!==f.id; }).map(function(x){ return {t:x.text,s:similitud(f.text,x.text)+Math.random()*.12}; }).sort(function(a,b){ return b.s-a.s; }).slice(0,3).map(function(x){ return x.t; });
+      return {t:'escalera',des:'escalera',id:f.id,v:f.v,text:f.text,es:f.es,lvl:L,otras:otros}; });
+    return shuffle(items);
+  }
+  var mod={id:idMod,nivel:L,destreza:'escalera',orden:99,titulo:titulo,intro:INTRO,items:lote()};
+  mod.renovar=function(){ mod.items=lote(); };
+  MODULO(mod);
 }
 function crea(){
   if(typeof MODULOS==='undefined'||typeof RENDER==='undefined'||window._escOk) return; window._escOk=1; instala();

@@ -74,10 +74,13 @@ function crea(){
     if(pool.length<4) return;
     function trampasDe(fr){ return Object.keys(fr).map(function(k){ return {w:fr[k].w,s:fr[k].c+Math.random()*2}; }).sort(function(a,b){ return b.s-a.s; }).slice(0,80).map(function(x){ return x.w; }); }
     var tr={'en-es':trampasDe(frEs),'es-en':trampasDe(frEn)};
-    var E=P().rcn||{}, ord=pool.map(function(f){ var e=E[f.id]; return {f:f,p:e&&typeof e.p==='number'?e.p:(INICIO[L]||0),r:Math.random()}; }).sort(function(a,b){ return a.p-b.p||a.r-b.r; });
-    var items=ord.slice(0,TAM).map(function(o){ var f=o.f; return {t:'reconstruir',des:'reconstruir',id:f.id,v:f.v,text:f.text,es:f.es,lvl:L,trampas:tr}; });
-    shuffle(items);
-    MODULO({id:'reconstruir_'+L.toLowerCase(),nivel:L,destreza:'reconstruir',orden:98,titulo:'Reconstruir frases',intro:INTRO,items:items});
+    function lote(){
+      var E=P().rcn||{}, ord=pool.map(function(f){ var e=E[f.id], pend=e&&e.n>0&&!e.dom?0:1; return {f:f,p:e&&typeof e.p==='number'?e.p:(INICIO[L]||0),pr:pend,r:Math.random()}; }).sort(function(a,b){ return a.p-b.p||a.pr-b.pr||a.r-b.r; });
+      return shuffle(ord.slice(0,TAM).map(function(o){ var f=o.f; return {t:'reconstruir',des:'reconstruir',id:f.id,v:f.v,text:f.text,es:f.es,lvl:L,trampas:tr}; }));
+    }
+    var mod={id:'reconstruir_'+L.toLowerCase(),nivel:L,destreza:'reconstruir',orden:98,titulo:'Reconstruir frases',intro:INTRO,items:lote()};
+    mod.renovar=function(){ mod.items=lote(); };
+    MODULO(mod);
   });
 }
 window.crearReconstruir=crea;

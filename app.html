@@ -266,6 +266,7 @@ function progresoModulo(m){ const h=P().hechos[m.id]; if(m.examen){ const ex=(P(
 /* ===================== EJECUTOR DE MÓDULOS ===================== */
 function abrirModulo(id){
   const m=MODULOS.find(x=>x.id===id); if(!m) return;
+  if(typeof m.renovar==='function'){ try{ m.renovar(); }catch(e){} }
   pararAudio();
   run={m, i:0, ok:0, n:0, prueba:!!m.prueba, resPrueba:{}, item:null};
   const lec=window.htmlLeccion?htmlLeccion(m.id):''; if(lec||m.intro){ vista().innerHTML=`<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${m.items.length} ejercicios</span></div>${lec||m.intro}${lec?'':'<div class="botones"><button class="pri" id="bEmp">Empezar ▶</button></div>'}</div>`; if(lec) bindLeccion(vista(),mostrarItem); else { $('#bEmp').onclick=mostrarItem; ejemplosOir(); } }
