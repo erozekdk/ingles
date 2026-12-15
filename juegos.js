@@ -308,7 +308,7 @@ JUEGOS.cirujano = {
     return {
       titulo:'🕵️ Caza la trampa', inline:true,
       prompt:'<p class="leyenda">Esta frase tiene un error de gramática. Toca la palabra culpable.</p>',
-      tiles:x.words.map(function(w){ return {txt:w}; }),
+      tiles:x.words.map(function(w){ return {txt:w.replace(/[.,;:!?]+$/, '')}; }),
       esOk:function(i){ return i >= x.ini && i <= x.fin; },
       fallos:function(){ return []; }, fallosTxt:function(){ return [x.full]; },
       alResponder:oir,
