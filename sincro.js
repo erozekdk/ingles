@@ -253,10 +253,12 @@ window.instalarSincro = function(){
   irInicio = function(){
     irInicioPrev();
     const d = haceDias(DB.ultimaExport), n = (P().stats.tot||{}).n||0;
-    if (n >= 20 && (d === null || d > 7)){
+    if (n >= 60 && (d === null || d > 7)){
       const av = document.createElement('div'); av.className = 'card aviso-copia';
-      av.innerHTML = `<p>💾 <b>${d === null ? 'Aún no has guardado ninguna copia de tu progreso.' : 'Hace ' + d + ' días que no guardas una copia de tu progreso.'}</b> Si se borran los datos del navegador, se perdería.</p><div class="botones"><button class="pri" id="avCopia">💾 Hacer copia ahora</button></div>`;
-      vista().prepend(av); $('#avCopia').onclick = verSincro;
+      av.innerHTML = `<p style="margin:0;font-size:.9rem">💾 ${d === null ? 'Aún no has guardado ninguna copia de tu progreso.' : 'Hace ' + d + ' días que no guardas una copia de tu progreso.'} <button id="avCopia" type="button">Hacer copia</button></p>`;
+      av.style.padding = '.5rem .9rem';
+      const primera = vista().querySelector('.card'); if (primera) primera.after(av); else vista().appendChild(av);
+      $('#avCopia').onclick = verSincro;
     }
   };
 };
