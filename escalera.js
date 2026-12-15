@@ -30,7 +30,7 @@ function similitud(a,b){
 function estado(it){ var e=(P().esc||{})[it.id]; var p=e&&typeof e.p==='number'?e.p:(INICIO[it.lvl]||0); return {p:p,dom:e&&e.dom?1:0,n:e&&e.n?e.n:0}; }
 function hablar(texto,alias){
   return new Promise(function(res){
-    if(!('speechSynthesis' in window)){ res(); return; }
+    if(!('speechSynthesis' in window)||!hayVozEn()){ res(); return; }
     speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(texto), v=vozNavegador(alias); if(v){ u.voice=v; u.lang=v.lang; } else u.lang='en-GB';
     u.rate=DB.aj.vel||1; u.onend=res; u.onerror=res; speechSynthesis.speak(u);
@@ -84,7 +84,7 @@ function sinVoz(it,caja){
   siguienteBtn();
 }
 function metodo4(it,des,caja){
-  if(!('speechSynthesis' in window)) return sinVoz(it,caja);
+  if(!hayVozEn()) return sinVoz(it,caja);
   var tz=trozos(it.text,1), k=0, fallos=0, armado=[];
   var orden=barajado(tz.map(function(t,i){ return {t:t,i:i}; }));
   caja.innerHTML='<div class="texto en">'+esc(it.text)+'</div>'+
@@ -105,7 +105,7 @@ function metodo4(it,des,caja){
   }; });
 }
 function metodo5(it,des,caja){
-  if(!('speechSynthesis' in window)) return sinVoz(it,caja);
+  if(!hayVozEn()) return sinVoz(it,caja);
   var tz=trozos(it.text,3), k=0, fallos=0, res=[];
   caja.innerHTML='<div class="q">Escucha cada trozo y escríbelo (no ves la frase):</div>'+
     '<div class="botones"><button class="pri" id="eRep">🔁 Oír el trozo</button>'+selVel()+'<span class="leyenda" id="eNum"></span></div>'+

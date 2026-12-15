@@ -161,9 +161,10 @@ function vozNavegador(alias){
   const g=p2.filter(v=>fem? /female|woman|sonia|libby|jenny|aria|emily|natasha|samantha|susan|hazel|kate|serena|elvira|helena|laura|lucia|monica|paulina/i.test(v.name) : /male|man|ryan|thomas|guy|connor|william|daniel|george|arthur/i.test(v.name) && !/female/i.test(v.name));
   return (g[0]||p2[0]||null);
 }
+function hayVozEn(){ if(!('speechSynthesis' in window)) return false; const vs=speechSynthesis.getVoices(); return !vs.length||vs.some(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('en')); }
 function hablarNavegador(text,alias,rate){
   return new Promise(res=>{
-    if(!('speechSynthesis' in window)){ res(); return; }
+    if(!('speechSynthesis' in window)||(!String(alias).startsWith('es')&&!hayVozEn())){ res(); return; }
     const u=new SpeechSynthesisUtterance(text); const v=vozNavegador(alias); if(v){u.voice=v;u.lang=v.lang;} else u.lang=String(alias).startsWith('es')?'es-ES':'en-GB';
     u.rate=rate||1; u.onend=res; u.onerror=res; speechSynthesis.speak(u);
     if(!vozAviso){ vozAviso=true; const a=$('#avisoVoz'); if(a) a.classList.remove('oculto'); }

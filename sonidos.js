@@ -19,7 +19,7 @@ function norma(t){ return String(t).toLowerCase().replace(/[¿¡?!.,;:"“”()]
 function parse(s){ return s.split(' / ').map(function(p){ var a=p.split('|'); return {en:a[0],es:a[1]}; }); }
 function estado(id){ var e=(P().son||{})[id]; return {n:e&&e.n?e.n:0,ok:e&&e.ok?e.ok:0,u:e&&e.u?1:0}; }
 function hablar(texto){ return new Promise(function(res){
-  if(!('speechSynthesis' in window)){ res(); return; }
+  if(!('speechSynthesis' in window)||!hayVozEn()){ res(); return; }
   speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(texto), v=vozNavegador('gbF'); if(v){ u.voice=v; u.lang=v.lang; } else u.lang='en-GB';
   u.rate=DB.aj.vel||1; u.onend=res; u.onerror=res; speechSynthesis.speak(u); }); }
@@ -40,7 +40,7 @@ function instala(){
     bind:function(it,des){
       var zona=$('#sZona'), pr=$('#sProg'), tz=it.trozos, k=0, fallos=0, dicho=null;
       enlazarVel();
-      if(!('speechSynthesis' in window)){ zona.innerHTML='<div class="aviso">Tu navegador no tiene voz para leer los trozos, así que este ejercicio no se puede hacer aquí. Prueba con Chrome o Edge.</div>'; $('#sPlay').disabled=true; siguienteBtn(); return; }
+      if(!hayVozEn()){ zona.innerHTML='<div class="aviso">Tu navegador no tiene voz para leer los trozos, así que este ejercicio no se puede hacer aquí. Prueba con Chrome o Edge.</div>'; $('#sPlay').disabled=true; siguienteBtn(); return; }
       function dice(){ hablar(dicho); }
       $('#sPlay').onclick=function(){ dice(); };
       function trozo(){
