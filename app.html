@@ -14,8 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Fonora · Inglés EOI A1 a C2</title>
 <style>
-:root{--z:19px}
-html{font-size:var(--z)}
+:root{--z:19px;--zf:1}
+html{font-size:19px}
+main,footer.pie-legal{zoom:var(--zf)}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;background:var(--bg);color:var(--tx)}
 body.claro{--bg:#f3efe6;--panel:#fff;--panel2:#ebe6da;--tx:#14161a;--mut:#454b55;--bd:#bdb5a4;--acc:#1c3f94;--accTx:#fff;--ok:#9fe3aa;--okTx:#0b2e12;--mal:#ff9e9e;--malTx:#3a0000;--tuyo:#d46a00;--chip:#e3ddcf;--a1:#8a5a00;--a2:#0f6e6e;--b1:#2b7a3d;--b2:#1c3f94;--c1:#8a2b6d;--c2:#7a1f1f}
 body.oscuro{--bg:#111418;--panel:#1b2027;--panel2:#232a33;--tx:#eef1f5;--mut:#b9c1cc;--bd:#3a4452;--acc:#8fb4ff;--accTx:#0b1220;--ok:#1f6e33;--okTx:#fff;--mal:#8f1d1d;--malTx:#fff;--tuyo:#ffa23a;--chip:#2a323d;--a1:#f0c24b;--a2:#5fd3d0;--b1:#5cc074;--b2:#8fb4ff;--c1:#e28bc8;--c2:#ff9a8a}
@@ -145,7 +146,7 @@ function cabecera(){
 }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#bEf'), p=$('#pEf'); if(!p) return; if(b){ p.hidden=!p.hidden; b.setAttribute('aria-expanded',String(!p.hidden)); } else if(!p.hidden&&!p.contains(e.target)){ p.hidden=true; const bb=$('#bEf'); if(bb) bb.setAttribute('aria-expanded','false'); } });
 document.addEventListener('keydown',e=>{ const p=$('#pEf'); if(e.key==='Escape'&&p&&!p.hidden){ p.hidden=true; const bb=$('#bEf'); if(bb){ bb.setAttribute('aria-expanded','false'); bb.focus(); } } });
-function aplicarAjustes(){ document.body.className='oscuro'+(DB.aj.quieto?' quieto':''); document.documentElement.style.setProperty('--z',DB.aj.zoom+'px'); if(window.fzRefresh)fzRefresh(); }
+function aplicarAjustes(){ document.body.className='oscuro'+(DB.aj.quieto?' quieto':''); document.documentElement.style.setProperty('--z',DB.aj.zoom+'px'); document.documentElement.style.setProperty('--zf',(DB.aj.zoom/19).toFixed(3)); if(window.fzRefresh)fzRefresh(); }
 window.fzoomApi={min:12,max:40,step:2,get:()=>DB.aj.zoom,set:v=>{DB.aj.zoom=v;guardar();aplicarAjustes();},pct:v=>Math.round(v/19*100)+'%'};
 function llenarPerfiles(){
   const s=$('#selPerfil'); s.innerHTML=Object.keys(DB.perfiles).map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__nuevo">➕ Nuevo perfil…</option>'; s.value=DB.actual;
