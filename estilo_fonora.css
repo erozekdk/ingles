@@ -1,0 +1,204 @@
+/* ==========================================================
+   Fonora · aspecto «Futurista en órbita» (v2)
+   Lo usan la portada (inicio.html) y la app (index.html),
+   así que todo se ve igual. Solo modo oscuro.
+   Se carga DESPUÉS de los estilos propios de cada página.
+   Respeta el zoom, «reducir movimiento» y nunca da información
+   solo con el color (forma, texto o símbolo siempre).
+   ========================================================== */
+
+body,body.oscuro,body.claro{
+  --bg:#05070F;--panel:#0C1226;--panel2:#101A38;--tx:#F2F5FF;--mut:#B3BEDE;--bd:#243157;
+  --acc:#C6FF3D;--acc2:#3DE0FF;--acc3:#FF3DA8;--accTx:#05070F;--chip:#16213F;
+  --ok:#1d6b37;--okTx:#fff;--mal:#8c1f1f;--malTx:#fff;--tuyo:#ffb04a;
+  --glow:rgba(198,255,61,.32);--glow2:rgba(61,224,255,.28);
+  --sombra:0 18px 40px -18px rgba(0,0,0,.85);
+  --au1:rgba(61,224,255,.16);--au2:rgba(255,61,168,.13);--au3:rgba(198,255,61,.08);
+  --a1:#FFD23D;--a2:#3DE0FF;--b1:#6FE08C;--b2:#8EA6FF;--c1:#FF7AC8;--c2:#FF9A8A;
+  --borde-deg:linear-gradient(135deg,rgba(198,255,61,.75),rgba(61,224,255,.45) 50%,rgba(255,61,168,.65));
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--tx);font-family:"Space Grotesk","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+h1,h2,h3,.hero b,.palabra{font-family:"Space Grotesk","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+
+/* ---------- Fondo vivo: aurora que se mueve + rejilla + estrellas ---------- */
+body::before{display:none;content:"";position:fixed;left:-25%;top:-25%;width:150%;height:150%;z-index:-2;pointer-events:none;
+  background-image:
+    radial-gradient(closest-side,rgba(61,224,255,.10),transparent),
+    radial-gradient(closest-side,rgba(255,61,168,.075),transparent),
+    radial-gradient(closest-side,rgba(198,255,61,.045),transparent),
+    radial-gradient(closest-side,rgba(120,90,255,.09),transparent);
+  background-repeat:no-repeat;
+  background-size:46% 40%,40% 46%,44% 38%,38% 44%;
+  background-position:12% 12%,88% 18%,40% 90%,90% 80%;
+  animation:aurora 30s ease-in-out infinite alternate;will-change:transform}
+@keyframes aurora{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  50%{transform:translate3d(-7%,5%,0) rotate(12deg) scale(1.12)}
+  100%{transform:translate3d(8%,-6%,0) rotate(-10deg) scale(1.05)}}
+/* Rejilla fina */
+html::before{display:none;content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(61,224,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(61,224,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 55%,transparent 100%)}
+/* Parpadeo de las estrellas brillantes (el cielo lo pinta fondo.js) */
+@keyframes centellaA{0%,100%{opacity:1}18%{opacity:.35}30%{opacity:.95}52%{opacity:.25}70%{opacity:.9}84%{opacity:.5}}
+@keyframes centellaB{0%,100%{opacity:.85}25%{opacity:.2}38%{opacity:1}60%{opacity:.45}78%{opacity:1}90%{opacity:.3}}
+.tA{animation-name:centellaA!important;animation-direction:normal!important}.tB{animation-name:centellaB!important;animation-direction:normal!important}
+
+/* ---------- Cabecera de la app (solo la de <body>) ---------- */
+body>header{background:rgba(8,13,28,.78);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
+  border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(198,255,61,.6),rgba(61,224,255,.6),rgba(255,61,168,.5),transparent) 1;
+  box-shadow:0 12px 30px -20px rgba(61,224,255,.35)}
+body>header h1{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.fmarca{display:inline-flex;align-items:center;gap:.5rem;font-family:"Space Grotesk","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:1.45rem;letter-spacing:-.02em}
+.fmarca .flogo{width:2.1rem;height:2.1rem;display:block;filter:drop-shadow(0 0 8px rgba(61,224,255,.4))}
+.fmarca .fnom{background:linear-gradient(90deg,#fff,#CFF7FF 55%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fcurso{font-size:.8rem;font-weight:700;color:var(--mut);border:1px solid var(--bd);border-radius:999px;padding:.1rem .6rem;background:var(--chip)}
+/* El modo claro ya no existe */
+#bTema{display:none!important}
+
+/* ---------- Tarjetas con borde degradado + foco de luz que sigue al ratón ---------- */
+.card,.mod,.tile,.precio{
+  position:relative;isolation:isolate;
+  border:1px solid transparent;
+  background:
+    radial-gradient(120% 90% at 100% 100%,rgba(255,150,20,.20),transparent 60%) padding-box,
+    linear-gradient(135deg,rgba(255,206,110,.13) 0%,rgba(255,150,30,.05) 34%,rgba(0,0,0,0) 58%) padding-box,
+    linear-gradient(160deg,#1B1109 0%,#0F0A05 55%,#080503 100%) padding-box,
+    linear-gradient(135deg,#FFE09A,#E8901E 30%,#6B3508 55%,#F0A23A 80%,#FFD58A) border-box;
+  box-shadow:var(--sombra),inset 0 1px 0 rgba(255,228,160,.5),inset 0 0 34px rgba(255,150,20,.12),inset 0 -26px 44px -26px rgba(255,120,0,.28),0 0 0 1px rgba(255,170,50,.06);
+  }
+/* Capa de ámbar cristalizado: reflejo diagonal + destellos finos */
+.card::before,.mod::before,.tile::before,.precio::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(115deg,transparent 0 18%,rgba(255,236,190,.16) 22%,rgba(255,236,190,.03) 30%,transparent 34%,transparent 58%,rgba(255,220,150,.10) 61%,transparent 66%),
+    radial-gradient(1.5px 1.5px at 22% 30%,rgba(255,240,200,.9),transparent 60%),
+    radial-gradient(1.2px 1.2px at 71% 22%,rgba(255,230,170,.8),transparent 60%),
+    radial-gradient(1.8px 1.8px at 84% 68%,rgba(255,245,215,.85),transparent 60%),
+    radial-gradient(1.2px 1.2px at 12% 78%,rgba(255,225,160,.7),transparent 60%),
+    radial-gradient(1px 1px at 48% 55%,rgba(255,235,180,.6),transparent 60%)}
+.card{border-radius:1.1rem}
+.card::after,.mod::after,.tile::after,.precio::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;
+  background:radial-gradient(18rem circle at var(--mx,50%) var(--my,0%),rgba(255,200,100,.24),transparent 62%);opacity:0;transition:opacity .25s}
+.card:hover::after,.mod:hover::after,.tile:hover::after,.precio:hover::after{opacity:1}
+/* Las tarjetas grandes de la app (.card) crecen menos para no molestar al leer */
+/* Tarjeta que «se despega» del fondo: crece, se inclina hacia el puntero y proyecta sombra.
+   Al perder el foco hace el camino inverso. También con teclado (:focus-within). */
+.card,.mod,.tile,.precio{transform:perspective(900px) translateY(0) rotateX(0deg) rotateY(0deg) scale(1);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.card:hover,.mod:hover,.tile:hover,.precio:hover,
+.card:focus-within,.mod:focus-within,.tile:focus-within,.precio:focus-within{
+  transform:perspective(900px) translateY(-8px) rotate(4.5deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.045);
+  transition:transform .18s ease-out,box-shadow .35s ease;
+  z-index:3;
+  box-shadow:0 38px 60px -22px rgba(0,0,0,.95),0 18px 36px -14px rgba(0,0,0,.7),0 0 46px -12px var(--glow),0 0 0 1px rgba(198,255,61,.22)}
+.card:hover{transform:perspective(1400px) translateY(-4px) rotate(1.2deg) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(1.012)}
+.card:focus-within,.mod:focus-within,.tile:focus-within,.precio:focus-within{--rx:0deg;--ry:0deg}
+.mod{overflow:hidden}
+.precio{border-width:3px;border-radius:1.6rem;
+  box-shadow:0 30px 70px -34px var(--glow),0 0 60px -30px var(--glow2)}
+.hero{border:1px solid transparent;background:linear-gradient(160deg,#1B1109,#0A0603) padding-box,linear-gradient(135deg,#FFE09A,#E8901E 40%,#6B3508 70%,#F0A23A) border-box}
+
+/* ---------- Botones: cristal con borde de neón; el principal, un degradado con luz interior ---------- */
+button{background:linear-gradient(180deg,rgba(36,52,104,.88),rgba(16,24,54,.92));color:var(--tx);border:1px solid rgba(130,160,240,.4);border-radius:.85rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.11),0 8px 18px -12px rgba(0,0,0,.9);
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s,background .25s,filter .25s}
+button:hover:not(:disabled){border-color:var(--acc2);background:linear-gradient(180deg,rgba(48,72,138,.92),rgba(20,32,72,.94));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(61,224,255,.4),0 12px 26px -8px rgba(61,224,255,.55);transform:translateY(-2px)}
+button:active:not(:disabled){transform:translateY(0) scale(.97)}
+button.pri,.btn{position:relative;overflow:hidden;isolation:isolate;border:0;border-radius:999px;color:#04131A;font-weight:800;letter-spacing:.01em;text-shadow:none;
+  background:linear-gradient(135deg,#E2FF6A 0%,#66F3B8 46%,#38D6FF 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -3px 9px rgba(0,90,110,.3),0 0 0 1px rgba(255,255,255,.2),0 12px 30px -8px rgba(61,224,255,.6),0 4px 14px -4px rgba(198,255,61,.4)}
+button.pri::after,.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:skewX(-20deg);transition:left .65s ease;pointer-events:none}
+button.pri:hover:not(:disabled),.btn:hover{background:linear-gradient(135deg,#EDFF8A 0%,#7CF7C6 46%,#5BE0FF 100%);color:#04131A;border:0;transform:translateY(-3px) scale(1.03);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 9px rgba(0,90,110,.3),0 0 0 1px rgba(255,255,255,.3),0 18px 40px -8px rgba(61,224,255,.8),0 6px 18px -4px rgba(198,255,61,.55)}
+button.pri:hover::after,.btn:hover::after{left:130%}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn .fl{display:inline-block;margin-left:.5rem;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.btn:hover .fl{transform:translateX(6px)}
+.btn.borde{color:#fff;border:2px solid transparent;
+  background:linear-gradient(rgba(6,10,24,.8),rgba(6,10,24,.8)) padding-box,linear-gradient(135deg,var(--acc),var(--acc2) 55%,var(--acc3)) border-box;
+  box-shadow:0 0 26px -10px rgba(61,224,255,.55),inset 0 1px 0 rgba(255,255,255,.1)}
+.btn.borde::after{opacity:.3}
+.btn.borde:hover{color:#fff;border:2px solid transparent;
+  background:linear-gradient(rgba(16,34,66,.78),rgba(16,34,66,.78)) padding-box,linear-gradient(135deg,var(--acc),var(--acc2) 55%,var(--acc3)) border-box;
+  box-shadow:0 0 36px -6px rgba(61,224,255,.8),inset 0 1px 0 rgba(255,255,255,.16)}
+
+/* ---------- Control de zoom: cápsula de cristal con regla y aguja luminosa ---------- */
+.zoom{display:inline-flex;align-items:center;gap:.45rem;padding:.26rem .4rem .26rem .65rem;border-radius:999px;border:1px solid transparent;
+  background:linear-gradient(rgba(6,10,26,.78),rgba(6,10,26,.78)) padding-box,linear-gradient(135deg,rgba(61,224,255,.95),rgba(255,61,168,.7) 60%,rgba(198,255,61,.85)) border-box;
+  box-shadow:0 0 24px -8px rgba(61,224,255,.6),inset 0 1px 0 rgba(255,255,255,.08);text-shadow:none}
+.zoom .zl{width:1.3rem;height:1.3rem;color:var(--acc2);filter:drop-shadow(0 0 6px rgba(61,224,255,.9));flex:none}
+.zoom .zb{width:2rem;height:2rem;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;line-height:1;
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.28),rgba(61,224,255,.14) 52%,rgba(8,14,36,.95));border:1px solid rgba(61,224,255,.65);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 12px -4px rgba(61,224,255,.8)}
+.zoom .zb svg{width:1rem;height:1rem}
+.zoom .zb:hover:not(:disabled){transform:scale(1.14);border-color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 18px rgba(61,224,255,.95)}
+.zoom .zb:active:not(:disabled){transform:scale(.94)}
+.zdial{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:2px;width:6.6rem;height:2rem;padding:.35rem .3rem;cursor:pointer;touch-action:none;border-radius:.6rem;outline:none}
+.zdial:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.zdial i{flex:1 1 0;max-width:3px;min-width:2px;border-radius:3px;background:#34467A;transition:background .2s,box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.zdial i.on{background:linear-gradient(180deg,var(--acc),var(--acc2))}
+.zdial i.cur{background:#fff;transform:scaleY(1.18);box-shadow:0 0 8px #fff,0 0 16px var(--acc2),0 0 28px var(--acc2)}
+.zdial:hover i:not(.on):not(.cur){background:#4D63A3}
+.zv{min-width:3.1rem;text-align:center;font:700 .95rem/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--acc2);text-shadow:0 0 10px rgba(61,224,255,.7)}
+
+/* ---------- Legibilidad sobre el cielo: microsombra oscura en los textos sueltos ---------- */
+body{text-shadow:0 0 2px #000,0 1px 3px #000,0 0 8px rgba(0,0,0,.95),0 0 18px rgba(0,0,0,.85),0 0 34px rgba(0,0,0,.6)}
+.sub{color:#DCE4FF}
+.card,.mod,.tile,.precio,.hero,button,.btn,input,select,textarea,.tip,.zoom,.ayuda,.fcurso,#efic,header,code,.chip{text-shadow:none}
+.fnom,h1 em,.palabra,.cifra,.fmarca .fnom{text-shadow:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+.tabs button.act,.letras button.act,.chips button.act,.seg button.act{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#05070F;border-color:transparent}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+
+/* ---------- Títulos y detalles con degradado ---------- */
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2) 60%,#9BA8FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.palabra{background:linear-gradient(90deg,#fff,#CFF7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.barra>i,.progreso-ses>i{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc3));background-size:200% 100%;animation:fluye 4s linear infinite}
+@keyframes fluye{to{background-position:-200% 0}}
+.anillo{background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--chip) 0)}
+.cifra{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cifra small{-webkit-text-fill-color:var(--tx)}
+
+/* ---------- Aparecer al hacer scroll (portada) ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+
+/* Aciertos y fallos: color + símbolo + borde */
+.ops button.ok,.opsq button.ok{border-width:3px}
+.ops button.mal,.opsq button.mal{border-width:3px;border-style:dashed}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .card:hover,.mod:hover,.tile:hover,.precio:hover{transform:none!important}
+}
+body.quieto .card:hover,body.quieto .mod:hover,body.quieto .tile:hover,body.quieto .precio:hover{transform:none!important}
+body.quieto *,body.quieto *::before,body.quieto *::after{animation:none!important;transition:none!important}
+
+.zoom.arrastra{cursor:grabbing}.zoom.arrastra .zdial{touch-action:none}
+
+/* Etiqueta superior de la portada: píldora de cristal con punto luminoso */
+p.kick.mono{display:inline-flex;align-items:center;gap:.65rem;padding:.5rem 1.1rem .5rem .9rem;border-radius:999px;font-family:inherit;font-weight:700;font-size:.9rem;letter-spacing:.03em;color:#E9FBFF;text-shadow:none;
+  background:linear-gradient(rgba(8,14,34,.72),rgba(8,14,34,.72)) padding-box,linear-gradient(90deg,#C6FF3D,#3DE0FF 55%,#FF3DA8) border-box;border:1.5px solid transparent;box-shadow:0 8px 26px -10px rgba(61,224,255,.5)}
+p.kick .pt{width:.55rem;height:.55rem;border-radius:50%;background:#C6FF3D;box-shadow:0 0 0 3px rgba(198,255,61,.22),0 0 12px #C6FF3D;animation:ptlate 2.4s ease-in-out infinite}
+@keyframes ptlate{50%{box-shadow:0 0 0 6px rgba(198,255,61,0),0 0 16px #C6FF3D}}
+/* Etiquetas de las tarjetas: sans en mayúsculas con filete */
+.mod .n.mono{font-family:inherit;font-weight:800;font-size:.78rem;letter-spacing:.16em;display:flex;align-items:center;gap:.6rem}
+.mod .n.mono::before{content:"";width:1.5rem;height:2px;border-radius:2px;background:currentColor;box-shadow:0 0 8px currentColor}
+
+/* Índice de inicio */
+.ind .hero{cursor:pointer}
+.ind .hero small{display:block}
+.prog{height:.55rem;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:.7rem;border:1px solid rgba(255,255,255,.12)}
+.prog i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#C6FF3D,#3DE0FF)}
+details.card>summary{cursor:pointer;list-style:none}
+header .grp{flex-wrap:wrap;min-width:0;max-width:100%}header{overflow-x:clip}
+
+.pie-legal{max-width:60rem;margin:1.5rem auto 5rem;padding:0 1rem;text-align:center;font-size:.9rem;color:#C9D3F0}.pie-legal a{color:#F2F5FF}
+footer a{color:inherit;text-decoration:underline}
+
+/* Móvil: la cabecera no puede tener desenfoque, o la barra inferior fija se pega a la cabecera en vez de a la pantalla */
+@media (max-width:760px){ body>header{backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;filter:none;background:rgba(8,13,28,.96)} }

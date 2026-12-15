@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2027">
+<meta name="theme-color" content="#05070F">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="logo_fonora.svg">
 <link rel="icon" type="image/png" href="iconos/icono-192.png">
 <link rel="apple-touch-icon" href="iconos/icono-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Inglés EOI">
+<meta name="apple-mobile-web-app-title" content="Fonora">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Inglés EOI · A1 a C2</title>
+<title>Fonora · Inglés EOI A1 a C2</title>
 <style>
 :root{--z:19px}
 html{font-size:var(--z)}
@@ -73,10 +74,11 @@ label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
 .big{font-size:1.6rem;font-weight:800}
 </style>
 <link rel="stylesheet" href="estilo_pro.css">
+<link rel="stylesheet" href="estilo_fonora.css">
 </head>
-<body class="claro">
+<body class="oscuro">
 <header>
- <h1 id="logo">🇬🇧 Inglés EOI</h1>
+ <h1 id="logo"><span class="marca fmarca"><img class="flogo" src="logo_fonora.svg" alt=""><span class="fnom">Fonora</span></span><span class="fcurso">🇬🇧 Inglés EOI</span></h1>
  <select id="selPerfil" title="Perfil"></select>
  <div class="grp">
   <button id="bInicio">🏠 Inicio</button>
@@ -85,12 +87,18 @@ label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
  </div>
  <div class="grp">
   <button id="bTema" title="Tema claro / oscuro">🌓</button>
-  <button id="bZmenos" title="Reducir texto">🔍−</button>
-  <button id="bZmas" title="Ampliar texto">🔍+</button>
+  <div class="zoom" role="group" aria-label="Tamaño del texto">
+   <svg class="zl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+   <button class="zb" id="bZmenos" type="button" title="Reducir texto" aria-label="Reducir texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+   <div class="zdial"></div>
+   <button class="zb" id="bZmas" type="button" title="Ampliar texto" aria-label="Ampliar texto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+   <output class="zv" aria-live="polite">100%</output>
+  </div>
  </div>
  <div id="efic"></div>
 </header>
 <main id="vista"></main>
+<footer class="pie-legal"><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="cookies.html">Cookies</a> · <a href="condiciones.html">Condiciones</a><br><small>Imagen de fondo: <a href="https://www.eso.org/public/images/eso0931a/">ESO</a> (NGC 4945), <a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>, recortada y oscurecida.</small></footer>
 
 <script>
 /* ===================== DATOS: registro de módulos ===================== */
@@ -100,16 +108,19 @@ function MODULO(m){ MODULOS.push(m); }
 const VOCES={gbF:'Sonia (británica)',gbM:'Ryan (británico)',gbF2:'Libby (británica)',gbM2:'Thomas (británico)',usF:'Jenny (americana)',usM:'Guy (americano)',ieF:'Emily (irlandesa)',ieM:'Connor (irlandés)',auF:'Natasha (australiana)',auM:'William (australiano)',esF:'Elvira (española)',esM:'Álvaro (español)'};
 const DESTREZAS={gramatica:'Gramática y uso',vocab:'Vocabulario',lectura:'Comprensión lectora',escucha:'Comprensión oral',escritura:'Producción escrita',oral:'Producción oral',mediacion:'Mediación',prueba:'Prueba de nivel',muestra:'Muestra de formatos',examen:'Simulacro de examen EOI'};
 </script>
+<script src="efectos.js" defer></script>
+<script src="voz.js" defer></script>
+<script src="fondo.js" defer></script>
 <script src="datos/_lista.js"></script>
 <script src="vocab_core.js"></script>
-<script src="vocab_ui.js"></script><script src="sincro.js"></script><script src="movil.js"></script>
+<script src="vocab_ui.js"></script><script src="sincro.js"></script><script src="movil.js"></script><script src="escalera.js"></script><script src="reconstruir.js"></script><script src="sonidos.js"></script><script src="lecciones.js"></script><script src="gramatica_extra.js"></script>
 <script>
 /* ===================== ESTADO Y PERFILES ===================== */
 const LS='inglesEOI_v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function nuevoPerfil(){ return {creado:Date.now(),prueba:null,stats:{tot:{ok:0,n:0},des:{},dias:{},rec:[]},srs:{},hechos:{}}; }
-function cargar(){ try{ const s=JSON.parse(localStorage.getItem(LS)); if(s&&s.perfiles) return s; }catch(e){} return {perfiles:{'Antonio':nuevoPerfil()},actual:'Antonio',aj:{tema:'claro',zoom:19,vel:1}}; }
+function cargar(){ try{ const s=JSON.parse(localStorage.getItem(LS)); if(s&&s.perfiles) return s; }catch(e){} return {perfiles:{'Antonio':nuevoPerfil()},actual:'Antonio',aj:{tema:'oscuro',zoom:19,vel:1}}; }
 let DB=cargar();
 function guardar(){ try{ localStorage.setItem(LS,JSON.stringify(DB)); }catch(e){} }
 const P=()=>DB.perfiles[DB.actual];
@@ -126,7 +137,8 @@ function cabecera(){
   const s=P().stats, r=s.rec.slice(-50);
   $('#efic').innerHTML=`Eficacia: ${pct(s.tot)}% <small>(${s.tot.n})</small> · Últimas 50: ${pct({ok:r.filter(x=>x).length,n:r.length})}%`;
 }
-function aplicarAjustes(){ document.body.className=(DB.aj.tema==='oscuro'?'oscuro':'claro')+(DB.aj.quieto?' quieto':''); document.documentElement.style.setProperty('--z',DB.aj.zoom+'px'); }
+function aplicarAjustes(){ document.body.className='oscuro'+(DB.aj.quieto?' quieto':''); document.documentElement.style.setProperty('--z',DB.aj.zoom+'px'); if(window.fzRefresh)fzRefresh(); }
+window.fzoomApi={min:12,max:40,step:2,get:()=>DB.aj.zoom,set:v=>{DB.aj.zoom=v;guardar();aplicarAjustes();},pct:v=>Math.round(v/19*100)+'%'};
 function llenarPerfiles(){
   const s=$('#selPerfil'); s.innerHTML=Object.keys(DB.perfiles).map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__nuevo">➕ Nuevo perfil…</option>'; s.value=DB.actual;
 }
@@ -177,10 +189,9 @@ async function reproducirLista(lineas,base,onLinea){
 }
 function selVel(){ return `<label class="leyenda">Velocidad <select class="vel">${[0.75,0.85,1,1.15].map(v=>`<option value="${v}" ${v==(DB.aj.vel||1)?'selected':''}>${v===1?'normal':v+'×'}</option>`).join('')}</select></label>`; }
 function enlazarVel(){ document.querySelectorAll('.vel').forEach(s=>s.onchange=()=>{ DB.aj.vel=+s.value; guardar(); if(audioActual) audioActual.playbackRate=DB.aj.vel; }); }
-const avisoVoz=`<div id="avisoVoz" class="aviso oculto">🔈 Este audio suena con la voz del navegador porque aún no se han generado los audios realistas. Ejecuta <b>generar_audios.py</b> (mira «Cómo generar los audios» en Inicio).</div>`;
+const avisoVoz='';
 
 /* ===================== MICRÓFONO ===================== */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let grab=null;
 async function grabar(btn, onFin){
   if(grab){ grab.stop(); return; }
@@ -191,14 +202,21 @@ async function grabar(btn, onFin){
     rec.onstop=()=>{ st.getTracks().forEach(t=>t.stop()); grab=null; btn.classList.remove('rec'); btn.textContent='🎙️ Grabarme';
       onFin(URL.createObjectURL(new Blob(ch,{type:rec.mimeType||'audio/webm'}))); };
     rec.start(); grab=rec; btn.classList.add('rec'); btn.textContent='⏹ Parar grabación';
-  }catch(e){ alert('No se puede usar el micrófono: '+e.message+'\nUsa Chrome o Edge y permite el micrófono.'); }
+  }catch(e){ alert(textoErrorMic(e)); }
 }
-function reconocer(onTexto,onError){
-  if(!SR){ onError('Tu navegador no tiene reconocimiento de voz. Usa Chrome o Edge.'); return; }
-  const r=new SR(); r.lang='en-GB'; r.interimResults=false; r.maxAlternatives=1;
-  r.onresult=e=>onTexto(e.results[0][0].transcript);
-  r.onerror=e=>onError('Error de reconocimiento: '+e.error);
-  r.start(); return r;
+
+
+function textoErrorMic(e){
+  const n=e&&e.name;
+  if(n==='NotAllowedError'||n==='SecurityError') return 'El micrófono está bloqueado.\nPulsa el candado 🔒 junto a la dirección de la web, permite el micrófono y recarga la página.';
+  if(n==='NotFoundError'||n==='OverconstrainedError') return 'No se detecta ningún micrófono. Conecta uno y vuelve a intentarlo.';
+  if(n==='NotReadableError') return 'Otro programa está usando el micrófono. Ciérralo e inténtalo de nuevo.';
+  return 'No se puede usar el micrófono en este navegador. Prueba con Chrome o Edge.';
+}
+function avisoMic(v){
+  const poner=txt=>{ if(!v.isConnected||v.querySelector('#avMic')) return; const d=document.createElement('div'); d.className='card'; d.id='avMic'; d.innerHTML=`<div class="aviso"><b>🎙️ Micrófono</b><br>${txt}</div>`; const p=v.firstElementChild; if(p) p.after(d); else v.appendChild(d); };
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return poner('Este navegador no permite usar el micrófono aquí. Para los ejercicios de pronunciación usa Chrome o Edge y abre la web con https.');
+  if(navigator.permissions&&navigator.permissions.query) navigator.permissions.query({name:'microphone'}).then(s=>{ if(s.state==='denied') poner('El micrófono está bloqueado. Pulsa el candado 🔒 junto a la dirección de la web, permite el micrófono y recarga la página para practicar la pronunciación.'); }).catch(()=>{});
 }
 
 /* ===================== COMPARAR TEXTOS (dictado y voz) ===================== */
@@ -250,12 +268,21 @@ function abrirModulo(id){
   const m=MODULOS.find(x=>x.id===id); if(!m) return;
   pararAudio();
   run={m, i:0, ok:0, n:0, prueba:!!m.prueba, resPrueba:{}, item:null};
-  if(m.intro){ vista().innerHTML=`<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${m.items.length} ejercicios</span></div>${m.intro}<div class="botones"><button class="pri" id="bEmp">Empezar ▶</button></div></div>`; $('#bEmp').onclick=mostrarItem; }
+  const lec=window.htmlLeccion?htmlLeccion(m.id):''; if(lec||m.intro){ vista().innerHTML=`<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${m.items.length} ejercicios</span></div>${lec||m.intro}${lec?'':'<div class="botones"><button class="pri" id="bEmp">Empezar ▶</button></div>'}</div>`; if(lec) bindLeccion(vista(),mostrarItem); else { $('#bEmp').onclick=mostrarItem; ejemplosOir(); } }
   else mostrarItem();
 }
+/* En las explicaciones, todo ejemplo en inglés (<i>…</i>) se puede tocar para oírlo. */
+function ejemplosOir(){
+  if(!document.getElementById('oyecss')){ const st=document.createElement('style'); st.id='oyecss'; st.textContent='.oye{cursor:pointer;border-bottom:2px dotted var(--acc2,#5CE1E6);padding:0 .15em;border-radius:4px}.oye::before{content:"🔊 ";font-style:normal;font-size:.85em}.oye:hover,.oye:focus{background:rgba(92,225,230,.18);outline:none}'; document.head.appendChild(st); }
+  const card=document.querySelector('#bEmp')?.closest('.card'); if(!card) return; let n=0;
+  card.querySelectorAll('i').forEach(el=>{ const t=el.textContent.trim(); if(!t||/[¿¡ñáéíóú]|\b(el|la|los|las|que|una|por|con|para|yo|tú|nunca|igual)\b/i.test(t)) return;
+    n++; el.classList.add('oye'); el.tabIndex=0; el.setAttribute('role','button'); el.title='Toca para escucharlo';
+    const dice=()=>{ pararAudio(); hablarNavegador(t.replace(/\s*[·→]\s*/g,'. ').replace(/\//g,' or '),'gbF',DB.aj.vel||1); };
+    el.onclick=dice; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); dice(); } }; });
+  if(n){ const nota=document.createElement('div'); nota.className='leyenda'; nota.textContent='🔊 Toca cualquier ejemplo en inglés (el que lleva el altavoz) para oírlo. Escúchalos antes de empezar.'; const meta=card.querySelector('.meta'); if(meta) meta.after(nota); } }
 function marco(cuerpo){
   const m=run.m;
-  return `<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${run.i+1} de ${m.items.length}</span></div>${avisoVoz}${cuerpo}
+  return `<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${run.i+1} de ${m.items.length}${window.LECCIONES&&LECCIONES[m.id]?' <button id="bLec" type="button">📖 Explicación</button>':''}</span></div>${avisoVoz}${cuerpo}
   <div class="botones" id="pie"></div><div class="botones" style="margin-top:.8rem"><button id="bSalir">✖ Salir del módulo</button></div></div>`;
 }
 function pie(html){ $('#pie').innerHTML=html; }
@@ -271,6 +298,7 @@ function mostrarItem(){
   $('#bSalir').onclick=irInicio;
   if(vozAviso){ const a=$('#avisoVoz'); if(a) a.classList.remove('oculto'); }
   R.bind(it,des);
+  { const bl=$('#bLec'); if(bl) bl.onclick=()=>abrirLeccionOv(run.m.id); }
   enlazarVel();
 }
 /* Baraja las opciones para que la respuesta correcta no esté siempre en el mismo sitio */
@@ -279,13 +307,19 @@ function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.rand
 function barajar(it){ if(it.t==='mc') return barajarQ(it); if(it.qs) return {...it, qs:it.qs.map(barajarQ)}; return it; }
 function contar(ok){ run.n++; if(ok) run.ok++; }
 
+/* Oír frases de gramática (huecos): antes de contestar suena con una pausa en el hueco; al contestar suena la frase completa. Voz del navegador (en la versión definitiva, audios de Azure). */
+function fraseGram(it,resp){ const q=String(it.q||''); if(q.indexOf('___')<0||/[¿¡ñ]|\b(el|la|los|las|que|una|por|con|para|está|soy|eres|yo|tú)\b/i.test(q)) return null; const base=q.replace(/\s*\([^)]*\)\s*$/,''); return {hueco:base.replace(/\s*___\s*/,', ').replace(/\s+([,.?!])/g,'$1'), llena:base.replace(/(\s*)___/,(m,sp)=>/^['’]/.test(resp)?resp:sp+resp)}; }
+function oirHtml(it,resp){ return fraseGram(it,resp)?`<div class="botones"><button id="bOirG">🔊 Escuchar la frase</button>${selVel()}</div><div class="leyenda" id="oirNota">Suena la frase completa, para que tengas la referencia antes de contestar.</div>`:''; }
+function oirBind(it,resp){ const f=fraseGram(it,resp); const b=$('#bOirG'); if(!f||!b) return null; const a=$('#avisoVoz'); if(a) a.remove(); let hecho=false;
+  b.onclick=()=>{ pararAudio(); hablarNavegador(f.llena,it.v||'gbF',DB.aj.vel||1); };
+  return ()=>{ hecho=true; b.textContent='🔊 Oír la frase completa'; const n=$('#oirNota'); if(n) n.textContent='Frase completa: '+f.llena; pararAudio(); hablarNavegador(f.llena,it.v||'gbF',DB.aj.vel||1); }; }
 /* ---------- Tipos de ejercicio ---------- */
 const RENDER={};
 // Opción múltiple
 RENDER.mc={
-  html:(it)=>`${it.ctx?`<div class="texto">${esc(it.ctx)}</div>`:''}<div class="q">${esc(it.q)}</div><div class="ops">${it.ops.map((o,i)=>`<button data-op="${i}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`,
-  bind:(it,des)=>{ document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
-    const i=+b.dataset.op, ok=i===it.ok; registrar(ok,des); contar(ok);
+  html:(it)=>`${it.ctx?`<div class="texto">${esc(it.ctx)}</div>`:''}<div class="q">${esc(it.q)}</div>${oirHtml(it,it.ops[it.ok])}<div class="ops">${it.ops.map((o,i)=>`<button data-op="${i}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`,
+  bind:(it,des)=>{ const oir=oirBind(it,it.ops[it.ok]); document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.op, ok=i===it.ok; registrar(ok,des); contar(ok); if(oir) oir();
     document.querySelectorAll('[data-op]').forEach(x=>{ x.disabled=true; if(+x.dataset.op===it.ok) x.classList.add(ok?'ok':'mal'); });
     if(!ok) b.classList.add('tuyo');
     $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✅ ¡Correcto!':'❌ No. La correcta era «'+esc(it.ops[it.ok])+'» (en rojo).'}</b>${it.exp?'<br>'+esc(it.exp):''}</div>`;
@@ -294,9 +328,9 @@ RENDER.mc={
 // Hueco para escribir
 const normG=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
 RENDER.gap={
-  html:(it)=>`<div class="q">${esc(it.q).replace('___','<input type="text" class="gap" id="gIn" autocomplete="off" autocapitalize="off" spellcheck="false">')}</div>${it.pista?`<div class="leyenda">Pista: ${esc(it.pista)}</div>`:''}<div id="fb"></div>`,
-  bind:(it,des)=>{ pie(`<button class="pri" id="bComp">Comprobar</button>`); const f=()=>{
-      const v=normG($('#gIn').value); if(!v) return; const ok=it.a.map(normG).includes(v); registrar(ok,des); contar(ok);
+  html:(it)=>`<div class="q">${esc(it.q).replace('___','<input type="text" class="gap" id="gIn" autocomplete="off" autocapitalize="off" spellcheck="false">')}</div>${it.pista?`<div class="leyenda">Pista: ${esc(it.pista)}</div>`:''}${oirHtml(it,it.a[0])}<div id="fb"></div>`,
+  bind:(it,des)=>{ const oir=oirBind(it,it.a[0]); pie(`<button class="pri" id="bComp">Comprobar</button>`); const f=()=>{
+      const v=normG($('#gIn').value); if(!v) return; const ok=it.a.map(normG).includes(v); registrar(ok,des); contar(ok); if(oir) oir();
       $('#gIn').disabled=true; $('#gIn').style.background=ok?'var(--ok)':'var(--mal)'; $('#gIn').style.color=ok?'var(--okTx)':'var(--malTx)';
       $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✅ ¡Correcto!':'❌ No. La respuesta era: «'+esc(it.a[0])+'»'}</b>${it.a.length>1?`<br><span class="leyenda">También vale: ${esc(it.a.slice(1).join(' / '))}</span>`:''}${it.exp?'<br>'+esc(it.exp):''}</div>`; siguienteBtn(); };
     $('#bComp').onclick=f; $('#gIn').onkeydown=e=>{ if(e.key==='Enter') f(); }; $('#gIn').focus(); }
@@ -313,16 +347,17 @@ RENDER.shadow={
   html:(it)=>`<div class="q">🗣️ Shadowing: escucha, repite imitando el ritmo y la entonación, y compárate.</div>
    <div class="texto en" id="sTxt">${esc(it.text)}</div>${it.es?`<div class="leyenda">${esc(it.es)}</div>`:''}
    <div class="botones"><button class="pri" id="bPlay">▶ Escuchar original</button>${selVel()}<button id="bRec">🎙️ Grabarme</button><button id="bMia" disabled>🔁 Oír mi grabación</button><button id="bAmbas" disabled>⇄ Original + la mía</button></div>
-   <div class="botones"><button id="bSR">🎯 Comprobar pronunciación (reconocimiento de voz)</button><label class="leyenda"><input type="checkbox" id="chkOcultar"> Ocultar el texto (más difícil)</label></div><div id="fb"></div>`,
+   <div class="leyenda">🎙️ Para que la comparación sea fiable, graba en un sitio silencioso y cerca del micrófono: el ruido y el eco empeoran el resultado.</div>
+   <div class="botones"><label class="leyenda"><input type="checkbox" id="chkOcultar"> Ocultar el texto (más difícil)</label></div><div id="vozLab"></div><div id="fb"></div>`,
   bind:(it,des)=>{ let mia=null;
     $('#bPlay').onclick=()=>reproducir(it.id,it.text,it.v);
     $('#chkOcultar').onchange=e=>$('#sTxt').style.filter=e.target.checked?'blur(8px)':'';
-    $('#bRec').onclick=()=>grabar($('#bRec'),url=>{ mia=url; $('#bMia').disabled=false; $('#bAmbas').disabled=false; });
+    $('#bRec').onclick=()=>grabar($('#bRec'),url=>{ mia=url; $('#bMia').disabled=false; $('#bAmbas').disabled=false;
+      const lab=$('#vozLab'); if(!lab) return;
+      if(!window.VozLab){ lab.innerHTML='<p class="leyenda">El comparador de voz no se ha cargado. Recarga la página.</p>'; return; }
+      VozLab.comparar('audios/'+it.id+'.mp3',url,lab); });
     $('#bMia').onclick=()=>{ pararAudio(); const a=new Audio(mia); audioActual=a; a.play(); };
     $('#bAmbas').onclick=async()=>{ await reproducir(it.id,it.text,it.v); await new Promise(r=>setTimeout(r,400)); const a=new Audio(mia); audioActual=a; a.play(); };
-    $('#bSR').onclick=()=>{ $('#bSR').textContent='🎤 Escuchando… di la frase'; reconocer(t=>{ $('#bSR').textContent='🎯 Comprobar pronunciación (reconocimiento de voz)'; const c=comparar(it.text,t);
-        $('#fb').innerHTML=`<div class="fb ${c.pct>=85?'bien':'malo'}"><b>El reconocedor ha entendido el ${c.pct}% de las palabras.</b><div class="texto" style="margin-top:.4rem">${c.html}</div><div class="leyenda">Ha entendido: «${esc(t)}». Las palabras en rojo son las que conviene practicar. Es una ayuda, no un juez: a veces falla con palabras sueltas.</div></div>`; },
-        e=>{ $('#bSR').textContent='🎯 Comprobar pronunciación (reconocimiento de voz)'; $('#fb').innerHTML=`<div class="fb malo">${esc(e)}</div>`; }); };
     pie(`<span class="leyenda">¿Qué tal te ha salido?</span><button id="bBien">👍 Bien</button><button id="bRep">🔁 Tengo que repetirla más</button>`);
     $('#bBien').onclick=()=>{ registrar(true,des); contar(true); run.i++; mostrarItem(); };
     $('#bRep').onclick=()=>{ registrar(false,des); contar(false); run.i++; mostrarItem(); }; }
@@ -583,17 +618,54 @@ function verProgreso(){
 }
 
 /* ===================== ARRANQUE ===================== */
+
+/* ===================== ÍNDICE DE INICIO ===================== */
+let secInicio=null;
+const NIV_TXT={TEST:['Prueba de nivel','Mide cada destreza y te dice por dónde empezar'],A1:['Nivel A1','Principiante'],A2:['Nivel A2','Elemental'],B1:['Nivel B1','Intermedio'],B2:['Nivel B2','Intermedio alto'],C1:['Nivel C1','Avanzado'],C2:['Nivel C2','Dominio'],EXAM:['Simulacros EOI','Exámenes completos con el formato oficial']};
+function instalarIndice(){
+  const original=irInicio;
+  irInicio=function(){
+    original(); window.scrollTo(0,0);
+    const v=vista(), cards=[...v.children], porNivel={}, resto=[];
+    cards.forEach(c=>{ const s=c.querySelector(':scope > h2 > .niv'); if(s&&c.querySelector('.modgrid')){ const nv=['TEST','A1','A2','B1','B2','C1','C2','EXAM'].find(n=>s.classList.contains(n)); if(nv){ porNivel[nv]=c; c.remove(); return; } } resto.push(c); });
+    if(secInicio&&porNivel[secInicio]){
+      [...v.children].forEach(c=>c.remove());
+      const t=NIV_TXT[secInicio];
+      const barra=document.createElement('div'); barra.className='botones'; barra.style.margin='0 0 .9rem';
+      barra.innerHTML=`<button id="bIndice">◀ Índice</button>`;
+      v.appendChild(barra); v.appendChild(porNivel[secInicio]);
+      $('#bIndice').onclick=()=>{ secInicio=null; irInicio(); };
+      return;
+    }
+    const idx=document.createElement('div'); idx.className='card';
+    idx.innerHTML=`<h2>🗺️ Elige por dónde empezar ${ayudaI('Índice','Cada tarjeta abre un nivel con sus ejercicios. Empieza por la prueba de nivel si no sabes cuál te corresponde; la barra muestra cuántos módulos has hecho.')}</h2><div class="heroes ind"></div>`;
+    const g=idx.querySelector('.ind');
+    ['TEST','A1','A2','B1','B2','C1','C2','EXAM'].forEach(nv=>{
+      const c=porNivel[nv]; if(!c) return;
+      const ms=MODULOS.filter(m=>nv==='EXAM'?m.examen:(m.nivel===nv&&!m.examen)), hechos=ms.filter(m=>P().hechos[m.id]||(m.examen&&(P().examenes||[]).some(e=>e.id===m.id))).length, pc=ms.length?Math.round(100*hechos/ms.length):0, t=NIV_TXT[nv];
+      const d=document.createElement('div'); d.className='hero'; d.tabIndex=0; d.setAttribute('role','button');
+      d.innerHTML=`<div class="gran"><span class="niv ${nv}">${nv==='TEST'?'PRUEBA':nv==='EXAM'?'EXAMEN':nv}</span></div><b>${t[0]}</b><small>${t[1]}</small><small>${ms.length} módulos · ${hechos} hechos (${pc}%)</small><div class="prog" aria-hidden="true"><i style="width:${pc}%"></i></div>`;
+      const ir=()=>{ secInicio=nv; irInicio(); }; d.onclick=ir; d.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); ir(); } };
+      g.appendChild(d);
+    });
+    const heroes=v.querySelector(':scope > .heroes');
+    (heroes||v.firstElementChild).after(idx);
+    resto.forEach(c=>{ if(!c.querySelector('h2')&&c.querySelector('h3')) c.remove(); });   // fuera la nota técnica de audios/micrófono
+    avisoMic(v);
+  };
+}
 function iniciar(){
   if(window.instalarVocabUI&&!window._vxInst){ window._vxInst=1; instalarVocabUI(); }
   if(window.instalarSincro&&!window._sinInst){ window._sinInst=1; instalarSincro(); }
   if(window.instalarMovil&&!window._movInst){ window._movInst=1; instalarMovil(); }
+  if(!window._indInst){ window._indInst=1; instalarIndice(); }
   aplicarAjustes(); llenarPerfiles(); cabecera();
   $('#selPerfil').onchange=e=>{ const v=e.target.value;
     if(v==='__nuevo'){ vista().innerHTML=`<div class="card"><h2>Nuevo perfil</h2><input type="text" id="nNom" placeholder="Nombre"><div class="botones"><button class="pri" id="bCrear">Crear</button><button id="bCanc">Cancelar</button></div></div>`;
       $('#bCrear').onclick=()=>{ const n=$('#nNom').value.trim(); if(!n) return; if(!DB.perfiles[n]) DB.perfiles[n]=nuevoPerfil(); DB.actual=n; guardar(); llenarPerfiles(); cabecera(); irInicio(); };
       $('#bCanc').onclick=()=>{ llenarPerfiles(); irInicio(); }; return; }
     DB.actual=v; guardar(); cabecera(); irInicio(); };
-  $('#logo').onclick=irInicio; $('#bInicio').onclick=irInicio; $('#bVocab').onclick=verRepaso; $('#bProg').onclick=verProgreso;
+  $('#logo').onclick=$('#bInicio').onclick=()=>{ secInicio=null; irInicio(); }; $('#bVocab').onclick=verRepaso; $('#bProg').onclick=verProgreso;
   $('#bTema').onclick=()=>{ DB.aj.tema=DB.aj.tema==='oscuro'?'claro':'oscuro'; guardar(); aplicarAjustes(); };
   $('#bZmas').onclick=()=>{ DB.aj.zoom=Math.min(40,DB.aj.zoom+2); guardar(); aplicarAjustes(); };
   $('#bZmenos').onclick=()=>{ DB.aj.zoom=Math.max(12,DB.aj.zoom-2); guardar(); aplicarAjustes(); };
@@ -601,7 +673,7 @@ function iniciar(){
   irInicio();
 }
 (function(){ const L=(typeof LISTA_DATOS!=='undefined')?LISTA_DATOS:[]; let pend=L.length; if(!pend) return iniciar();
-  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
+  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ if(window.ampliarGramaticas) ampliarGramaticas(); if(window.crearEscaleras) crearEscaleras(); if(window.crearReconstruir) crearReconstruir(); if(window.crearSonidos) crearSonidos(); const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
 </script>
 </body>
 </html>

@@ -1,14 +1,14 @@
 {
- "name": "Inglés EOI · A1 a C2",
- "short_name": "Inglés EOI",
+ "name": "Fonora · Inglés EOI A1 a C2",
+ "short_name": "Fonora",
  "description": "Curso de inglés EOI de A1 a C2 con audios, vocabulario y simulacros.",
  "lang": "es",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#111418",
- "theme_color": "#1b2027",
+ "background_color": "#05070F",
+ "theme_color": "#05070F",
  "icons": [
   {
    "src": "iconos/icono-192.png",

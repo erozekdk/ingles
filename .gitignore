@@ -1,0 +1,6 @@
+# Privado: nunca debe subirse al repositorio público
+INFORME_CONTEXTO.md
+audios_prueba/
+
+# Los audios no van a git (en el lanzamiento irán a Cloudflare R2)
+audios/

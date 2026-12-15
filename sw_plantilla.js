@@ -3,7 +3,7 @@
    - Los audios se guardan la primera vez que se escuchan (o al descargar un nivel) y luego suenan sin internet. */
 const VERSION = '__VERSION__';
 const APP = 'app-' + VERSION;
-const AUDIOS = 'audios-v1';
+const AUDIOS = 'audios-v2'; // súbela (v3, v4…) cuando se regeneren los audios
 const ARCHIVOS = __ARCHIVOS__;
 
 self.addEventListener('install', ev => {
@@ -11,7 +11,7 @@ self.addEventListener('install', ev => {
 });
 self.addEventListener('activate', ev => {
   ev.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith('app-') && k !== APP).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => (k.startsWith('app-') && k !== APP) || (k.startsWith('audios-') && k !== AUDIOS)).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
