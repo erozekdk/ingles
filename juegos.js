@@ -397,7 +397,56 @@ function finTablero(){
   document.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ var e = VX.find(function(x){ return x.id === b.dataset.f; }); if (e) sonar(e); }; });
   $('#jgOtra').onclick = function(){ empezarTablero(niv); }; $('#jgCamb').onclick = function(){ menuJuego('tablero'); }; $('#jgJ').onclick = verJuegos;
 }
-var ORDEN = ['rafaga', 'intruso', 'hueco', 'torre', 'tablero', 'cirujano', 'cajas'];
+/* ---- Pares mínimos: Oído de francotirador ---- */
+var PARES = [
+ ['A1','ship','barco','sheep','oveja'],['A1','live','vivir','leave','irse'],['A1','full','lleno','fool','tonto'],['A1','bad','malo','bed','cama'],
+ ['A1','cat','gato','cut','cortar'],['A1','hat','sombrero','hot','caliente'],['A1','pen','bolígrafo','pan','sartén'],['A1','sit','sentarse','seat','asiento'],
+ ['A1','bit','trozo','beat','golpear'],['A1','fill','llenar','feel','sentir'],['A1','walk','caminar','work','trabajar'],['A1','chicken','pollo','kitchen','cocina'],
+ ['A1','three','tres','tree','árbol'],['A1','pull','tirar','pool','piscina'],['A1','look','mirar','luck','suerte'],['A1','cap','gorra','cup','taza'],
+ ['A1','back','espalda','bag','bolsa'],['A1','this','este','these','estos'],
+ ['A2','beach','playa','peach','melocotón'],['A2','choose','elegir','shoes','zapatos'],['A2','cheap','barato','chip','patata frita'],['A2','heat','calor','hit','golpear'],
+ ['A2','meat','carne','mat','alfombrilla'],['A2','sink','hundir','think','pensar'],['A2','thank','agradecer','tank','depósito'],['A2','day','día','they','ellos'],
+ ['A2','woman','mujer','women','mujeres'],['A2','rice','arroz','rise','subir'],['A2','price','precio','prize','premio'],['A2','coat','abrigo','caught','atrapó'],
+ ['A2','world','mundo','word','palabra'],['A2','light','luz','right','derecha'],['A2','long','largo','wrong','equivocado'],['A2','thought','pensó','taught','enseñó'],
+ ['B1','bought','compró','boat','barco'],['B1','law','ley','low','bajo'],['B1','beer','cerveza','bear','oso'],['B1','hear','oír','hair','pelo'],
+ ['B1','ear','oreja','air','aire'],['B1','though','aunque','dough','masa'],['B1','breath','aliento','breathe','respirar'],['B1','loose','flojo','lose','perder'],
+ ['B1','advice','consejo','advise','aconsejar'],['B1','sheet','sábana','seat','asiento'],['B1','dead','muerto','dad','papá'],['B1','pepper','pimienta','paper','papel'],
+ ['B1','bet','apuesta','bat','murciélago'],['B1','mouth','boca','mouse','ratón'],['B1','bath','baño','bathe','bañarse'],
+ ['B2','accept','aceptar','except','excepto'],['B2','affect','afectar','effect','efecto'],['B2','dessert','postre','desert','desierto'],['B2','quiet','tranquilo','quite','bastante'],
+ ['B2','later','más tarde','latter','último'],['B2','conscience','conciencia','conscious','consciente'],['B2','wary','cauteloso','weary','cansado'],['B2','sword','espada','sort','tipo'],
+ ['B2','thread','hilo','threat','amenaza'],['B2','cattle','ganado','kettle','hervidor'],['B2','dairy','lácteos','diary','diario'],['B2','wander','vagar','wonder','preguntarse'],
+ ['B2','sheer','puro','share','compartir'],['B2','loath','reacio','loathe','odiar'],['B2','personal','personal (privado)','personnel','plantilla'],
+ ['C1','proceed','proceder','precede','preceder'],['C1','ensure','asegurarse','insure','asegurar (póliza)'],['C1','elicit','provocar','illicit','ilícito'],['C1','eminent','eminente','imminent','inminente'],
+ ['C1','adverse','adverso','averse','reacio'],['C1','prescribe','recetar','proscribe','proscribir'],['C1','ingenious','ingenioso','ingenuous','ingenuo'],['C1','allusion','alusión','illusion','ilusión'],
+ ['C1','detract','restar','distract','distraer'],['C1','sceptic','escéptico','septic','séptico'],['C1','emerge','emerger','immerse','sumergir'],['C1','envelop','envolver','envelope','sobre'],
+ ['C1','comprise','comprender (constar de)','compromise','ceder'],
+ ['C2','liable','responsable','libel','difamación'],['C2','ascetic','asceta','aesthetic','estético'],['C2','militate','militar (en contra)','mitigate','mitigar'],['C2','perspective','perspectiva','prospective','futuro'],
+ ['C2','continual','repetido','continuous','ininterrumpido'],['C2','definite','definido','definitive','definitivo'],['C2','collision','colisión','collusion','confabulación'],['C2','fortuitous','fortuito','fortunate','afortunado'],
+ ['C2','abjure','abjurar','adjure','exhortar']
+];
+JUEGOS.pares = {
+  ico:'🎯', nombre:'Oído de francotirador', corto:'Oyes una palabra y eliges cuál de las dos, casi iguales, era: ship / sheep.',
+  ayuda:'Suena una palabra en inglés y ves dos palabras que suenan casi igual (por ejemplo ship y sheep). Toca la que has oído. Puedes volver a escucharla las veces que quieras. Al responder oyes las dos seguidas para notar la diferencia y ves lo que significa cada una. Con la voz del navegador algunas parejas suenan muy parecidas: es normal, es entrenamiento de oído. Puedes usar las teclas 1 y 2.',
+  modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:6, auto:1500, cuenta:'parejas',
+  pool:function(nivel){ return PARES.filter(function(p){ return p[0] === nivel; }); },
+  ronda:function(G){
+    var libres = G.pool.filter(function(p){ return !G.usadas[p[1]]; }); if (!libres.length) libres = G.pool;
+    var p = az(libres); G.usadas[p[1]] = 1;
+    var w = [{en:p[1], es:p[2]}, {en:p[3], es:p[4]}], ops = shuffle(w.slice()), tg = w[Math.random() < 0.5 ? 0 : 1], otro = tg === w[0] ? w[1] : w[0];
+    var oir = function(){ pararAudio(); hablarNavegador(tg.en, 'gbF', DB.aj.vel || 1); };
+    return {
+      titulo:'🎯 ¿Cuál has oído?',
+      prompt:'<div class="botones" style="margin:.2rem 0"><button id="jgOir" class="pri">🔊 Escuchar otra vez</button></div>',
+      tiles:ops.map(function(x){ return {txt:x.en, aud:null, rev:'🇪🇸 ' + esc(x.es)}; }), k:ops.indexOf(tg),
+      fallos:function(){ return []; }, fallosTxt:function(){ return [tg.en + ' / ' + otro.en]; }, marcaK:'🎯 Era esta',
+      oir:oir, alMostrar:oir,
+      alResponder:function(){ pararAudio(); hablarNavegador(tg.en + '. ' + otro.en + '.', 'gbF', DB.aj.vel || 1); },
+      fb:function(ok){ return '<b>' + (ok ? '✔ ¡Bien oído!' : '✖ No era esa.') + '</b> Sonaba: <b>' + esc(tg.en) + '</b> (' + esc(tg.es) + '). La otra: <b>' + esc(otro.en) + '</b> (' + esc(otro.es) + ').'; }
+    };
+  }
+};
+
+var ORDEN = ['rafaga', 'intruso', 'hueco', 'torre', 'tablero', 'cirujano', 'cajas', 'pares'];
 
 /* =================== PORTADA DE JUEGOS =================== */
 function mejorDe(id){
@@ -527,7 +576,7 @@ function responder(i){
   q = $('#jgVidas'); if (q) q.textContent = vidasTxt();
   q = $('#jgPl'); if (q) q.textContent = NIVELES[G.pl];
   if (ok){ try { vxFiesta($('#jgT' + i)); } catch(x){} }
-  $('#jgFb').innerHTML = '<div class="jg-fb ' + (ok ? 'bien' : 'malo') + '">' + r.fb(ok, i) + subida + (ok ? '' : '<br><span class="leyenda">🔁 Lo he apuntado para tu repaso.</span>') + '</div>';
+  $('#jgFb').innerHTML = '<div class="jg-fb ' + (ok ? 'bien' : 'malo') + '">' + r.fb(ok, i) + subida + (ok || !r.fallos(i).length ? '' : '<br><span class="leyenda">🔁 Lo he apuntado para tu repaso.</span>') + '</div>';
   if (r.alResponder){ setTimeout(function(){ if (G && !G.fin && G.r === r) { try { r.alResponder(); } catch(x){} } }, 150); }
   var acaba = (vidas && G.vidas <= 0) || (G.modo === 's' && G.n >= 10);
   if (ok && !acaba && (timed || vidas)){ G.aut = setTimeout(sig, d.auto || 1300); }
