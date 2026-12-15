@@ -79,6 +79,89 @@ function otrosDe(pool, e, n, filtro){
 /* =================== DEFINICIÓN DE LOS JUEGOS =================== */
 var JUEGOS = {};
 
+/* ---- Cajas de clasificación ----
+   Cada tema tiene 2 o 3 «cajas» y una lista de elementos por caja. unir: cómo se dice entero lo que va en la caja correcta. */
+var CAJAS = [
+ {id:'inat', nivel:'A1', t:'IN · ON · AT (tiempo)', unir:'pre', cubos:['in','on','at'], items:[
+   ['July','the morning','2024','summer','the evening','winter','May','the afternoon'],
+   ['Monday','Friday','my birthday','Sunday morning','5th May','Christmas Day','Saturday night'],
+   ["7 o'clock",'night','noon','midnight','lunchtime','6:30','dinner time']]},
+ {id:'cont', nivel:'A1', t:'Contable · Incontable', unir:'solo', cubos:['Contable','Incontable'], items:[
+   ['apple','book','chair','egg','banana','student','car','table','phone'],
+   ['water','milk','bread','rice','money','music','coffee','sugar','cheese']]},
+ {id:'aan', nivel:'A1', t:'a · an', unir:'pre', cubos:['a','an'], items:[
+   ['car','house','university','uniform','user','book','dog'],
+   ['apple','egg','hour','umbrella','orange','honest man','elephant']]},
+ {id:'mm', nivel:'A2', t:'MUCH · MANY', unir:'pre', cubos:['many','much'], items:[
+   ['apples','books','people','friends','cars','students','tomatoes','chairs'],
+   ['water','money','time','milk','rice','traffic','homework','luggage']]},
+ {id:'sa', nivel:'A2', t:'SOME · ANY', unir:'hueco', cubos:['some','any'], items:[
+   ["I'd like ___ water.",'There is ___ milk in the fridge.','Would you like ___ tea?',"Can I have ___ bread, please?",'We have ___ eggs.'],
+   ["I don't have ___ money.",'Is there ___ bread?',"She hasn't got ___ friends here.",'Do you have ___ brothers?',"There isn't ___ milk."]]},
+ {id:'ww', nivel:'A2', t:'WAS · WERE', unir:'post', cubos:['was','were'], items:[
+   ['I','he','she','it','my mother','the dog','Maria'],
+   ['you','we','they','the dogs','my parents','Maria and Tom','the children']]},
+ {id:'md', nivel:'B1', t:'MAKE · DO', unir:'pre', cubos:['make','do'], items:[
+   ['a mistake','a decision','a cake','money','a noise','a phone call','an effort','breakfast','friends','a plan','an appointment','a promise'],
+   ['homework','the washing-up','a favour','business','exercise','the shopping','your best','research','nothing','housework','the cooking']]},
+ {id:'fs', nivel:'B1', t:'FOR · SINCE', unir:'pre', cubos:['for','since'], items:[
+   ['three days','two hours','a long time','ten years','a week','ages','six months','twenty minutes'],
+   ['Monday','2019','last year','I was a child','9 o\'clock','yesterday','January','we met']]},
+ {id:'ing', nivel:'B1', t:'Verbo + -ING · Verbo + TO', unir:'solo', cubos:['+ -ing','+ to'], items:[
+   ['enjoy','avoid','finish','mind','suggest','keep','consider','practise','miss','imagine'],
+   ['want','decide','hope','plan','promise','refuse','manage','offer','afford','learn','agree','expect']]},
+ {id:'st', nivel:'B2', t:'SAY · TELL', unir:'pre', cubos:['say','tell'], items:[
+   ['hello','sorry','thanks','goodbye','yes','no','a few words','good night'],
+   ['me','a lie','the truth','a joke','a secret','the time','a story','her']]},
+ {id:'adjp', nivel:'B2', t:'Adjetivo + preposición (OF · IN · AT · WITH)', unir:'post', cubos:['of','in','at','with'], items:[
+   ['afraid','proud','scared','fond','capable','tired'],
+   ['interested','involved','successful','rich'],
+   ['good','bad','brilliant','terrible','hopeless','surprised'],
+   ['pleased','satisfied','annoyed','delighted','familiar']]},
+ {id:'hs', nivel:'C1', t:'HEAVY · STRONG', unir:'pre', cubos:['heavy','strong'], items:[
+   ['rain','traffic','smoker','drinker','burden','snow'],
+   ['coffee','accent','wind','evidence','opinion','smell','tea']]},
+ {id:'fi', nivel:'C1', t:'Formal · Informal', unir:'solo', cubos:['Formal','Informal'], items:[
+   ['furthermore','nevertheless','consequently','moreover','whereas','notwithstanding','hence'],
+   ['anyway','plus','kind of','sort of','by the way','mind you','to be honest']]},
+ {id:'pref', nivel:'C2', t:'Prefijos negativos: IM- · IR- · IL-', unir:'prefijo', cubos:['im-','ir-','il-'], items:[
+   ['possible','polite','patient','mature','perfect','probable','moral','mortal'],
+   ['regular','relevant','responsible','rational','replaceable','reversible'],
+   ['legal','logical','legible','literate','legitimate']]}
+];
+function temasDe(nivel){ return CAJAS.filter(function(c){ return c.nivel === nivel; }); }
+function temaCfg(nivel, c){ var l = temasDe(nivel); return l.filter(function(x){ return x.id === c.tema; })[0] || l[0] || null; }
+function fraseCaja(T, k, it){
+  var lab = T.cubos[k].replace(/-$/, '');
+  if (T.unir === 'pre') return lab + ' ' + it;
+  if (T.unir === 'post') return it + ' ' + lab;
+  if (T.unir === 'hueco') return it.replace('___', lab);
+  if (T.unir === 'prefijo') return lab + it;
+  return it + ' → ' + T.cubos[k];
+}
+JUEGOS.cajas = {
+  ico:'📦', nombre:'Cajas de clasificación', corto:'Va saliendo una palabra y la metes en su caja: in/on/at, make/do, for/since…',
+  ayuda:'Cada tema tiene 2 o 3 cajas. Va saliendo una palabra o expresión y tocas la caja donde va. Al responder oyes la expresión completa, para que acabe sonándote «bien» o «mal» de oído, sin estudiar la regla. Puedes usar las teclas 1, 2, 3.',
+  modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:1, auto:1100, cuenta:'temas', temas:true,
+  pool:function(nivel){ return temasDe(nivel); },
+  ronda:function(G){
+    var T = G.tema; if (!T) return null;
+    var k = Math.floor(Math.random() * T.cubos.length), libres = T.items[k].filter(function(x){ return !G.usadas[T.id + k + x]; });
+    if (!libres.length){ k = Math.floor(Math.random() * T.cubos.length); libres = T.items[k]; }
+    var it = az(libres); G.usadas[T.id + k + it] = 1;
+    var frase = fraseCaja(T, k, it), hueco = T.unir === 'hueco';
+    return {
+      titulo:'📦 ¿A qué caja va?',
+      prompt:'<div class="jg-pal">' + esc(it) + (hueco ? '' : ' <button id="jgOir" class="jg-s" aria-label="Escuchar">🔊</button>') + '</div>',
+      tiles:T.cubos.map(function(c){ return {txt:c}; }), k:k,
+      fallos:function(){ return []; }, fallosTxt:function(){ return [frase]; }, marcaK:'Caja correcta',
+      oir:function(){ pararAudio(); hablarNavegador(hueco ? it.replace('___', '') : it, 'gbF', DB.aj.vel || 1); },
+      alResponder:function(){ pararAudio(); hablarNavegador(frase.replace(/\s*→.*$/, ''), 'gbF', DB.aj.vel || 1); },
+      fb:function(ok){ return '<b>' + (ok ? '✔ ¡Bien!' : '✖ No.') + '</b> Se dice: <b>' + esc(frase) + '</b>'; }
+    };
+  }
+};
+
 /* ---- Ráfaga ---- */
 JUEGOS.rafaga = {
   ico:'⚡', nombre:'Ráfaga', corto:'Parejas rápidas: ¿es correcta la traducción o es una trampa?',
@@ -314,7 +397,7 @@ function finTablero(){
   document.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ var e = VX.find(function(x){ return x.id === b.dataset.f; }); if (e) sonar(e); }; });
   $('#jgOtra').onclick = function(){ empezarTablero(niv); }; $('#jgCamb').onclick = function(){ menuJuego('tablero'); }; $('#jgJ').onclick = verJuegos;
 }
-var ORDEN = ['rafaga', 'intruso', 'hueco', 'torre', 'tablero', 'cirujano'];
+var ORDEN = ['rafaga', 'intruso', 'hueco', 'torre', 'tablero', 'cirujano', 'cajas'];
 
 /* =================== PORTADA DE JUEGOS =================== */
 function mejorDe(id){
@@ -339,6 +422,7 @@ function verJuegos(){
   $('#jgAtras').onclick = irInicio;
   document.querySelectorAll('[data-jg]').forEach(function(d){ var id = d.dataset.jg; d.onclick = function(){ menuJuego(id); }; d.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); menuJuego(id); } }; });
 }
+function clave(id, c, d){ var T = d && d.temas ? temaCfg(c.nivel, c) : null; return id + '|' + c.nivel + (T ? ':' + T.id : '') + '|' + c.modo; }
 function parar(){ if (G){ G.fin = true; clearInterval(G.tmr); clearTimeout(G.aut); } }
 
 /* =================== MENÚ DE CADA JUEGO =================== */
@@ -346,17 +430,19 @@ function menuJuego(id){
   css(); pararAudio(); parar(); G = null;
   var d = JUEGOS[id], c = JG().cfg[id] = JG().cfg[id] || {nivel:'A1', modo:d.modos ? 't' : (d.modoFijo || 'v')};
   if (!d.modos) c.modo = d.modoFijo || 'v';
-  var pool = d.pool(c.nivel), r = JG().rec[id + '|' + c.nivel + '|' + c.modo];
+  var pool = d.pool(c.nivel), r = JG().rec[clave(id, c, d)], Tm = d.temas ? temaCfg(c.nivel, c) : null;
   vista().innerHTML =
     '<div class="botones" style="margin:0 0 .9rem"><button id="jgAtras">◀ Juegos</button></div>' +
     '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' ' + ayudaI(d.nombre, d.ayuda) + '</h2><p>' + esc(d.corto) + '</p>' +
     '<h3>' + d.nivelTxt + '</h3><div class="jg-chips">' + NIVELES.map(function(n){ return '<button class="jg-chip" data-n="' + n + '" aria-pressed="' + (n === c.nivel) + '">' + (n === c.nivel ? '✔ ' : '') + n + '</button>'; }).join('') + '</div>' +
+    (d.temas ? '<h3>Tema</h3><div class="jg-chips">' + temasDe(c.nivel).map(function(x){ var sel = Tm && x.id === Tm.id; return '<button class="jg-chip" data-t="' + x.id + '" aria-pressed="' + !!sel + '">' + (sel ? '✔ ' : '') + esc(x.t) + '</button>'; }).join('') + '</div>' : '') +
     (d.modos ? '<h3>Modo</h3><div class="jg-chips">' + Object.keys(d.modos).map(function(m){ return '<button class="jg-chip" data-m="' + m + '" aria-pressed="' + (c.modo === m) + '">' + (c.modo === m ? '✔ ' : '') + d.modos[m] + '</button>'; }).join('') + '</div>' : '<p class="leyenda">' + esc(d.reglas || '') + '</p>') +
-    '<p class="leyenda">' + pool.length + ' ' + (d.cuenta || 'palabras') + ' en este nivel. ' + (r ? 'Tu mejor marca aquí: <b>' + r.best + (d.unidad || '') + '</b>.' : 'Todavía no tienes marca en este nivel' + (d.modos ? ' y modo' : '') + '.') + '</p>' +
-    '<div class="botones"><button class="pri" id="jgEmp"' + (pool.length < d.min ? ' disabled' : '') + '>Empezar ▶</button></div></div>';
+    '<p class="leyenda">' + (d.temas ? 'Elige el tema que quieres practicar. ' : pool.length + ' ' + (d.cuenta || 'palabras') + ' en este nivel. ') + (r ? 'Tu mejor marca aquí: <b>' + r.best + (d.unidad || '') + '</b>.' : 'Todavía no tienes marca en este nivel' + (d.modos ? ' y modo' : '') + '.') + '</p>' +
+    '<div class="botones"><button class="pri" id="jgEmp"' + ((d.temas ? !Tm : pool.length < d.min) ? ' disabled' : '') + '>Empezar ▶</button></div></div>';
   $('#jgAtras').onclick = verJuegos;
   document.querySelectorAll('[data-n]').forEach(function(b){ b.onclick = function(){ c.nivel = b.dataset.n; guardar(); menuJuego(id); }; });
   document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ c.modo = b.dataset.m; guardar(); menuJuego(id); }; });
+  document.querySelectorAll('[data-t]').forEach(function(b){ b.onclick = function(){ c.tema = b.dataset.t; guardar(); menuJuego(id); }; });
   $('#jgEmp').onclick = function(){ empezar(id, c.nivel, c.modo); };
 }
 
@@ -366,7 +452,8 @@ function empezar(id, nivel, modo){
   var d = JUEGOS[id];
   if (d.custom) return d.custom(nivel);
   G = {id:id, def:d, nivel:nivel, modo:modo, pool:d.pool(nivel), pl:NIVELES.indexOf(nivel), plMax:NIVELES.indexOf(nivel),
-       ac:0, n:0, racha:0, mejorRacha:0, rachaPl:0, vidas:d.vidas || 0, fallos:[], fallosTxt:[], usadas:{}, t:60000, pausa:false, resp:false, fin:false, r:null, tmr:null, aut:null, subida:''};
+       tema:d.temas ? temaCfg(nivel, JG().cfg[id] || {}) : null, ac:0, n:0, racha:0, mejorRacha:0, rachaPl:0, vidas:d.vidas || 0, fallos:[], fallosTxt:[], usadas:{}, clave:'', t:60000, pausa:false, resp:false, fin:false, r:null, tmr:null, aut:null, subida:''};
+  G.clave = clave(id, {nivel:nivel, modo:modo, tema:G.tema && G.tema.id}, d);
   pintaRonda();
   if (modo === 't'){
     G.tmr = setInterval(function(){
@@ -456,7 +543,7 @@ function sig(){
 }
 function fin(){
   if (!G || G.fin) return; var d = G.def; parar(); pararAudio();
-  var key = G.id + '|' + G.nivel + '|' + G.modo, rec = JG().rec, prev = rec[key];
+  var key = G.clave || (G.id + '|' + G.nivel + '|' + G.modo), rec = JG().rec, prev = rec[key];
   var nuevo = G.ac > 0 && (!prev || G.ac > prev.best);
   if (nuevo) rec[key] = {best:G.ac, f:hoy(), pl:NIVELES[G.plMax]};
   JG().n++; guardar();
@@ -466,7 +553,7 @@ function fin(){
   var hayFallos = G.fallos.length + G.fallosTxt.length;
   var sub = G.modo === 't' ? ' · con tiempo' : G.modo === 's' ? ' · sin tiempo' : '';
   vista().innerHTML =
-    '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' · ' + G.nivel + sub + '</h2>' +
+    '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' · ' + G.nivel + sub + '</h2>' + (G.tema ? '<p class="leyenda">' + esc(G.tema.t) + '</p>' : '') +
     (G.modo === 't' ? '<p>⏱ ¡Tiempo!</p>' : '') +
     '<div class="jg-grande">' + G.ac + (G.modo === 's' ? ' / 10' : '') + '</div><p>aciertos · mejor racha: <b>' + G.mejorRacha + '</b>' + (G.modo === 'v' ? ' · 🏔️ planta alcanzada: <b>' + NIVELES[G.plMax] + '</b>' : '') + '</p>' +
     (nuevo ? '<div class="jg-fb bien"><b>🏆 ¡Nuevo récord!</b>' + (prev ? ' Antes: ' + prev.best + '.' : '') + '</div>' : '<p class="leyenda">Tu mejor marca aquí: <b>' + mej + '</b>.</p>') +
