@@ -113,7 +113,7 @@ const DESTREZAS={gramatica:'Gramática y uso',vocab:'Vocabulario',lectura:'Compr
 <script src="fondo.js" defer></script>
 <script src="datos/_lista.js"></script>
 <script src="vocab_core.js"></script>
-<script src="vocab_ui.js"></script><script src="sincro.js"></script><script src="movil.js"></script><script src="escalera.js"></script><script src="reconstruir.js"></script><script src="sonidos.js"></script><script src="lecciones.js"></script><script src="gramatica_extra.js"></script>
+<script src="vocab_ui.js"></script><script src="sincro.js"></script><script src="movil.js"></script><script src="escalera.js"></script><script src="reconstruir.js"></script><script src="sonidos.js"></script><script src="lecciones.js"></script><script src="gramatica_extra.js"></script><script src="juegos.js"></script>
 <script>
 /* ===================== ESTADO Y PERFILES ===================== */
 const LS='inglesEOI_v1';
@@ -656,6 +656,7 @@ function instalarIndice(){
 }
 function iniciar(){
   if(window.instalarVocabUI&&!window._vxInst){ window._vxInst=1; instalarVocabUI(); }
+  if(window.instalarJuegos&&!window._jgInst){ window._jgInst=1; instalarJuegos(); }
   if(window.instalarSincro&&!window._sinInst){ window._sinInst=1; instalarSincro(); }
   if(window.instalarMovil&&!window._movInst){ window._movInst=1; instalarMovil(); }
   if(!window._indInst){ window._indInst=1; instalarIndice(); }
