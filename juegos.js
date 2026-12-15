@@ -79,6 +79,32 @@ function otrosDe(pool, e, n, filtro){
 /* =================== DEFINICIÓN DE LOS JUEGOS =================== */
 var JUEGOS = {};
 
+/* ---- Ráfaga ---- */
+JUEGOS.rafaga = {
+  ico:'⚡', nombre:'Ráfaga', corto:'Parejas rápidas: ¿es correcta la traducción o es una trampa?',
+  ayuda:'Sale una palabra en inglés con una traducción. Mitad de las veces es correcta y mitad es una trampa (la traducción de otra palabra). Pulsa ✔ si es correcta o ✖ si es una trampa. Puedes usar las flechas del teclado (derecha = correcta, izquierda = trampa). Con el tiempo verás cómo cada vez aciertas más en un minuto.',
+  modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:16, auto:900, flechas:true,
+  pool:function(nivel){ return poolNivel(nivel).filter(function(e){ return e.en.length <= 20 && e.es.length <= 40; }); },
+  ronda:function(G){
+    var libres = G.pool.filter(function(e){ return !G.usadas[e.id]; }); if (!libres.length) libres = G.pool;
+    for (var t = 0; t < 20; t++){
+      var e = az(libres), real = Math.random() < 0.5, falsa = null;
+      if (!real){ var o = otrosDe(G.pool, e, 1); if (!o.length) continue; falsa = o[0]; }
+      G.usadas[e.id] = 1;
+      var mostrada = real ? e.es : falsa.es;
+      return {
+        titulo:'⚡ ¿Es correcta o es una trampa?',
+        prompt:'<div class="jg-pal">' + esc(e.en) + ' <button id="jgOir" class="jg-s" aria-label="Escuchar">🔊</button></div><div class="jg-pal" style="font-size:1.6rem">= ' + esc(mostrada) + '</div>',
+        tiles:[{txt:'✔ Correcta'}, {txt:'✖ Trampa'}], k:real ? 0 : 1,
+        fallos:function(){ return [e]; }, marcaK:'Respuesta correcta',
+        oir:function(){ sonar(e, 'en'); },
+        fb:function(ok){ return '<b>' + (ok ? '✔ ¡Bien!' : '✖ No.') + '</b> ' + (real ? 'Era correcta: ' : 'Era una trampa. En realidad: ') + '<b>' + esc(e.en) + '</b> = ' + esc(e.es) + (real ? '' : ' (no «' + esc(falsa.es) + '»)'); }
+      };
+    }
+    return null;
+  }
+};
+
 /* ---- El Intruso ---- */
 JUEGOS.intruso = {
   ico:'👽', nombre:'El Intruso', corto:'Tres palabras son del mismo tema y una no. Tócala.',
@@ -288,7 +314,7 @@ function finTablero(){
   document.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ var e = VX.find(function(x){ return x.id === b.dataset.f; }); if (e) sonar(e); }; });
   $('#jgOtra').onclick = function(){ empezarTablero(niv); }; $('#jgCamb').onclick = function(){ menuJuego('tablero'); }; $('#jgJ').onclick = verJuegos;
 }
-var ORDEN = ['intruso', 'hueco', 'torre', 'tablero', 'cirujano'];
+var ORDEN = ['rafaga', 'intruso', 'hueco', 'torre', 'tablero', 'cirujano'];
 
 /* =================== PORTADA DE JUEGOS =================== */
 function mejorDe(id){
@@ -406,7 +432,7 @@ function responder(i){
     var marca = '';
     if (j === r.k){ if (!ok){ el.classList.add('int'); } marca = r.marcaK; }
     if (j === i){ el.classList.add(ok ? 'ok' : 'mal'); marca = ok ? '✔ Acertaste' : '✖ Elegiste esta'; }
-    el.insertAdjacentHTML('beforeend', '<div class="jg-es">' + t.rev + '</div>' + (marca ? '<div class="jg-b">' + marca + '</div>' : ''));
+    el.insertAdjacentHTML('beforeend', (t.rev ? '<div class="jg-es">' + t.rev + '</div>' : '') + (marca ? '<div class="jg-b">' + marca + '</div>' : ''));
   });
   var q;
   q = $('#jgAc'); if (q) q.textContent = G.ac;
@@ -455,6 +481,7 @@ function fin(){
 document.addEventListener('keydown', function(ev){
   if (!G || G.fin) return;
   if (/^[1-4]$/.test(ev.key) && !G.resp && document.querySelector('.jg-w')){ ev.preventDefault(); responder(+ev.key - 1); }
+  else if (G.def && G.def.flechas && !G.resp && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') && document.querySelector('.jg-w')){ ev.preventDefault(); responder(ev.key === 'ArrowRight' ? 0 : 1); }
   else if (ev.key === 'Enter' && G.resp){ var b = $('#jgSig'); if (b){ ev.preventDefault(); b.click(); } }
 });
 
