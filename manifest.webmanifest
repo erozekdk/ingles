@@ -3,7 +3,7 @@
  "short_name": "Fonora",
  "description": "Curso de inglés EOI de A1 a C2 con audios, vocabulario y simulacros.",
  "lang": "es",
- "start_url": "./index.html",
+ "start_url": "./app.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
