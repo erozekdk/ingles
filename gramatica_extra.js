@@ -74,5 +74,16 @@ function instala(){
       $('#bComp').onclick=function(){ var v=$('#tIn').value; if(!v.trim()) return; var mejor=null; it.valid.forEach(function(t){ var c=comparar(t,v); if(!mejor||c.pct>mejor.pct) mejor=c; }); var ok=mejor.pct===100; reg(ok,des);
         $('#fb').innerHTML='<div class="fb '+(ok?'bien':'malo')+'"><b>'+(ok?'✅ ¡Perfecto!':'❌ Has acertado el '+mejor.pct+'% de las palabras.')+'</b><div class="texto" style="margin-top:.4rem">'+mejor.html+'</div>'+leyendaDiff+'<p><b>Frase correcta:</b> '+esc(it.full)+'</p></div>'; siguienteBtn(); }; } };
 }
+/* Frases con un error típico (para el juego «El Cirujano»): se sacan de las opciones incorrectas de los ejercicios de elegir. */
+window.errorGram=function(L){ var out=[];
+  MODULOS.forEach(function(m){ if(m.nivel!==L||m.destreza!=='gramatica') return;
+    fuentes(m._orig?{items:m._orig}:m).forEach(function(f){ if(f.tipo!=='mc') return;
+      f.wrongs.forEach(function(mal){ var a=toks(f.full), b=toks(mal), p=0, s=0;
+        while(p<a.length&&p<b.length&&a[p]===b[p]) p++;
+        while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s]) s++;
+        var ini=p, fin=b.length-s-1; if(fin<ini){ ini=Math.max(0,p-1); fin=Math.min(b.length-1,p); }
+        if(fin-ini>2||b.length<3) return;
+        out.push({full:f.full,mal:mal,words:b,ini:ini,fin:fin}); }); }); });
+  return out; };
 window.ampliarGramaticas=function(){ if(typeof MODULOS==='undefined'||typeof RENDER==='undefined') return; if(!window._gxOk){ window._gxOk=1; instala(); } MODULOS.forEach(window.ampliarGramatica); };
 })();

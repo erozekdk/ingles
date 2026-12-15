@@ -40,7 +40,12 @@ function css(){
   '.jg-chip[aria-pressed="true"]{border-width:3px;font-weight:800;box-shadow:0 0 0 2px var(--acc,#F0A23A) inset}' +
   '.jg-frase{font-size:1.5rem;font-weight:700;line-height:1.5;margin:.5rem 0;overflow-wrap:anywhere}' +
   '.jg-pal{font-size:2rem;font-weight:800;margin:.4rem 0;overflow-wrap:anywhere}' +
-  '.jg-lista{list-style:none;padding:0;margin:.3rem 0}.jg-lista li{padding:.25rem 0}';
+  '.jg-lista{list-style:none;padding:0;margin:.3rem 0}.jg-lista li{padding:.25rem 0}' +
+  '.jg-fr{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.jg-pf{font-size:1.35rem;padding:.7rem .9rem;min-height:3.2rem;border-radius:.8rem;cursor:pointer;border:2px solid var(--bd,#5a4220);font-weight:700}' +
+  '.jg-pf.ok{border-width:4px;border-style:solid}.jg-pf.mal{border-width:4px;border-style:dashed}.jg-pf.int{border-width:4px;border-style:double;box-shadow:0 0 0 3px var(--acc2,#5CE1E6) inset}' +
+  '.jg-tab{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.6rem 0}.jg-col{display:flex;flex-direction:column;gap:.6rem}' +
+  '.jg-p{font-size:1.2rem;font-weight:700;padding:.8rem .6rem;min-height:3.6rem;border-radius:.8rem;cursor:pointer;text-align:left;overflow-wrap:anywhere;border:2px solid var(--bd,#5a4220)}' +
+  '.jg-p.sel{border-width:4px;box-shadow:0 0 0 3px var(--acc,#F0A23A) inset}.jg-p.hecho{border-width:4px;border-style:solid}.jg-p.mal{border-width:4px;border-style:dashed}.jg-p:disabled{opacity:1;color:var(--tx,#fff)}';
   document.head.appendChild(s);
 }
 
@@ -160,7 +165,7 @@ JUEGOS.hueco = {
 JUEGOS.torre = {
   ico:'🏔️', nombre:'Sube la Torre', corto:'Tres vidas. Cada 4 aciertos seguidos subes una planta (A1 → C2).',
   ayuda:'Empiezas en la planta que elijas y tienes 3 vidas. Cada vez que aciertas 4 seguidas subes a la planta siguiente (A1, A2, B1, B2, C1, C2). Cada fallo te quita una vida. Unas veces ves la palabra en inglés y otras solo la oyes. Elige su significado en español. Tu marca es el número de aciertos y la planta a la que llegas.',
-  modos:null, nivelTxt:'Planta de salida', min:16, auto:1200, vidas:3, porPlanta:4,
+  modos:null, modoFijo:'v', reglas:'❤️ ❤️ ❤️ · 4 aciertos seguidos = subes una planta · cada fallo quita una vida.', nivelTxt:'Planta de salida', min:16, auto:1200, vidas:3, porPlanta:4,
   pool:function(nivel){ return poolNivel(nivel); },
   ronda:function(G){
     var pool = poolNivel(NIVELES[G.pl]); if (pool.length < 8) return null;
@@ -180,12 +185,115 @@ JUEGOS.torre = {
     };
   }
 };
-var ORDEN = ['intruso', 'hueco', 'torre'];
+/* ---- El Cirujano ---- */
+JUEGOS.cirujano = {
+  ico:'🕵️', nombre:'El Cirujano', corto:'Una frase tiene un error típico. Toca la palabra culpable.',
+  ayuda:'Sale una frase en inglés con un único error de gramática (de los que cometen casi todos los estudiantes). Toca la palabra que está mal. Al responder oyes la frase correcta.',
+  modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:12, auto:2300, cuenta:'frases',
+  pool:function(nivel){ return window.errorGram ? errorGram(nivel) : []; },
+  ronda:function(G){
+    var libres = G.pool.filter(function(x){ return !G.usadas[x.mal]; }); if (!libres.length) libres = G.pool; if (!libres.length) return null;
+    var x = az(libres); G.usadas[x.mal] = 1;
+    var oir = function(){ pararAudio(); hablarNavegador(x.full, 'gbF', DB.aj.vel || 1); };
+    return {
+      titulo:'🕵️ Caza la trampa', inline:true,
+      prompt:'<p class="leyenda">Esta frase tiene un error de gramática. Toca la palabra culpable.</p>',
+      tiles:x.words.map(function(w){ return {txt:w}; }),
+      esOk:function(i){ return i >= x.ini && i <= x.fin; },
+      fallos:function(){ return []; }, fallosTxt:function(){ return [x.full]; },
+      alResponder:oir,
+      fb:function(ok){ return '<b>' + (ok ? '✔ ¡Lo pillaste!' : '✖ El error estaba en la palabra marcada con 🎯.') + '</b><br>Frase correcta: <b>' + esc(x.full) + '</b>'; }
+    };
+  }
+};
+
+/* ---- Tablero relámpago ---- */
+JUEGOS.tablero = {
+  ico:'🔗', nombre:'Tablero relámpago', corto:'Une 5 parejas en 3 rondas: leyendo, oyendo y mezclando. Gana el menor tiempo.',
+  ayuda:'Cinco palabras, tres rondas. Ronda 1: une cada palabra en inglés con su significado. Ronda 2: pulsa 🔊, oye la palabra en inglés y únela con su significado en español. Ronda 3: oyes la palabra y la unes con el inglés escrito. Cada error suma 2 segundos. Gana el tiempo más bajo.',
+  modos:null, modoFijo:'c', unidad:' s', menor:true, nivelTxt:'Nivel', min:12,
+  reglas:'Cada error suma 2 segundos. Gana el tiempo más bajo.',
+  pool:function(nivel){ return poolNivel(nivel).filter(function(e){ return e.en.length <= 16 && e.es.length <= 30; }); },
+  custom:function(nivel){ empezarTablero(nivel); }
+};
+function eligeCinco(pool){
+  var res = [], vistos = {};
+  shuffle(pool.slice()).forEach(function(e){ if (res.length >= 5) return; var k = norm(e.es), w = e.en.toLowerCase(); if (vistos[k] || vistos[w]) return; vistos[k] = 1; vistos[w] = 1; res.push(e); });
+  return res;
+}
+function empezarTablero(nivel){
+  css(); pararAudio(); parar();
+  var d = JUEGOS.tablero, ws = eligeCinco(d.pool(nivel)); if (ws.length < 5) return;
+  G = {id:'tablero', def:d, nivel:nivel, modo:'c', ws:ws, ronda:0, err:0, fallos:[], fallosTxt:[], fin:false, t0:Date.now(), tmr:null, aut:null, sel:null, hechos:0, bloq:false};
+  G.tmr = setInterval(function(){ if (!G || G.fin) return; var q = $('#jgReloj'); if (q) q.textContent = '⏱ ' + ((Date.now() - G.t0) / 1000).toFixed(1) + ' s'; }, 100);
+  pintaTablero();
+}
+function pintaTablero(){
+  var R = G.ronda, cfg = [
+    {l:'en', r:'es', txt:'Une cada palabra en inglés con su significado en español.'},
+    {l:'au', r:'es', txt:'Pulsa 🔊, oye la palabra y únela con su significado en español.'},
+    {l:'au', r:'en', txt:'Pulsa 🔊, oye la palabra y únela con la palabra escrita en inglés.'}][R];
+  var L = shuffle(G.ws.slice()), Rr = shuffle(G.ws.slice()); G.sel = null; G.hechos = 0; G.bloq = false;
+  function txt(e, tipo, i){ return tipo === 'en' ? e.en : tipo === 'es' ? e.es : '🔊 Oír ' + (i + 1); }
+  function tile(e, lado, tipo, i){ var t = txt(e, tipo, i); return '<button class="jg-p" data-lado="' + lado + '" data-id="' + esc(e.id) + '" data-txt="' + esc(t) + '">' + esc(t) + '</button>'; }
+  vista().innerHTML =
+    '<div class="card"><div class="jg-top"><b id="jgReloj">⏱ ' + ((Date.now() - G.t0) / 1000).toFixed(1) + ' s</b><span>Ronda <b>' + (R + 1) + '</b> de 3</span><span>Errores: <b id="jgErr">' + G.err + '</b></span><button id="jgSalir">✖ Salir</button></div>' +
+    '<h2>🔗 Une las parejas</h2><p class="leyenda">' + cfg.txt + ' Toca una de cada columna.</p>' +
+    '<div class="jg-tab"><div class="jg-col">' + L.map(function(e, i){ return tile(e, 'L', cfg.l, i); }).join('') + '</div><div class="jg-col">' + Rr.map(function(e, i){ return tile(e, 'R', cfg.r, i); }).join('') + '</div></div>' +
+    '<div id="jgFb" aria-live="polite"></div></div>';
+  $('#jgSalir').onclick = function(){ parar(); pararAudio(); G = null; menuJuego('tablero'); };
+  function pon(x, m){ x.textContent = m + x.dataset.txt; }
+  function ent(b){ return G.ws.filter(function(e){ return e.id === b.dataset.id; })[0]; }
+  document.querySelectorAll('.jg-p').forEach(function(b){ b.onclick = function(){
+    if (!G || G.fin || G.bloq || b.classList.contains('hecho')) return;
+    var lado = b.dataset.lado;
+    if (lado === 'L' && cfg.l === 'au') sonar(ent(b));
+    if (!G.sel || G.sel.dataset.lado === lado){
+      if (G.sel){ G.sel.classList.remove('sel'); pon(G.sel, ''); }
+      G.sel = b; b.classList.add('sel'); pon(b, '◉ '); return;
+    }
+    var a = G.sel; G.sel = null; a.classList.remove('sel'); pon(a, '');
+    if (a.dataset.id === b.dataset.id){
+      [a, b].forEach(function(x){ x.classList.add('hecho'); x.disabled = true; pon(x, '✔ '); });
+      G.hechos++; if (G.hechos >= 5) finRondaTablero();
+    } else {
+      G.err++; var q = $('#jgErr'); if (q) q.textContent = G.err;
+      var izq = ent(a.dataset.lado === 'L' ? a : b);
+      marcarFallo(izq); if (!G.fallos.some(function(f){ return f.id === izq.id; })) G.fallos.push(izq); guardar();
+      G.bloq = true; [a, b].forEach(function(x){ x.classList.add('mal'); pon(x, '✖ '); });
+      setTimeout(function(){ if (!G || G.fin || G.ronda !== R) return; [a, b].forEach(function(x){ x.classList.remove('mal'); pon(x, ''); }); G.bloq = false; }, 650);
+    }
+  }; });
+}
+function finRondaTablero(){
+  if (G.ronda < 2){
+    G.bloq = true; var f = $('#jgFb'); if (f) f.innerHTML = '<div class="jg-fb bien"><b>✔ Ronda ' + (G.ronda + 1) + ' completada</b></div>';
+    G.aut = setTimeout(function(){ if (!G || G.fin) return; G.ronda++; pintaTablero(); }, 900);
+  } else finTablero();
+}
+function finTablero(){
+  if (!G || G.fin) return; parar(); pararAudio();
+  var seg = (Date.now() - G.t0) / 1000, pen = G.err * 2, total = Math.round((seg + pen) * 10) / 10;
+  var key = 'tablero|' + G.nivel + '|c', rec = JG().rec, prev = rec[key], nuevo = !prev || total < prev.best;
+  if (nuevo) rec[key] = {best:total, f:hoy(), menor:1};
+  JG().n++; guardar();
+  var falla = G.fallos.map(function(e){ return '<li><b>' + esc(e.en) + '</b> — ' + esc(e.es) + ' <button class="jg-s" data-f="' + esc(e.id) + '" aria-label="Escuchar ' + esc(e.en) + '">🔊</button></li>'; }).join('');
+  var niv = G.nivel;
+  vista().innerHTML =
+    '<div class="card"><h2>🔗 Tablero relámpago · ' + niv + '</h2>' +
+    '<div class="jg-grande">' + total.toFixed(1) + ' s</div><p>' + seg.toFixed(1) + ' s de juego + ' + pen + ' s por ' + G.err + ' error' + (G.err === 1 ? '' : 'es') + '</p>' +
+    (nuevo ? '<div class="jg-fb bien"><b>🏆 ¡Nuevo récord!</b>' + (prev ? ' Antes: ' + prev.best.toFixed(1) + ' s.' : '') + '</div>' : '<p class="leyenda">Tu mejor tiempo: <b>' + rec[key].best.toFixed(1) + ' s</b>.</p>') +
+    (G.fallos.length ? '<h3>Para repasar (ya están en tu repaso)</h3><ul class="jg-lista">' + falla + '</ul>' : '<p>🌟 Sin errores.</p>') +
+    '<div class="botones"><button class="pri" id="jgOtra">Jugar otra vez ▶</button><button id="jgCamb">Cambiar nivel</button><button id="jgJ">◀ Juegos</button></div></div>';
+  document.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ var e = VX.find(function(x){ return x.id === b.dataset.f; }); if (e) sonar(e); }; });
+  $('#jgOtra').onclick = function(){ empezarTablero(niv); }; $('#jgCamb').onclick = function(){ menuJuego('tablero'); }; $('#jgJ').onclick = verJuegos;
+}
+var ORDEN = ['intruso', 'hueco', 'torre', 'tablero', 'cirujano'];
 
 /* =================== PORTADA DE JUEGOS =================== */
 function mejorDe(id){
-  var rec = JG().rec, m = 0;
-  Object.keys(rec).forEach(function(k){ if (k.indexOf(id + '|') === 0 && rec[k].best > m) m = rec[k].best; });
+  var rec = JG().rec, m = 0, menor = JUEGOS[id].menor;
+  Object.keys(rec).forEach(function(k){ if (k.indexOf(id + '|') !== 0) return; var b = rec[k].best; if (!m || (menor ? b < m : b > m)) m = b; });
   return m;
 }
 function verJuegos(){
@@ -200,7 +308,7 @@ function verJuegos(){
     '<p><b style="font-size:1.6rem">' + cur.length + '</b> curados · ' + pend.length + ' por curar</p>' +
     (cur.length ? '<ul class="jg-lista">' + lista + '</ul>' : '<p class="leyenda">Aún no hay ninguno. Cuando falles una palabra y la aciertes 3 veces seguidas en tu repaso, aparecerá aquí.</p>') + '</div>' +
     '<div class="card"><h2>Elige un juego</h2><div class="modgrid">' +
-    ORDEN.map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + d.corto + (m ? ' · mejor marca: ' + m : '') + '</small></div>'; }).join('') +
+    ORDEN.map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + d.corto + (m ? ' · mejor marca: ' + m + (d.unidad || '') : '') + '</small></div>'; }).join('') +
     '</div></div>';
   $('#jgAtras').onclick = irInicio;
   document.querySelectorAll('[data-jg]').forEach(function(d){ var id = d.dataset.jg; d.onclick = function(){ menuJuego(id); }; d.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); menuJuego(id); } }; });
@@ -210,15 +318,15 @@ function parar(){ if (G){ G.fin = true; clearInterval(G.tmr); clearTimeout(G.aut
 /* =================== MENÚ DE CADA JUEGO =================== */
 function menuJuego(id){
   css(); pararAudio(); parar(); G = null;
-  var d = JUEGOS[id], c = JG().cfg[id] = JG().cfg[id] || {nivel:'A1', modo:d.modos ? 't' : 'v'};
-  if (!d.modos) c.modo = 'v';
+  var d = JUEGOS[id], c = JG().cfg[id] = JG().cfg[id] || {nivel:'A1', modo:d.modos ? 't' : (d.modoFijo || 'v')};
+  if (!d.modos) c.modo = d.modoFijo || 'v';
   var pool = d.pool(c.nivel), r = JG().rec[id + '|' + c.nivel + '|' + c.modo];
   vista().innerHTML =
     '<div class="botones" style="margin:0 0 .9rem"><button id="jgAtras">◀ Juegos</button></div>' +
     '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' ' + ayudaI(d.nombre, d.ayuda) + '</h2><p>' + esc(d.corto) + '</p>' +
     '<h3>' + d.nivelTxt + '</h3><div class="jg-chips">' + NIVELES.map(function(n){ return '<button class="jg-chip" data-n="' + n + '" aria-pressed="' + (n === c.nivel) + '">' + (n === c.nivel ? '✔ ' : '') + n + '</button>'; }).join('') + '</div>' +
-    (d.modos ? '<h3>Modo</h3><div class="jg-chips">' + Object.keys(d.modos).map(function(m){ return '<button class="jg-chip" data-m="' + m + '" aria-pressed="' + (c.modo === m) + '">' + (c.modo === m ? '✔ ' : '') + d.modos[m] + '</button>'; }).join('') + '</div>' : '<p class="leyenda">❤️ ❤️ ❤️ · 4 aciertos seguidos = subes una planta · cada fallo quita una vida.</p>') +
-    '<p class="leyenda">' + pool.length + ' palabras en este nivel. ' + (r ? 'Tu mejor marca aquí: <b>' + r.best + '</b>.' : 'Todavía no tienes marca en este nivel' + (d.modos ? ' y modo' : '') + '.') + '</p>' +
+    (d.modos ? '<h3>Modo</h3><div class="jg-chips">' + Object.keys(d.modos).map(function(m){ return '<button class="jg-chip" data-m="' + m + '" aria-pressed="' + (c.modo === m) + '">' + (c.modo === m ? '✔ ' : '') + d.modos[m] + '</button>'; }).join('') + '</div>' : '<p class="leyenda">' + esc(d.reglas || '') + '</p>') +
+    '<p class="leyenda">' + pool.length + ' ' + (d.cuenta || 'palabras') + ' en este nivel. ' + (r ? 'Tu mejor marca aquí: <b>' + r.best + (d.unidad || '') + '</b>.' : 'Todavía no tienes marca en este nivel' + (d.modos ? ' y modo' : '') + '.') + '</p>' +
     '<div class="botones"><button class="pri" id="jgEmp"' + (pool.length < d.min ? ' disabled' : '') + '>Empezar ▶</button></div></div>';
   $('#jgAtras').onclick = verJuegos;
   document.querySelectorAll('[data-n]').forEach(function(b){ b.onclick = function(){ c.nivel = b.dataset.n; guardar(); menuJuego(id); }; });
@@ -230,8 +338,9 @@ function menuJuego(id){
 function empezar(id, nivel, modo){
   css(); pararAudio(); parar();
   var d = JUEGOS[id];
+  if (d.custom) return d.custom(nivel);
   G = {id:id, def:d, nivel:nivel, modo:modo, pool:d.pool(nivel), pl:NIVELES.indexOf(nivel), plMax:NIVELES.indexOf(nivel),
-       ac:0, n:0, racha:0, mejorRacha:0, rachaPl:0, vidas:d.vidas || 0, fallos:[], usadas:{}, t:60000, pausa:false, resp:false, fin:false, r:null, tmr:null, aut:null, subida:''};
+       ac:0, n:0, racha:0, mejorRacha:0, rachaPl:0, vidas:d.vidas || 0, fallos:[], fallosTxt:[], usadas:{}, t:60000, pausa:false, resp:false, fin:false, r:null, tmr:null, aut:null, subida:''};
   pintaRonda();
   if (modo === 't'){
     G.tmr = setInterval(function(){
@@ -258,10 +367,11 @@ function pintaRonda(){
     '<button id="jgSalir">✖ Salir</button></div>' +
     (timed ? '<div class="jg-barra" aria-hidden="true"><i id="jgBar" style="width:' + Math.max(0, G.t / 600) + '%"></i></div>' : '') +
     '<h2>' + r.titulo + '</h2>' + r.prompt +
-    '<div class="jg-grid">' + r.tiles.map(function(t, i){
+    (r.inline ? '<div class="jg-fr">' + r.tiles.map(function(t, i){ return '<button class="jg-pf jg-w" id="jgT' + i + '" data-i="' + i + '" data-txt="' + esc(t.txt) + '">' + esc(t.txt) + '</button>'; }).join('') + '</div>'
+              : '<div class="jg-grid">' + r.tiles.map(function(t, i){
       return '<div class="jg-t' + (t.aud ? '' : ' noaud') + '" id="jgT' + i + '"><button class="jg-w" data-i="' + i + '"><span class="leyenda">' + (i + 1) + '</span> ' + esc(t.txt) + '</button>' +
              (t.aud ? '<button class="jg-s" data-s="' + i + '" aria-label="Escuchar ' + esc(t.txt) + '">🔊</button>' : '') + '</div>';
-    }).join('') + '</div>' +
+    }).join('') + '</div>') +
     '<div id="jgFb" aria-live="polite"></div><div class="botones" id="jgPie"></div></div>';
   $('#jgSalir').onclick = function(){ var id = G.id; parar(); pararAudio(); G = null; menuJuego(id); };
   document.querySelectorAll('.jg-w').forEach(function(b){ b.onclick = function(){ responder(+b.dataset.i); }; });
@@ -271,7 +381,7 @@ function pintaRonda(){
 }
 function responder(i){
   if (!G || G.resp || G.fin) return; G.resp = true;
-  var d = G.def, r = G.r, ok = i === r.k, timed = G.modo === 't', vidas = G.modo === 'v', subida = '';
+  var d = G.def, r = G.r, ok = r.esOk ? r.esOk(i) : i === r.k, timed = G.modo === 't', vidas = G.modo === 'v', subida = '';
   if (ok){
     G.ac++; G.racha++; if (G.racha > G.mejorRacha) G.mejorRacha = G.racha;
     if (vidas){ G.rachaPl++; if (G.rachaPl >= d.porPlanta && G.pl < NIVELES.length - 1){ G.pl++; G.rachaPl = 0; if (G.pl > G.plMax) G.plMax = G.pl; subida = '<br><b>⬆ ¡Subes a la planta ' + NIVELES[G.pl] + '!</b>'; } }
@@ -279,9 +389,18 @@ function responder(i){
     G.racha = 0; G.rachaPl = 0; G.pausa = true;
     if (vidas) G.vidas--;
     r.fallos(i).forEach(function(e){ marcarFallo(e); if (!G.fallos.some(function(f){ return f.id === e.id; })) G.fallos.push(e); });
+    if (r.fallosTxt) r.fallosTxt(i).forEach(function(t){ if (G.fallosTxt.indexOf(t) < 0) G.fallosTxt.push(t); });
   }
   guardar();
-  r.tiles.forEach(function(t, j){
+  if (r.inline){
+    r.tiles.forEach(function(t, j){
+      var el = $('#jgT' + j); if (!el) return; el.disabled = true;
+      var buena = r.esOk(j), pref = '';
+      if (buena && j !== i){ el.classList.add('int'); pref = '🎯 '; }
+      if (j === i){ el.classList.add(ok ? 'ok' : 'mal'); pref = ok ? '✔ ' : '✖ '; }
+      el.textContent = pref + el.dataset.txt;
+    });
+  } else r.tiles.forEach(function(t, j){
     var el = $('#jgT' + j); if (!el) return;
     el.querySelector('.jg-w').disabled = true;
     var marca = '';
@@ -316,16 +435,19 @@ function fin(){
   if (nuevo) rec[key] = {best:G.ac, f:hoy(), pl:NIVELES[G.plMax]};
   JG().n++; guardar();
   var mej = rec[key] ? rec[key].best : 0;
-  var falla = G.fallos.map(function(e){ return '<li><b>' + esc(e.en) + '</b> — ' + esc(e.es) + ' <button class="jg-s" data-f="' + esc(e.id) + '" aria-label="Escuchar ' + esc(e.en) + '">🔊</button></li>'; }).join('');
+  var falla = G.fallos.map(function(e){ return '<li><b>' + esc(e.en) + '</b> — ' + esc(e.es) + ' <button class="jg-s" data-f="' + esc(e.id) + '" aria-label="Escuchar ' + esc(e.en) + '">🔊</button></li>'; }).join('') +
+              G.fallosTxt.map(function(t, k){ return '<li>' + esc(t) + ' <button class="jg-s" data-ft="' + k + '" aria-label="Escuchar la frase">🔊</button></li>'; }).join('');
+  var hayFallos = G.fallos.length + G.fallosTxt.length;
   var sub = G.modo === 't' ? ' · con tiempo' : G.modo === 's' ? ' · sin tiempo' : '';
   vista().innerHTML =
     '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' · ' + G.nivel + sub + '</h2>' +
     (G.modo === 't' ? '<p>⏱ ¡Tiempo!</p>' : '') +
     '<div class="jg-grande">' + G.ac + (G.modo === 's' ? ' / 10' : '') + '</div><p>aciertos · mejor racha: <b>' + G.mejorRacha + '</b>' + (G.modo === 'v' ? ' · 🏔️ planta alcanzada: <b>' + NIVELES[G.plMax] + '</b>' : '') + '</p>' +
     (nuevo ? '<div class="jg-fb bien"><b>🏆 ¡Nuevo récord!</b>' + (prev ? ' Antes: ' + prev.best + '.' : '') + '</div>' : '<p class="leyenda">Tu mejor marca aquí: <b>' + mej + '</b>.</p>') +
-    (G.fallos.length ? '<h3>Para repasar (ya están en tu repaso)</h3><ul class="jg-lista">' + falla + '</ul>' : '<p>🌟 Sin fallos esta vez.</p>') +
+    (hayFallos ? '<h3>' + (G.fallosTxt.length && !G.fallos.length ? 'Frases correctas para repasar' : 'Para repasar (ya están en tu repaso)') + '</h3><ul class="jg-lista">' + falla + '</ul>' : '<p>🌟 Sin fallos esta vez.</p>') +
     '<div class="botones"><button class="pri" id="jgOtra">Jugar otra vez ▶</button><button id="jgCamb">Cambiar ajustes</button><button id="jgJ">◀ Juegos</button></div></div>';
-  var id = G.id, niv = G.nivel, modo = G.modo;
+  var id = G.id, niv = G.nivel, modo = G.modo, ftx = G.fallosTxt.slice();
+  document.querySelectorAll('[data-ft]').forEach(function(b){ b.onclick = function(){ pararAudio(); hablarNavegador(ftx[+b.dataset.ft], 'gbF', DB.aj.vel || 1); }; });
   document.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ var e = VX.find(function(x){ return x.id === b.dataset.f; }); if (e) sonar(e); }; });
   $('#jgOtra').onclick = function(){ empezar(id, niv, modo); };
   $('#jgCamb').onclick = function(){ menuJuego(id); }; $('#jgJ').onclick = verJuegos;
