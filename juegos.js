@@ -1,13 +1,15 @@
 /* Juegos opcionales de aprendizaje.
    Módulo aparte del camino principal: no cuentan en la «eficacia» de los módulos.
-   Los récords se guardan en el aparato (P().jg). Lo fallado entra en el repaso de vocabulario.
-   Más adelante los récords podrán enviarse a un ranking mundial (servidor); por eso cada
-   récord se guarda con una clave "juego|nivel|modo" y un valor simple. */
+   Los récords se guardan en el aparato (P().jg.rec) con la clave "juego|nivel|modo" y un valor simple
+   {best, f}: así más adelante podrán enviarse a un ranking mundial (servidor) sin cambiar el formato.
+   Lo fallado entra en el repaso de vocabulario (P().vx). Todos los juegos son de elegir una entre varias fichas
+   y comparten el mismo motor: cada juego solo define cómo fabricar una ronda. */
 (function(){
 'use strict';
 var NIVELES = ['A1','A2','B1','B2','C1','C2'];
-var EXCL = {gramatica:1, expresiones:1, ideas:1};   // temas demasiado difusos para el Intruso
-var G = null;                                        // partida en curso
+var EXCL = {gramatica:1, expresiones:1, ideas:1};
+var CONCRETOS = {personas:1, cuerpo:1, casa:1, objetos:1, comida:1, ropa:1, compras:1, ciudad:1, transporte:1, trabajo:1, ocio:1, naturaleza:1, tiempo:1};
+var G = null;   // partida en curso
 
 function JG(){ var p = P(); p.jg = p.jg || {}; p.jg.cfg = p.jg.cfg || {}; p.jg.rec = p.jg.rec || {}; p.jg.n = p.jg.n || 0; return p.jg; }
 function az(a){ return a[Math.floor(Math.random()*a.length)]; }
@@ -22,10 +24,10 @@ function css(){
   '.jg-grid{display:grid;grid-template-columns:1fr;gap:.7rem;margin:.6rem 0}@media(min-width:620px){.jg-grid{grid-template-columns:1fr 1fr}}' +
   '.jg-w:disabled{opacity:1;color:var(--tx,#fff)}' +
   '.jg-t{border:2px solid var(--bd,#5a4220);border-radius:1rem;background:var(--panel2,#17110a);padding:.5rem .6rem;display:grid;grid-template-columns:1fr auto;gap:.3rem .5rem;align-items:center}' +
+  '.jg-t.noaud .jg-w{grid-column:1 / -1}' +
   '.jg-w{font-size:1.4rem;font-weight:700;padding:.9rem .6rem;min-height:3.6rem;text-align:left;border-radius:.8rem;cursor:pointer;overflow-wrap:anywhere}' +
   '.jg-s{font-size:1.4rem;padding:.7rem .8rem;min-height:3.6rem;border-radius:.8rem;cursor:pointer}' +
   '.jg-es,.jg-b{grid-column:1 / -1;font-size:1.05rem}' +
-  '.jg-es{opacity:.95}' +
   '.jg-b{font-weight:800}' +
   '.jg-t.ok{border-width:4px;border-style:solid}' +
   '.jg-t.mal{border-width:4px;border-style:dashed}' +
@@ -36,6 +38,8 @@ function css(){
   '.jg-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 .8rem}' +
   '.jg-chip{font-size:1.1rem;padding:.55rem .9rem;border-radius:2rem;min-width:3.2rem;cursor:pointer}' +
   '.jg-chip[aria-pressed="true"]{border-width:3px;font-weight:800;box-shadow:0 0 0 2px var(--acc,#F0A23A) inset}' +
+  '.jg-frase{font-size:1.5rem;font-weight:700;line-height:1.5;margin:.5rem 0;overflow-wrap:anywhere}' +
+  '.jg-pal{font-size:2rem;font-weight:800;margin:.4rem 0;overflow-wrap:anywhere}' +
   '.jg-lista{list-style:none;padding:0;margin:.3rem 0}.jg-lista li{padding:.25rem 0}';
   document.head.appendChild(s);
 }
@@ -48,15 +52,146 @@ function marcarFallo(e){
 }
 function curados(){ return VX.filter(function(e){ var s = vxEstado(e.id); return s && s.f > 0 && s.c >= 3; }); }
 function porCurar(){ return VX.filter(function(e){ var s = vxEstado(e.id); return s && s.f > 0 && s.c < 3; }); }
-function sonar(e){ pararAudio(); try { vxAudio(e, 'en'); } catch(x){} }
+function sonar(e, cual){ pararAudio(); try { vxAudio(e, cual || 'en'); } catch(x){} }
+function norm(s){ return String(s).toLowerCase().replace(/\s*[\(\[].*$/, '').split(/[,;\/]/)[0].trim(); }
+function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function reEsc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function poolNivel(n){ return VX.filter(function(e){ return e.nivel === n && e.es && e.en; }); }
+function otrosDe(pool, e, n, filtro){
+  var base = norm(e.es), vistos = {}; vistos[norm(e.es)] = 1; vistos[e.en.toLowerCase()] = 1;
+  var a = shuffle(pool.filter(function(x){ return x.id !== e.id; }));
+  var mism = a.filter(function(x){ return x.tipo === e.tipo; }), resto = a.filter(function(x){ return x.tipo !== e.tipo; });
+  var res = [];
+  mism.concat(resto).forEach(function(x){
+    if (res.length >= n) return; if (filtro && !filtro(x)) return;
+    var k = norm(x.es); if (vistos[k] || vistos[x.en.toLowerCase()]) return;
+    if (k && base && (k.indexOf(base) >= 0 || base.indexOf(k) >= 0)) return;
+    vistos[k] = 1; vistos[x.en.toLowerCase()] = 1; res.push(x);
+  });
+  return res;
+}
 
-/* ---------- portada de juegos ---------- */
+/* =================== DEFINICIÓN DE LOS JUEGOS =================== */
+var JUEGOS = {};
+
+/* ---- El Intruso ---- */
+JUEGOS.intruso = {
+  ico:'👽', nombre:'El Intruso', corto:'Tres palabras son del mismo tema y una no. Tócala.',
+  ayuda:'Salen 4 palabras en inglés. Tres son del mismo tema (por ejemplo, comida) y una no. Toca la que no encaja. Puedes oír cada palabra con el altavoz. Al acertar o fallar verás el significado de las cuatro.',
+  modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:16,
+  pool:function(nivel){
+    var fino = VX.filter(function(e){ return e.nivel === nivel && CONCRETOS[e.cat] && e.tipo === 'n'; });
+    if (fino.length >= 16 && grupos(fino) >= 3) return fino;
+    return VX.filter(function(e){ return e.nivel === nivel && e.cat && !EXCL[e.cat] && VX_CATS[e.cat]; });
+  },
+  ronda:function(G){
+    var por = {}; G.pool.forEach(function(e){ (por[e.cat] = por[e.cat] || []).push(e); });
+    var cats = Object.keys(por), may = cats.filter(function(c){ return por[c].length >= 4; });
+    if (!may.length || cats.length < 2) return null;
+    for (var t = 0; t < 40; t++){
+      var c = az(may), libres = por[c].filter(function(e){ return !G.usadas[e.id]; });
+      if (libres.length < 3) libres = por[c];
+      var tres = [], cp = libres.slice();
+      while (tres.length < 3 && cp.length){ var x = cp.splice(Math.floor(Math.random()*cp.length), 1)[0]; if (!tres.some(function(y){ return y.en.toLowerCase() === x.en.toLowerCase(); })) tres.push(x); }
+      if (tres.length < 3) continue;
+      var otras = cats.filter(function(k){ return k !== c; });
+      var mt = otras.filter(function(k){ return por[k].some(function(e){ return e.tipo === tres[0].tipo; }); });
+      var d = az(mt.length ? mt : otras);
+      var cand = por[d].filter(function(e){ return e.tipo === tres[0].tipo && !G.usadas[e.id]; });
+      if (!cand.length) cand = por[d].filter(function(e){ return !G.usadas[e.id]; });
+      if (!cand.length) cand = por[d];
+      var intr = az(cand);
+      if (tres.some(function(y){ return y.en.toLowerCase() === intr.en.toLowerCase(); })) continue;
+      tres.concat([intr]).forEach(function(e){ G.usadas[e.id] = 1; });
+      var ops = shuffle(tres.concat([intr]));
+      return {
+        titulo:'👽 ¿Cuál es el intruso?', prompt:'<p class="leyenda">Tres son del mismo tema. Toca la que no encaja.</p>',
+        tiles:ops.map(function(e){ return {txt:e.en, aud:e, rev:'🇪🇸 ' + esc(e.es)}; }), k:ops.indexOf(intr),
+        fallos:function(i){ return [intr, ops[i]]; },
+        marcaK:'👽 Intruso',
+        fb:function(ok){ return '<b>' + (ok ? '✔ ¡Correcto!' : '✖ No era esa.') + '</b> El intruso era <b>' + esc(intr.en) + '</b> (' + esc(VX_CATS[d]) + '). Las otras tres son de «' + esc(VX_CATS[c]) + '».'; }
+      };
+    }
+    return null;
+  }
+};
+function grupos(l){ var c = {}; l.forEach(function(e){ c[e.cat] = (c[e.cat] || 0) + 1; }); return Object.keys(c).filter(function(k){ return c[k] >= 4; }).length; }
+
+/* ---- Hueco al vuelo ---- */
+function huecoDe(e){
+  if (!e.exEn) return null;
+  var w = e.en.replace(/^to /i, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (!w) return null;
+  var m = new RegExp('(^|[^A-Za-z])(' + reEsc(w) + ')(?=[^A-Za-z]|$)', 'i').exec(e.exEn); if (!m) return null;
+  var ini = m.index + m[1].length;
+  return {w:w, hallada:m[2], ant:e.exEn.slice(0, ini), pos:e.exEn.slice(ini + m[2].length)};
+}
+JUEGOS.hueco = {
+  ico:'🧩', nombre:'Hueco al vuelo', corto:'Oyes una frase y completas la palabra que falta.',
+  ayuda:'Suena una frase completa con voz natural y la ves escrita con un hueco. Toca la palabra que falta. Así repites la palabra dentro de una situación real, con su entonación. Al responder ves la frase completa y su traducción.',
+  modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:12, auto:2300,
+  pool:function(nivel){ return poolNivel(nivel).filter(function(e){ return huecoDe(e); }); },
+  ronda:function(G){
+    var libres = G.pool.filter(function(e){ return !G.usadas[e.id]; }); if (libres.length < 1) libres = G.pool;
+    for (var t = 0; t < 30; t++){
+      var e = az(libres), h = huecoDe(e); if (!h) continue;
+      var frase = e.exEn.toLowerCase();
+      var dis = otrosDe(poolNivel(G.nivel), e, 3, function(x){ var w = x.en.replace(/^to /i, '').toLowerCase(); return w && !new RegExp('(^|[^a-z])' + reEsc(w) + '([^a-z]|$)').test(frase); });
+      if (dis.length < 3) continue;
+      G.usadas[e.id] = 1;
+      var mayus = /^[A-Z]/.test(h.hallada) && h.ant.replace(/\W/g, '') === '';
+      var txtDe = function(x){ var w = x === e ? h.hallada : x.en.replace(/^to /i, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); return mayus ? cap(w) : w; };
+      var ops = shuffle([e].concat(dis));
+      var oir = function(){ sonar(e, 'ej'); };
+      return {
+        titulo:'🧩 Completa la frase',
+        prompt:'<div class="botones" style="margin:.2rem 0"><button id="jgOir" class="pri">🔊 Escuchar la frase</button></div>' +
+               '<div class="jg-frase">' + esc(h.ant) + '<span aria-label="hueco">______</span>' + esc(h.pos) + '</div>',
+        tiles:ops.map(function(x){ return {txt:txtDe(x), aud:null, rev:'🇪🇸 ' + esc(x.es)}; }), k:ops.indexOf(e),
+        fallos:function(){ return [e]; }, marcaK:'✔ Era esta',
+        oir:oir, alMostrar:oir, alResponder:oir,
+        fb:function(ok){ return '<b>' + (ok ? '✔ ¡Correcto!' : '✖ No era esa.') + '</b><br>' + esc(h.ant) + '<b>' + esc(h.hallada) + '</b>' + esc(h.pos) + '<br><span class="leyenda">🇪🇸 ' + esc(e.exEs || '') + '</span>'; }
+      };
+    }
+    return null;
+  }
+};
+
+/* ---- Sube la Torre ---- */
+JUEGOS.torre = {
+  ico:'🏔️', nombre:'Sube la Torre', corto:'Tres vidas. Cada 4 aciertos seguidos subes una planta (A1 → C2).',
+  ayuda:'Empiezas en la planta que elijas y tienes 3 vidas. Cada vez que aciertas 4 seguidas subes a la planta siguiente (A1, A2, B1, B2, C1, C2). Cada fallo te quita una vida. Unas veces ves la palabra en inglés y otras solo la oyes. Elige su significado en español. Tu marca es el número de aciertos y la planta a la que llegas.',
+  modos:null, nivelTxt:'Planta de salida', min:16, auto:1200, vidas:3, porPlanta:4,
+  pool:function(nivel){ return poolNivel(nivel); },
+  ronda:function(G){
+    var pool = poolNivel(NIVELES[G.pl]); if (pool.length < 8) return null;
+    var libres = pool.filter(function(e){ return !G.usadas[e.id]; }); if (!libres.length) libres = pool;
+    var e = az(libres); G.usadas[e.id] = 1;
+    var dis = otrosDe(pool, e, 3); if (dis.length < 3) return null;
+    var ops = shuffle([e].concat(dis)), oyendo = Math.random() < 0.4;
+    var oir = function(){ sonar(e, 'en'); };
+    return {
+      titulo:oyendo ? '🎧 Escucha y elige el significado' : '🇬🇧 ¿Qué significa?',
+      prompt:oyendo ? '<div class="botones" style="margin:.2rem 0"><button id="jgOir" class="pri">🔊 Escuchar otra vez</button></div>'
+                    : '<div class="jg-pal">' + esc(e.en) + ' <button id="jgOir" class="jg-s" aria-label="Escuchar">🔊</button></div>',
+      tiles:ops.map(function(x){ return {txt:x.es, aud:null, rev:'🇬🇧 ' + esc(x.en)}; }), k:ops.indexOf(e),
+      fallos:function(){ return [e]; }, marcaK:'✔ Era esta',
+      oir:oir, alMostrar:oyendo ? oir : null, alResponder:oyendo ? null : oir,
+      fb:function(ok){ return '<b>' + (ok ? '✔ ¡Correcto!' : '✖ No era esa.') + '</b> <b>' + esc(e.en) + '</b> = ' + esc(e.es) + (e.exEn ? '<br><span class="leyenda">' + esc(e.exEn) + ' — ' + esc(e.exEs || '') + '</span>' : ''); }
+    };
+  }
+};
+var ORDEN = ['intruso', 'hueco', 'torre'];
+
+/* =================== PORTADA DE JUEGOS =================== */
+function mejorDe(id){
+  var rec = JG().rec, m = 0;
+  Object.keys(rec).forEach(function(k){ if (k.indexOf(id + '|') === 0 && rec[k].best > m) m = rec[k].best; });
+  return m;
+}
 function verJuegos(){
-  css(); pararAudio(); if (G && G.tmr) clearInterval(G.tmr); G = null; run = null; vxSes = null;
+  css(); pararAudio(); parar(); G = null; run = null; vxSes = null;
   var cur = curados(), pend = porCurar();
   var lista = cur.slice(0, 12).map(function(e){ return '<li>🏆 <b>' + esc(e.en) + '</b> — ' + esc(e.es) + '</li>'; }).join('');
-  var rec = JG().rec, mejor = 0;
-  NIVELES.forEach(function(n){ ['t','s'].forEach(function(m){ var r = rec['intruso|' + n + '|' + m]; if (r && r.best > mejor) mejor = r.best; }); });
   vista().innerHTML =
     '<div class="botones" style="margin:0 0 .9rem"><button id="jgAtras">◀ Inicio</button></div>' +
     '<div class="card"><h2>🎮 Juegos ' + ayudaI('Juegos', 'Son opcionales: sirven para repetir palabras de forma rápida y divertida. No cuentan en la eficacia de tus módulos. Lo que falles aquí vuelve a salir en tu repaso, y cuando lo aciertes varias veces seguidas pasa a «Errores curados».') + '</h2>' +
@@ -65,161 +200,149 @@ function verJuegos(){
     '<p><b style="font-size:1.6rem">' + cur.length + '</b> curados · ' + pend.length + ' por curar</p>' +
     (cur.length ? '<ul class="jg-lista">' + lista + '</ul>' : '<p class="leyenda">Aún no hay ninguno. Cuando falles una palabra y la aciertes 3 veces seguidas en tu repaso, aparecerá aquí.</p>') + '</div>' +
     '<div class="card"><h2>Elige un juego</h2><div class="modgrid">' +
-    '<div class="mod" id="jgIntruso" tabindex="0" role="button"><b>👽 El Intruso</b><small>Tres palabras son del mismo tema y una no. Tócala.' + (mejor ? ' · mejor marca: ' + mejor : '') + '</small></div>' +
+    ORDEN.map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + d.corto + (m ? ' · mejor marca: ' + m : '') + '</small></div>'; }).join('') +
     '</div></div>';
   $('#jgAtras').onclick = irInicio;
-  var d = $('#jgIntruso'); d.onclick = menuIntruso; d.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); menuIntruso(); } };
+  document.querySelectorAll('[data-jg]').forEach(function(d){ var id = d.dataset.jg; d.onclick = function(){ menuJuego(id); }; d.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); menuJuego(id); } }; });
 }
+function parar(){ if (G){ G.fin = true; clearInterval(G.tmr); clearTimeout(G.aut); } }
 
-/* ---------- El Intruso: menú ---------- */
-var CONCRETOS = {personas:1, cuerpo:1, casa:1, objetos:1, comida:1, ropa:1, compras:1, ciudad:1, transporte:1, trabajo:1, ocio:1, naturaleza:1, tiempo:1};
-function gruposOk(l){ var c = {}; l.forEach(function(e){ c[e.cat] = (c[e.cat] || 0) + 1; }); return Object.keys(c).filter(function(k){ return c[k] >= 4; }).length >= 3; }
-/* Mejor solo sustantivos de temas concretos (sin ambigüedad). Si el nivel no tiene bastantes, se usan todos los temas claros. */
-function poolIntruso(nivel){
-  var fino = VX.filter(function(e){ return e.nivel === nivel && CONCRETOS[e.cat] && e.tipo === 'n'; });
-  if (fino.length >= 16 && gruposOk(fino)) return fino;
-  return VX.filter(function(e){ return e.nivel === nivel && e.cat && !EXCL[e.cat] && VX_CATS[e.cat]; });
-}
-function menuIntruso(){
-  css(); pararAudio(); if (G && G.tmr) clearInterval(G.tmr); G = null;
-  var c = JG().cfg.intruso = JG().cfg.intruso || {nivel:'A1', modo:'t'};
-  var pool = poolIntruso(c.nivel), r = JG().rec['intruso|' + c.nivel + '|' + c.modo];
+/* =================== MENÚ DE CADA JUEGO =================== */
+function menuJuego(id){
+  css(); pararAudio(); parar(); G = null;
+  var d = JUEGOS[id], c = JG().cfg[id] = JG().cfg[id] || {nivel:'A1', modo:d.modos ? 't' : 'v'};
+  if (!d.modos) c.modo = 'v';
+  var pool = d.pool(c.nivel), r = JG().rec[id + '|' + c.nivel + '|' + c.modo];
   vista().innerHTML =
     '<div class="botones" style="margin:0 0 .9rem"><button id="jgAtras">◀ Juegos</button></div>' +
-    '<div class="card"><h2>👽 El Intruso ' + ayudaI('El Intruso', 'Salen 4 palabras en inglés. Tres son del mismo tema (por ejemplo, comida) y una no. Toca la que no encaja. Puedes oír cada palabra con el altavoz. Al acertar o fallar verás el significado de las cuatro.') + '</h2>' +
-    '<p>Tres palabras son del mismo tema y una se ha colado. <b>Toca el intruso.</b></p>' +
-    '<h3>Nivel</h3><div class="jg-chips">' + NIVELES.map(function(n){ return '<button class="jg-chip" data-n="' + n + '" aria-pressed="' + (n === c.nivel) + '">' + (n === c.nivel ? '✔ ' : '') + n + '</button>'; }).join('') + '</div>' +
-    '<h3>Modo</h3><div class="jg-chips">' +
-    '<button class="jg-chip" data-m="t" aria-pressed="' + (c.modo === 't') + '">' + (c.modo === 't' ? '✔ ' : '') + '⏱ Con tiempo · 60 s</button>' +
-    '<button class="jg-chip" data-m="s" aria-pressed="' + (c.modo === 's') + '">' + (c.modo === 's' ? '✔ ' : '') + '🧘 Sin tiempo · 10 rondas</button></div>' +
-    '<p class="leyenda">' + pool.length + ' palabras en este nivel. ' + (r ? 'Tu mejor marca aquí: <b>' + r.best + '</b>.' : 'Todavía no tienes marca en este nivel y modo.') + '</p>' +
-    '<div class="botones"><button class="pri" id="jgEmp"' + (pool.length < 12 ? ' disabled' : '') + '>Empezar ▶</button></div></div>';
+    '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' ' + ayudaI(d.nombre, d.ayuda) + '</h2><p>' + esc(d.corto) + '</p>' +
+    '<h3>' + d.nivelTxt + '</h3><div class="jg-chips">' + NIVELES.map(function(n){ return '<button class="jg-chip" data-n="' + n + '" aria-pressed="' + (n === c.nivel) + '">' + (n === c.nivel ? '✔ ' : '') + n + '</button>'; }).join('') + '</div>' +
+    (d.modos ? '<h3>Modo</h3><div class="jg-chips">' + Object.keys(d.modos).map(function(m){ return '<button class="jg-chip" data-m="' + m + '" aria-pressed="' + (c.modo === m) + '">' + (c.modo === m ? '✔ ' : '') + d.modos[m] + '</button>'; }).join('') + '</div>' : '<p class="leyenda">❤️ ❤️ ❤️ · 4 aciertos seguidos = subes una planta · cada fallo quita una vida.</p>') +
+    '<p class="leyenda">' + pool.length + ' palabras en este nivel. ' + (r ? 'Tu mejor marca aquí: <b>' + r.best + '</b>.' : 'Todavía no tienes marca en este nivel' + (d.modos ? ' y modo' : '') + '.') + '</p>' +
+    '<div class="botones"><button class="pri" id="jgEmp"' + (pool.length < d.min ? ' disabled' : '') + '>Empezar ▶</button></div></div>';
   $('#jgAtras').onclick = verJuegos;
-  document.querySelectorAll('[data-n]').forEach(function(b){ b.onclick = function(){ c.nivel = b.dataset.n; guardar(); menuIntruso(); }; });
-  document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ c.modo = b.dataset.m; guardar(); menuIntruso(); }; });
-  $('#jgEmp').onclick = function(){ empezarIntruso(c.nivel, c.modo); };
+  document.querySelectorAll('[data-n]').forEach(function(b){ b.onclick = function(){ c.nivel = b.dataset.n; guardar(); menuJuego(id); }; });
+  document.querySelectorAll('[data-m]').forEach(function(b){ b.onclick = function(){ c.modo = b.dataset.m; guardar(); menuJuego(id); }; });
+  $('#jgEmp').onclick = function(){ empezar(id, c.nivel, c.modo); };
 }
 
-/* ---------- El Intruso: partida ---------- */
-function nuevaRonda(){
-  var por = {}; G.pool.forEach(function(e){ (por[e.cat] = por[e.cat] || []).push(e); });
-  var cats = Object.keys(por), may = cats.filter(function(c){ return por[c].length >= 4; });
-  for (var t = 0; t < 40; t++){
-    var c = az(may), libres = por[c].filter(function(e){ return !G.usadas[e.id]; });
-    if (libres.length < 3) libres = por[c];
-    var tres = []; var cp = libres.slice();
-    while (tres.length < 3 && cp.length){ var x = cp.splice(Math.floor(Math.random()*cp.length), 1)[0]; if (!tres.some(function(y){ return y.en.toLowerCase() === x.en.toLowerCase(); })) tres.push(x); }
-    if (tres.length < 3) continue;
-    var otras = cats.filter(function(k){ return k !== c; });
-    var mismoTipo = otras.filter(function(k){ return por[k].some(function(e){ return e.tipo === tres[0].tipo; }); });
-    var d = az(mismoTipo.length ? mismoTipo : otras);
-    var cand = por[d].filter(function(e){ return e.tipo === tres[0].tipo && !G.usadas[e.id]; });
-    if (!cand.length) cand = por[d].filter(function(e){ return !G.usadas[e.id]; });
-    if (!cand.length) cand = por[d];
-    var intr = az(cand);
-    if (tres.some(function(y){ return y.en.toLowerCase() === intr.en.toLowerCase(); })) continue;
-    tres.concat([intr]).forEach(function(e){ G.usadas[e.id] = 1; });
-    var ops = shuffle(tres.concat([intr]));
-    return {ops: ops, k: ops.indexOf(intr), intr: intr, catM: c, catI: d};
-  }
-  return null;
-}
-function empezarIntruso(nivel, modo){
-  css(); pararAudio();
-  G = {juego:'intruso', nivel:nivel, modo:modo, pool:poolIntruso(nivel), ac:0, n:0, racha:0, mejorRacha:0, fallos:[], usadas:{}, t:60000, pausa:false, resp:false, fin:false, r:null, tmr:null, aut:null};
+/* =================== MOTOR DE PARTIDA =================== */
+function empezar(id, nivel, modo){
+  css(); pararAudio(); parar();
+  var d = JUEGOS[id];
+  G = {id:id, def:d, nivel:nivel, modo:modo, pool:d.pool(nivel), pl:NIVELES.indexOf(nivel), plMax:NIVELES.indexOf(nivel),
+       ac:0, n:0, racha:0, mejorRacha:0, rachaPl:0, vidas:d.vidas || 0, fallos:[], usadas:{}, t:60000, pausa:false, resp:false, fin:false, r:null, tmr:null, aut:null, subida:''};
   pintaRonda();
   if (modo === 't'){
     G.tmr = setInterval(function(){
-      if (!G || G.fin) return clearInterval(G && G.tmr);
+      if (!G || G.fin) return;
       if (G.pausa) return;
       G.t -= 100; var seg = Math.max(0, Math.ceil(G.t / 1000));
       var rj = $('#jgReloj'); if (rj) rj.textContent = '⏱ ' + seg + ' s' + (seg <= 10 ? ' ⚠' : '');
       var br = $('#jgBar'); if (br) br.style.width = Math.max(0, G.t / 600) + '%';
-      if (G.t <= 0) finIntruso();
+      if (G.t <= 0) fin();
     }, 100);
   }
 }
+function vidasTxt(){ var s = ''; for (var i = 0; i < G.def.vidas; i++) s += i < G.vidas ? '❤️' : '🖤'; return s + ' ' + G.vidas + '/' + G.def.vidas; }
 function pintaRonda(){
-  var r = G.r = nuevaRonda();
-  if (!r){ vista().innerHTML = '<div class="card"><p>No hay suficientes palabras en este nivel para jugar.</p><div class="botones"><button id="jgAtras">◀ Juegos</button></div></div>'; $('#jgAtras').onclick = menuIntruso; if (G.tmr) clearInterval(G.tmr); return; }
+  var d = G.def, r = G.r = d.ronda(G);
+  if (!r){ parar(); vista().innerHTML = '<div class="card"><p>No hay suficientes palabras en este nivel para jugar.</p><div class="botones"><button id="jgAtras">◀ Juegos</button></div></div>'; $('#jgAtras').onclick = function(){ menuJuego(G.id); }; return; }
   G.resp = false; G.n++;
-  var timed = G.modo === 't';
+  var timed = G.modo === 't', vidas = G.modo === 'v';
+  var izq = timed ? '<b id="jgReloj">⏱ ' + Math.max(0, Math.ceil(G.t / 1000)) + ' s</b>' : vidas ? '<b id="jgVidas">' + vidasTxt() + '</b>' : 'Ronda <b>' + G.n + '</b> de 10';
   vista().innerHTML =
-    '<div class="card"><div class="jg-top"><span>' + (timed ? '<b id="jgReloj">⏱ ' + Math.max(0, Math.ceil(G.t/1000)) + ' s</b>' : 'Ronda <b>' + G.n + '</b> de 10') + '</span>' +
+    '<div class="card"><div class="jg-top"><span>' + izq + '</span>' +
+    (vidas ? '<span>🏔️ Planta <b id="jgPl">' + NIVELES[G.pl] + '</b></span>' : '') +
     '<span>Aciertos: <b id="jgAc">' + G.ac + '</b></span><span id="jgRacha">' + (G.racha >= 2 ? '🔥 Racha ' + G.racha : '') + '</span>' +
     '<button id="jgSalir">✖ Salir</button></div>' +
-    (timed ? '<div class="jg-barra" aria-hidden="true"><i id="jgBar" style="width:' + Math.max(0, G.t/600) + '%"></i></div>' : '') +
-    '<h2>👽 ¿Cuál es el intruso?</h2>' +
-    '<div class="jg-grid">' + r.ops.map(function(e, i){
-      return '<div class="jg-t" id="jgT' + i + '"><button class="jg-w" data-i="' + i + '"><span class="leyenda">' + (i+1) + '</span> ' + esc(e.en) + '</button><button class="jg-s" data-s="' + i + '" aria-label="Escuchar ' + esc(e.en) + '">🔊</button></div>';
+    (timed ? '<div class="jg-barra" aria-hidden="true"><i id="jgBar" style="width:' + Math.max(0, G.t / 600) + '%"></i></div>' : '') +
+    '<h2>' + r.titulo + '</h2>' + r.prompt +
+    '<div class="jg-grid">' + r.tiles.map(function(t, i){
+      return '<div class="jg-t' + (t.aud ? '' : ' noaud') + '" id="jgT' + i + '"><button class="jg-w" data-i="' + i + '"><span class="leyenda">' + (i + 1) + '</span> ' + esc(t.txt) + '</button>' +
+             (t.aud ? '<button class="jg-s" data-s="' + i + '" aria-label="Escuchar ' + esc(t.txt) + '">🔊</button>' : '') + '</div>';
     }).join('') + '</div>' +
     '<div id="jgFb" aria-live="polite"></div><div class="botones" id="jgPie"></div></div>';
-  $('#jgSalir').onclick = function(){ if (G && G.tmr) clearInterval(G.tmr); if (G) G.fin = true; menuIntruso(); };
+  $('#jgSalir').onclick = function(){ var id = G.id; parar(); pararAudio(); G = null; menuJuego(id); };
   document.querySelectorAll('.jg-w').forEach(function(b){ b.onclick = function(){ responder(+b.dataset.i); }; });
-  document.querySelectorAll('.jg-s').forEach(function(b){ b.onclick = function(ev){ ev.stopPropagation(); sonar(r.ops[+b.dataset.s]); }; });
+  document.querySelectorAll('.jg-s[data-s]').forEach(function(b){ b.onclick = function(ev){ ev.stopPropagation(); sonar(r.tiles[+b.dataset.s].aud); }; });
+  var bo = $('#jgOir'); if (bo && r.oir) bo.onclick = function(){ pararAudio(); r.oir(); };
+  if (r.alMostrar) setTimeout(function(){ if (G && !G.fin && G.r === r) { try { r.alMostrar(); } catch(x){} } }, 120);
 }
 function responder(i){
   if (!G || G.resp || G.fin) return; G.resp = true;
-  var r = G.r, ok = i === r.k, timed = G.modo === 't';
-  if (ok){ G.ac++; G.racha++; if (G.racha > G.mejorRacha) G.mejorRacha = G.racha; }
-  else { G.racha = 0; G.pausa = true; [r.intr, r.ops[i]].forEach(function(e){ marcarFallo(e); if (!G.fallos.some(function(f){ return f.id === e.id; })) G.fallos.push(e); }); }
+  var d = G.def, r = G.r, ok = i === r.k, timed = G.modo === 't', vidas = G.modo === 'v', subida = '';
+  if (ok){
+    G.ac++; G.racha++; if (G.racha > G.mejorRacha) G.mejorRacha = G.racha;
+    if (vidas){ G.rachaPl++; if (G.rachaPl >= d.porPlanta && G.pl < NIVELES.length - 1){ G.pl++; G.rachaPl = 0; if (G.pl > G.plMax) G.plMax = G.pl; subida = '<br><b>⬆ ¡Subes a la planta ' + NIVELES[G.pl] + '!</b>'; } }
+  } else {
+    G.racha = 0; G.rachaPl = 0; G.pausa = true;
+    if (vidas) G.vidas--;
+    r.fallos(i).forEach(function(e){ marcarFallo(e); if (!G.fallos.some(function(f){ return f.id === e.id; })) G.fallos.push(e); });
+  }
   guardar();
-  r.ops.forEach(function(e, j){
-    var t = $('#jgT' + j); if (!t) return;
-    var b = t.querySelector('.jg-w'); b.disabled = true;
+  r.tiles.forEach(function(t, j){
+    var el = $('#jgT' + j); if (!el) return;
+    el.querySelector('.jg-w').disabled = true;
     var marca = '';
-    if (j === r.k){ t.classList.add('int'); marca = '👽 Intruso'; }
-    if (j === i){ t.classList.add(ok ? 'ok' : 'mal'); marca = ok ? '✔ Acertaste · 👽 Intruso' : '✖ Elegiste esta'; }
-    t.insertAdjacentHTML('beforeend', '<div class="jg-es">🇪🇸 ' + esc(e.es) + '</div>' + (marca ? '<div class="jg-b">' + marca + '</div>' : ''));
+    if (j === r.k){ if (!ok){ el.classList.add('int'); } marca = r.marcaK; }
+    if (j === i){ el.classList.add(ok ? 'ok' : 'mal'); marca = ok ? '✔ Acertaste' : '✖ Elegiste esta'; }
+    el.insertAdjacentHTML('beforeend', '<div class="jg-es">' + t.rev + '</div>' + (marca ? '<div class="jg-b">' + marca + '</div>' : ''));
   });
-  var ac = $('#jgAc'); if (ac) ac.textContent = G.ac;
-  var rc = $('#jgRacha'); if (rc) rc.textContent = G.racha >= 2 ? '🔥 Racha ' + G.racha : '';
+  var q;
+  q = $('#jgAc'); if (q) q.textContent = G.ac;
+  q = $('#jgRacha'); if (q) q.textContent = G.racha >= 2 ? '🔥 Racha ' + G.racha : '';
+  q = $('#jgVidas'); if (q) q.textContent = vidasTxt();
+  q = $('#jgPl'); if (q) q.textContent = NIVELES[G.pl];
   if (ok){ try { vxFiesta($('#jgT' + i)); } catch(x){} }
-  $('#jgFb').innerHTML = '<div class="jg-fb ' + (ok ? 'bien' : 'malo') + '"><b>' + (ok ? '✔ ¡Correcto!' : '✖ No era esa.') + '</b> El intruso era <b>' + esc(r.intr.en) + '</b> (' + esc(VX_CATS[r.catI]) + '). Las otras tres son de «' + esc(VX_CATS[r.catM]) + '».' + (ok ? '' : '<br><span class="leyenda">🔁 Las he apuntado para tu repaso.</span>') + '</div>';
-  var ult = !timed && G.n >= 10;
-  if (ok && timed){ G.aut = setTimeout(sig, 1300); }
+  $('#jgFb').innerHTML = '<div class="jg-fb ' + (ok ? 'bien' : 'malo') + '">' + r.fb(ok, i) + subida + (ok ? '' : '<br><span class="leyenda">🔁 Lo he apuntado para tu repaso.</span>') + '</div>';
+  if (r.alResponder){ setTimeout(function(){ if (G && !G.fin && G.r === r) { try { r.alResponder(); } catch(x){} } }, 150); }
+  var acaba = (vidas && G.vidas <= 0) || (G.modo === 's' && G.n >= 10);
+  if (ok && !acaba && (timed || vidas)){ G.aut = setTimeout(sig, d.auto || 1300); }
   else {
-    $('#jgPie').innerHTML = '<button class="pri" id="jgSig">' + (ult ? 'Ver resultado ▶' : 'Siguiente ▶') + ' <span class="kbd">Intro</span></button>';
+    $('#jgPie').innerHTML = '<button class="pri" id="jgSig">' + (acaba ? 'Ver resultado ▶' : 'Siguiente ▶') + ' <span class="kbd">Intro</span></button>';
     $('#jgSig').onclick = sig; setTimeout(function(){ var b = $('#jgSig'); if (b) b.focus(); }, 30);
   }
 }
 function sig(){
-  if (!G || G.fin) return; clearTimeout(G.aut);
-  if (G.modo === 's' && G.n >= 10) return finIntruso();
+  if (!G || G.fin) return; clearTimeout(G.aut); pararAudio();
+  if ((G.modo === 'v' && G.vidas <= 0) || (G.modo === 's' && G.n >= 10)) return fin();
   G.pausa = false; pintaRonda();
 }
-function finIntruso(){
-  if (!G || G.fin) return; G.fin = true; clearInterval(G.tmr); clearTimeout(G.aut); pararAudio();
-  var key = 'intruso|' + G.nivel + '|' + G.modo, rec = JG().rec, prev = rec[key];
+function fin(){
+  if (!G || G.fin) return; var d = G.def; parar(); pararAudio();
+  var key = G.id + '|' + G.nivel + '|' + G.modo, rec = JG().rec, prev = rec[key];
   var nuevo = G.ac > 0 && (!prev || G.ac > prev.best);
-  if (nuevo) rec[key] = {best:G.ac, f:hoy()};
+  if (nuevo) rec[key] = {best:G.ac, f:hoy(), pl:NIVELES[G.plMax]};
   JG().n++; guardar();
   var mej = rec[key] ? rec[key].best : 0;
   var falla = G.fallos.map(function(e){ return '<li><b>' + esc(e.en) + '</b> — ' + esc(e.es) + ' <button class="jg-s" data-f="' + esc(e.id) + '" aria-label="Escuchar ' + esc(e.en) + '">🔊</button></li>'; }).join('');
+  var sub = G.modo === 't' ? ' · con tiempo' : G.modo === 's' ? ' · sin tiempo' : '';
   vista().innerHTML =
-    '<div class="card"><h2>👽 El Intruso · ' + G.nivel + (G.modo === 't' ? ' · con tiempo' : ' · sin tiempo') + '</h2>' +
+    '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' · ' + G.nivel + sub + '</h2>' +
     (G.modo === 't' ? '<p>⏱ ¡Tiempo!</p>' : '') +
-    '<div class="jg-grande">' + G.ac + (G.modo === 's' ? ' / 10' : '') + '</div><p>aciertos · mejor racha: <b>' + G.mejorRacha + '</b></p>' +
-    (nuevo ? '<div class="jg-fb bien"><b>🏆 ¡Nuevo récord!</b>' + (prev ? ' Antes: ' + prev.best + '.' : '') + '</div>' : '<p class="leyenda">Tu mejor marca en este nivel y modo: <b>' + mej + '</b>.</p>') +
+    '<div class="jg-grande">' + G.ac + (G.modo === 's' ? ' / 10' : '') + '</div><p>aciertos · mejor racha: <b>' + G.mejorRacha + '</b>' + (G.modo === 'v' ? ' · 🏔️ planta alcanzada: <b>' + NIVELES[G.plMax] + '</b>' : '') + '</p>' +
+    (nuevo ? '<div class="jg-fb bien"><b>🏆 ¡Nuevo récord!</b>' + (prev ? ' Antes: ' + prev.best + '.' : '') + '</div>' : '<p class="leyenda">Tu mejor marca aquí: <b>' + mej + '</b>.</p>') +
     (G.fallos.length ? '<h3>Para repasar (ya están en tu repaso)</h3><ul class="jg-lista">' + falla + '</ul>' : '<p>🌟 Sin fallos esta vez.</p>') +
-    '<div class="botones"><button class="pri" id="jgOtra">Jugar otra vez ▶</button><button id="jgCamb">Cambiar nivel o modo</button><button id="jgJ">◀ Juegos</button></div></div>';
-  var niv = G.nivel, modo = G.modo;
+    '<div class="botones"><button class="pri" id="jgOtra">Jugar otra vez ▶</button><button id="jgCamb">Cambiar ajustes</button><button id="jgJ">◀ Juegos</button></div></div>';
+  var id = G.id, niv = G.nivel, modo = G.modo;
   document.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ var e = VX.find(function(x){ return x.id === b.dataset.f; }); if (e) sonar(e); }; });
-  $('#jgOtra').onclick = function(){ empezarIntruso(niv, modo); };
-  $('#jgCamb').onclick = menuIntruso; $('#jgJ').onclick = verJuegos;
+  $('#jgOtra').onclick = function(){ empezar(id, niv, modo); };
+  $('#jgCamb').onclick = function(){ menuJuego(id); }; $('#jgJ').onclick = verJuegos;
 }
 document.addEventListener('keydown', function(ev){
-  if (!G || G.fin || G.juego !== 'intruso') return;
+  if (!G || G.fin) return;
   if (/^[1-4]$/.test(ev.key) && !G.resp && document.querySelector('.jg-w')){ ev.preventDefault(); responder(+ev.key - 1); }
   else if (ev.key === 'Enter' && G.resp){ var b = $('#jgSig'); if (b){ ev.preventDefault(); b.click(); } }
 });
 
-/* ---------- acceso desde el inicio ---------- */
+/* =================== ACCESO DESDE EL INICIO =================== */
 window.verJuegos = verJuegos;
+window._jgEstado = function(){ return G; };
 window.instalarJuegos = function(){
   var original = irInicio;
   irInicio = function(){
-    if (G && G.tmr) clearInterval(G.tmr); G = null;
+    parar(); G = null;
     original();
     var h = document.querySelector('#vista > .heroes'); if (!h || document.getElementById('hJg')) return;
     var d = document.createElement('div'); d.className = 'hero'; d.id = 'hJg'; d.tabIndex = 0; d.setAttribute('role', 'button');
