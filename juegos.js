@@ -26,6 +26,7 @@ function css(){
   '.jg-t{border:2px solid var(--bd,#5a4220);border-radius:1rem;background:var(--panel2,#17110a);padding:.5rem .6rem;display:grid;grid-template-columns:1fr auto;gap:.3rem .5rem;align-items:center}' +
   '.jg-t.noaud .jg-w{grid-column:1 / -1}' +
   '.jg-w{font-size:1.4rem;font-weight:700;padding:.9rem .6rem;min-height:3.6rem;text-align:left;border-radius:.8rem;cursor:pointer;overflow-wrap:anywhere}' +
+  '.jg-s2{font-size:1.1rem;padding:.6rem .9rem;min-height:3rem;border-radius:.8rem;cursor:pointer;margin:.2rem .3rem .2rem 0}' +
   '.jg-s{font-size:1.4rem;padding:.7rem .8rem;min-height:3.6rem;border-radius:.8rem;cursor:pointer}' +
   '.jg-es,.jg-b{grid-column:1 / -1;font-size:1.05rem}' +
   '.jg-b{font-weight:800}' +
@@ -424,10 +425,16 @@ var PARES = [
  ['C2','continual','repetido','continuous','ininterrumpido'],['C2','definite','definido','definitive','definitivo'],['C2','collision','colisión','collusion','confabulación'],['C2','fortuitous','fortuito','fortunate','afortunado'],
  ['C2','abjure','abjurar','adjure','exhortar']
 ];
+function dosPares(a, b){
+  if (!G) return; clearTimeout(G.pT); pararAudio();
+  var v = (DB.aj.vel || 1) * 0.85;
+  hablarNavegador(a, 'gbF', v);
+  G.pT = setTimeout(function(){ if (G && !G.fin){ pararAudio(); hablarNavegador(b, 'gbF', v); } }, 1600);
+}
 JUEGOS.pares = {
   ico:'🎯', nombre:'Oído de francotirador', corto:'Oyes una palabra y eliges cuál de las dos, casi iguales, era: ship / sheep.',
   ayuda:'Suena una palabra en inglés y ves dos palabras que suenan casi igual (por ejemplo ship y sheep). Toca la que has oído. Puedes volver a escucharla las veces que quieras. Al responder oyes las dos seguidas para notar la diferencia y ves lo que significa cada una. Con la voz del navegador algunas parejas suenan muy parecidas: es normal, es entrenamiento de oído. Puedes usar las teclas 1 y 2.',
-  modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:6, auto:1500, cuenta:'parejas',
+  modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:6, manual:1, cuenta:'parejas',
   pool:function(nivel){ return PARES.filter(function(p){ return p[0] === nivel; }); },
   ronda:function(G){
     var libres = G.pool.filter(function(p){ return !G.usadas[p[1]]; }); if (!libres.length) libres = G.pool;
@@ -440,8 +447,15 @@ JUEGOS.pares = {
       tiles:ops.map(function(x){ return {txt:x.en, aud:null, rev:'🇪🇸 ' + esc(x.es)}; }), k:ops.indexOf(tg),
       fallos:function(){ return []; }, fallosTxt:function(){ return [tg.en + ' / ' + otro.en]; }, marcaK:'🎯 Era esta',
       oir:oir, alMostrar:oir,
-      alResponder:function(){ pararAudio(); hablarNavegador(tg.en + '. ' + otro.en + '.', 'gbF', DB.aj.vel || 1); },
-      fb:function(ok){ return '<b>' + (ok ? '✔ ¡Bien oído!' : '✖ No era esa.') + '</b> Sonaba: <b>' + esc(tg.en) + '</b> (' + esc(tg.es) + '). La otra: <b>' + esc(otro.en) + '</b> (' + esc(otro.es) + ').'; }
+      alResponder:function(){ dosPares(tg.en, otro.en); },
+      alFb:function(){
+        var a = $('#jgPa'), b = $('#jgPb'), c = $('#jgPc');
+        if (a) a.onclick = function(){ clearTimeout(G && G.pT); pararAudio(); hablarNavegador(tg.en, 'gbF', (DB.aj.vel || 1) * 0.85); };
+        if (b) b.onclick = function(){ clearTimeout(G && G.pT); pararAudio(); hablarNavegador(otro.en, 'gbF', (DB.aj.vel || 1) * 0.85); };
+        if (c) c.onclick = function(){ dosPares(tg.en, otro.en); };
+      },
+      fb:function(ok){ return '<b>' + (ok ? '✔ ¡Bien oído!' : '✖ No era esa.') + '</b> Sonaba: <b>' + esc(tg.en) + '</b> (' + esc(tg.es) + '). La otra: <b>' + esc(otro.en) + '</b> (' + esc(otro.es) + ').' +
+        '<div class="botones" style="margin:.6rem 0 0"><button id="jgPa" class="jg-s2">🔊 ' + esc(tg.en) + '</button><button id="jgPb" class="jg-s2">🔊 ' + esc(otro.en) + '</button><button id="jgPc" class="jg-s2">🔊 Las dos, despacio</button></div>'; }
     };
   }
 };
@@ -553,6 +567,7 @@ function responder(i){
     r.fallos(i).forEach(function(e){ marcarFallo(e); if (!G.fallos.some(function(f){ return f.id === e.id; })) G.fallos.push(e); });
     if (r.fallosTxt) r.fallosTxt(i).forEach(function(t){ if (G.fallosTxt.indexOf(t) < 0) G.fallosTxt.push(t); });
   }
+  if (d.manual) G.pausa = true;
   guardar();
   if (r.inline){
     r.tiles.forEach(function(t, j){
@@ -577,16 +592,17 @@ function responder(i){
   q = $('#jgPl'); if (q) q.textContent = NIVELES[G.pl];
   if (ok){ try { vxFiesta($('#jgT' + i)); } catch(x){} }
   $('#jgFb').innerHTML = '<div class="jg-fb ' + (ok ? 'bien' : 'malo') + '">' + r.fb(ok, i) + subida + (ok || !r.fallos(i).length ? '' : '<br><span class="leyenda">🔁 Lo he apuntado para tu repaso.</span>') + '</div>';
+  if (r.alFb){ try { r.alFb(ok); } catch(x){} }
   if (r.alResponder){ setTimeout(function(){ if (G && !G.fin && G.r === r) { try { r.alResponder(); } catch(x){} } }, 150); }
   var acaba = (vidas && G.vidas <= 0) || (G.modo === 's' && G.n >= 10);
-  if (ok && !acaba && (timed || vidas)){ G.aut = setTimeout(sig, d.auto || 1300); }
+  if (ok && !acaba && (timed || vidas) && !d.manual){ G.aut = setTimeout(sig, d.auto || 1300); }
   else {
     $('#jgPie').innerHTML = '<button class="pri" id="jgSig">' + (acaba ? 'Ver resultado ▶' : 'Siguiente ▶') + ' <span class="kbd">Intro</span></button>';
     $('#jgSig').onclick = sig; setTimeout(function(){ var b = $('#jgSig'); if (b) b.focus(); }, 30);
   }
 }
 function sig(){
-  if (!G || G.fin) return; clearTimeout(G.aut); pararAudio();
+  if (!G || G.fin) return; clearTimeout(G.aut); clearTimeout(G.pT); pararAudio();
   if ((G.modo === 'v' && G.vidas <= 0) || (G.modo === 's' && G.n >= 10)) return fin();
   G.pausa = false; pintaRonda();
 }
