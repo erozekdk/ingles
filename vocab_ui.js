@@ -109,7 +109,8 @@ function vxFiltrar(lista, cfg, ignorar){
 }
 
 /* ---------- pantalla principal ---------- */
-function verVocabulario(){
+function verVocabulario(){ if(window.salirNiveles) salirNiveles(1); return verVocabulario0(); }
+function verVocabulario0(){
   pararAudio(); run = null; vxSes = null;
   const cfg = vxCfg();
   const tabs = `<div class="tabs">
@@ -195,6 +196,7 @@ function vxVerLista(lista, titulo){
 
 /* ---------- sesión de práctica ---------- */
 function vxEmpezar(lista, cfg, titulo, opciones){
+  if(window.pushVista){ salirNiveles(1); pushVista(verVocabulario0); }
   opciones = opciones || {};
   let elegidas = shuffle(lista.slice());
   // primero las que tocan repasar y las falladas, luego el resto

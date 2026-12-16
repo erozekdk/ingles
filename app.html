@@ -248,7 +248,20 @@ const leyendaDiff=`<div class="leyenda"><span class="w ok">verde</span> = bien �
 /* ===================== NAVEGACIÓN ===================== */
 let run=null;
 const vista=()=>$('#vista');
-function irInicio(){
+let pila=[], ignorar=false, saliendo=false;
+function pushVista(fn){ try{history.pushState({v:1},'');}catch(e){} pila.push(fn); }
+function salirNiveles(n){ if(pila.length>n){ const k=pila.length-n; pila.length=n; ignorar=true; try{history.go(-k);}catch(e){ignorar=false;} } }
+try{ history.replaceState({r:1},''); history.pushState({h:1},''); }catch(e){}
+window.addEventListener('popstate',()=>{
+  if(ignorar){ ignorar=false; return; }
+  if(saliendo) return;
+  if(pila.length){ const f=pila.pop(); f(); return; }
+  if(window.confirm('¿Quieres salir de Fonora?')){ saliendo=true; history.back(); }
+  else { try{history.pushState({h:1},'');}catch(e){} }
+});
+new MutationObserver(()=>{ if(!pila.length && !document.querySelector('#bRepaso')) pushVista(irInicio0); }).observe(document.querySelector('#vista'),{childList:true});
+function irInicio(){ salirNiveles(0); return irInicio0(); }
+function irInicio0(){
   pararAudio(); run=null;
   const p=P(), niveles=['TEST','A1','A2','B1','B2','C1','C2','EXAM'];
   let h=`<div class="card"><h2>Hola, ${esc(DB.actual)} 👋</h2>`;
