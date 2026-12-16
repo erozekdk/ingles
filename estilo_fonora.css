@@ -250,3 +250,7 @@ footer a{color:inherit;text-decoration:underline}
 .btn-expl[aria-expanded="true"]{background:#7fd3ff;color:#06203a}
 .caja-expl[hidden]{display:none!important}
 .caja-expl{margin-top:.4rem}
+.btn-salir{font-size:.9rem;padding:.45rem .8rem;opacity:.85}
+.veredicto{font-size:1.3rem;font-weight:800;padding:.7rem 1rem;border-radius:14px;margin:.6rem 0;color:#fff;border:3px solid}
+.veredicto.bien{background:#0f8a3c;border-color:#8dffb2}
+.veredicto.malo{background:#d12f2f;border-color:#ffb3b3}

@@ -245,12 +245,12 @@ function vxPregunta(){
     ${cuerpo}
     <div id="vxFb"></div>
     <div class="botones" id="vxPie"></div>
-    <div class="botones" style="margin-top:.6rem"><button id="vxSalir">✖ Terminar</button></div></div>`;
+    <div class="botones" style="margin-top:4rem"><button id="vxSalir" class="btn-salir">✖ Terminar</button></div></div>`;
   enlazarVel();
   const oir = () => vxAudio(e, q.haciaEn ? 'es' : 'en');
   $('#vxOir').onclick = oir;
   if (cfg.auto) setTimeout(oir, 250);
-  $('#vxSalir').onclick = vxFinSesion;
+  $('#vxSalir').onclick = () => { if (confirm('¿Terminar la sesión ahora?')) vxFinSesion(); };
   if (q.modo === 'elegir'){
     document.querySelectorAll('[data-op]').forEach(b => b.onclick = () => vxResponder(q.ops[+b.dataset.op] === (q.haciaEn ? e.en : e.es), b));
   } else {

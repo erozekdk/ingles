@@ -20,6 +20,7 @@ function fin(it,des,ok,html){
   var E=P().rcn=P().rcn||{}, e=estado(it), p1=ok?Math.min(3,e.p+1):Math.max(0,e.p-1), dom=(e.dom||(ok&&e.p===3))?1:0;
   E[it.id]={p:p1,dom:dom,n:e.n+1}; guardar(); registrar(ok,des); contar(ok);
   var msg=ok&&e.p===3?'🏆 ¡Frase dominada!':ok?'⬆ Subes al paso '+(p1+1)+' (más trampas'+(dir(p1)!==dir(e.p)?' y ahora al revés':'')+').':e.p===0?'Te quedas en el paso 1. Esta frase volverá a salir.':'⬇ Bajas al paso '+(p1+1)+' para afianzarla.';
+  if($('#rLinea')) marcaCampo($('#rLinea'),ok);
   $('#fb').innerHTML='<div class="fb '+(ok?'bien':'malo')+'"><b>'+(ok?'✅ ¡Bien!':'❌ Todavía no.')+'</b> '+esc(msg)+html+'</div>';
   siguienteBtn();
 }

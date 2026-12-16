@@ -76,6 +76,7 @@ function instala(){
           document.querySelectorAll('.rficha').forEach(function(b){ b.disabled=true; }); $('#bBorra').disabled=true;
           var E=P().son=P().son||{}, e=estado(it.id), u=(e.u||ok)?1:0; E[it.id]={n:e.n+1,ok:e.ok+(ok?1:0),u:u}; guardar(); registrar(ok,des); contar(ok);
           var marc=mia.map(function(w,x){ return (norma(meta[x]||'')===norma(w)?'✅ ':'❌ ')+esc(w); }).join('  ');
+          if($('#rLinea')) marcaCampo($('#rLinea'),ok);
           $('#fb').innerHTML='<div class="fb '+(ok?'bien':'malo')+'"><b>'+(ok?'✅ ¡Bien!':'❌ Todavía no.')+'</b> '+(fallos?'Fallaste '+fallos+' trozo'+(fallos>1?'s':'')+'. ':'')+
             '<p><b>Tu frase:</b> '+marc+'</p><p><b>Frase correcta:</b> '+esc(meta.join(' '))+'</p><p><b>En inglés sonaba:</b> '+esc(it.text)+'</p></div>';
           siguienteBtn(); };

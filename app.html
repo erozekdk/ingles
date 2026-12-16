@@ -308,7 +308,7 @@ function ejemplosOir(){
 function marco(cuerpo){
   const m=run.m;
   return `<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${run.i+1} de ${m.items.length}${window.LECCIONES&&LECCIONES[m.id]?' <button id="bLec" type="button">📖 Explicación</button>':''}</span></div>${avisoVoz}${cuerpo}
-  <div class="botones" id="pie"></div><div class="botones" style="margin-top:.8rem"><button id="bSalir">✖ Salir del módulo</button></div></div>`;
+  <div class="botones" id="pie"></div><div class="botones" style="margin-top:4rem"><button id="bSalir" class="btn-salir">✖ Salir del módulo</button></div></div>`;
 }
 function pie(html){ $('#pie').innerHTML=html; }
 function marcaCampo(el,ok){ el.classList.add(ok?'campo-ok':'campo-mal'); if(!el.nextElementSibling||!el.nextElementSibling.classList.contains('marca')) el.insertAdjacentHTML('afterend',`<span class="marca ${ok?'ok':'mal'}" aria-hidden="true">${ok?'✔':'✖'}</span>`); }
@@ -316,7 +316,10 @@ function plegarExpl(root){ const fila=root.querySelector(':scope > .sig-cerca');
   const caja=document.createElement('div'); caja.className='caja-expl'; caja.hidden=true; fbs.forEach(f=>caja.appendChild(f));
   const b=document.createElement('button'); b.type='button'; b.className='btn-expl'; b.setAttribute('aria-expanded','false'); b.textContent='💡 Explicación ▾';
   b.onclick=()=>{ const a=caja.hidden; caja.hidden=!a; b.setAttribute('aria-expanded',a?'true':'false'); b.textContent=a?'💡 Explicación ▴':'💡 Explicación ▾'; };
-  fila.appendChild(b); fila.after(caja); }
+  fila.appendChild(b); fila.after(caja);
+  const f0=fbs[0], ok=f0.classList.contains('bien'), tb=f0.querySelector('b'); let t=(tb?tb.textContent:(ok?'¡Bien!':'Fallaste')).replace(/^[\u2705\u2714\u274C\u2716\uFE0F\s]+/,'').replace(/^📖\s*/,'');
+  if(t.length>60) t=ok?'¡Correcto!':'Fallaste';
+  fila.insertAdjacentHTML('beforebegin',`<div class="veredicto ${ok?'bien':'malo'}" role="status">${ok?'✔':'✖'} ${esc(t)}</div>`); }
 function siguienteBtn(){ const fb=$('#fb'), h=`<button class="pri" id="bSig">Siguiente ▶</button>`;
   if(fb){ fb.insertAdjacentHTML('afterbegin',`<div class="botones sig-cerca">${h}</div>`); pie(''); plegarExpl(fb); } else pie(h);
   $('#bSig').onclick=()=>{ run.i++; mostrarItem(); }; $('#bSig').focus(); }
@@ -328,7 +331,7 @@ function mostrarItem(){
   const des=it.des||m.destreza;
   const R=RENDER[it.t]; if(!R){ run.i++; return mostrarItem(); }
   vista().innerHTML=marco(R.html(it,des));
-  $('#bSalir').onclick=irInicio;
+  $('#bSalir').onclick=()=>{ if(confirm('¿Salir del módulo? Perderás el avance de este ejercicio.')) irInicio(); };
   if(vozAviso){ const a=$('#avisoVoz'); if(a) a.classList.remove('oculto'); }
   R.bind(it,des);
   { const bl=$('#bLec'); if(bl) bl.onclick=()=>abrirLeccionOv(run.m.id); }
@@ -372,7 +375,7 @@ RENDER.gap={
 RENDER.dict={
   html:(it)=>`<div class="q">✍️ Dictado: escucha y escribe exactamente lo que oyes.</div><div class="botones"><button class="pri" id="bPlay">▶ Escuchar</button>${selVel()}<span class="leyenda">Puedes escucharlo todas las veces que quieras.</span></div><textarea id="tIn" placeholder="Escribe aquí lo que oyes…" spellcheck="false" autocapitalize="off"></textarea><div id="fb"></div>`,
   bind:(it,des)=>{ $('#bPlay').onclick=()=>reproducir(it.id,it.text,it.v); pie(`<button class="pri" id="bComp">Comprobar</button>`);
-    $('#bComp').onclick=()=>{ const v=$('#tIn').value; if(!v.trim()) return; const c=comparar(it.text,v); const ok=c.pct>=85; registrar(ok,des); contar(ok);
+    $('#bComp').onclick=()=>{ const v=$('#tIn').value; if(!v.trim()) return; const c=comparar(it.text,v); const ok=c.pct>=85; registrar(ok,des); contar(ok); marcaCampo($('#tIn'),ok);
       $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✅':'❌'} Has acertado el ${c.pct}% de las palabras.</b><div class="texto" style="margin-top:.4rem">${c.html}</div>${leyendaDiff}<p><b>Frase original:</b> ${esc(it.text)}</p>${it.exp?`<p>${esc(it.exp)}</p>`:''}</div>`; siguienteBtn(); }; }
 };
 // Shadowing (eco)

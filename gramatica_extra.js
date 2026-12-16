@@ -54,7 +54,7 @@ function instala(){
       pinta(); pie('<button class="pri" id="bComp" disabled>Comprobar</button><button id="bBorra">↺ Empezar de nuevo</button>');
       $('#bBorra').onclick=function(){ linea=[]; pinta(); };
       $('#bComp').onclick=function(){ var mia=linea.map(function(i){ return fichas.filter(function(x){ return x.i===i; })[0].t; }).join(' '), ok=it.valid.some(function(v){ return norma(v)===norma(mia); });
-        document.querySelectorAll('.rficha').forEach(function(b){ b.disabled=true; }); $('#bBorra').disabled=true; reg(ok,des);
+        document.querySelectorAll('.rficha').forEach(function(b){ b.disabled=true; }); $('#bBorra').disabled=true; reg(ok,des); marcaCampo($('#rLinea'),ok);
         $('#fb').innerHTML='<div class="fb '+(ok?'bien':'malo')+'"><b>'+(ok?'✅ ¡Bien!':'❌ Todavía no.')+'</b><p><b>Tu frase:</b> '+esc(mia)+'</p><p><b>Frase correcta:</b> '+esc(it.full)+'</p></div>'; siguienteBtn(); }; } };
   /* 3) Encontrar el error */
   RENDER.gerror={
@@ -71,7 +71,7 @@ function instala(){
   RENDER.gdicta={
     html:function(it){ return '<div class="q">✍️ Dictado: escucha y escribe la frase</div>'+barra()+'<textarea id="tIn" placeholder="Escribe aquí lo que oyes…" spellcheck="false" autocapitalize="off"></textarea><div id="fb"></div>'; },
     bind:function(it,des){ oye(it); pie('<button class="pri" id="bComp">Comprobar</button>');
-      $('#bComp').onclick=function(){ var v=$('#tIn').value; if(!v.trim()) return; var mejor=null; it.valid.forEach(function(t){ var c=comparar(t,v); if(!mejor||c.pct>mejor.pct) mejor=c; }); var ok=mejor.pct===100; reg(ok,des);
+      $('#bComp').onclick=function(){ var v=$('#tIn').value; if(!v.trim()) return; var mejor=null; it.valid.forEach(function(t){ var c=comparar(t,v); if(!mejor||c.pct>mejor.pct) mejor=c; }); var ok=mejor.pct===100; reg(ok,des); marcaCampo($('#tIn'),ok);
         $('#fb').innerHTML='<div class="fb '+(ok?'bien':'malo')+'"><b>'+(ok?'✅ ¡Perfecto!':'❌ Has acertado el '+mejor.pct+'% de las palabras.')+'</b><div class="texto" style="margin-top:.4rem">'+mejor.html+'</div>'+leyendaDiff+'<p><b>Frase correcta:</b> '+esc(it.full)+'</p></div>'; siguienteBtn(); }; } };
 }
 /* Frases con un error típico (para el juego «El Cirujano»): se sacan de las opciones incorrectas de los ejercicios de elegir. */
