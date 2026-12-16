@@ -299,8 +299,13 @@ function marco(cuerpo){
 }
 function pie(html){ $('#pie').innerHTML=html; }
 function marcaCampo(el,ok){ el.classList.add(ok?'campo-ok':'campo-mal'); if(!el.nextElementSibling||!el.nextElementSibling.classList.contains('marca')) el.insertAdjacentHTML('afterend',`<span class="marca ${ok?'ok':'mal'}" aria-hidden="true">${ok?'✔':'✖'}</span>`); }
+function plegarExpl(root){ const fila=root.querySelector(':scope > .sig-cerca'); const fbs=[...root.querySelectorAll(':scope > .fb')]; if(!fila||!fbs.length) return;
+  const caja=document.createElement('div'); caja.className='caja-expl'; caja.hidden=true; fbs.forEach(f=>caja.appendChild(f));
+  const b=document.createElement('button'); b.type='button'; b.className='btn-expl'; b.setAttribute('aria-expanded','false'); b.textContent='💡 Explicación ▾';
+  b.onclick=()=>{ const a=caja.hidden; caja.hidden=!a; b.setAttribute('aria-expanded',a?'true':'false'); b.textContent=a?'💡 Explicación ▴':'💡 Explicación ▾'; };
+  fila.appendChild(b); fila.after(caja); }
 function siguienteBtn(){ const fb=$('#fb'), h=`<button class="pri" id="bSig">Siguiente ▶</button>`;
-  if(fb){ fb.insertAdjacentHTML('afterbegin',`<div class="botones sig-cerca">${h}</div>`); pie(''); } else pie(h);
+  if(fb){ fb.insertAdjacentHTML('afterbegin',`<div class="botones sig-cerca">${h}</div>`); pie(''); plegarExpl(fb); } else pie(h);
   $('#bSig').onclick=()=>{ run.i++; mostrarItem(); }; $('#bSig').focus(); }
 function mostrarItem(){
   pararAudio();

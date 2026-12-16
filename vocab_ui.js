@@ -295,6 +295,7 @@ function vxResponder(ok, el, tilde, escrito){
   if (S.cfg.auto && e.exEn) setTimeout(() => { if (vxSes === S && q.respondida && S.cola[S.i] === q) vxAudio(e, 'ej'); }, 450);
   $('#vxPie').innerHTML = '';
   $('#vxFb').insertAdjacentHTML('afterbegin', `<div class="botones sig-cerca"><button class="pri" id="vxSig">Siguiente ▶ <span class="kbd">Intro</span></button></div>`);
+  plegarExpl($('#vxFb'));
   $('#vxSig').onclick = () => { S.i++; vxPregunta(); };
   setTimeout(() => { const b = $('#vxSig'); if (b) b.focus(); }, 30);
 }

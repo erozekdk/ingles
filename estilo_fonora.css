@@ -245,3 +245,8 @@ footer a{color:inherit;text-decoration:underline}
 .ops button.ok::after,.opsq button.ok::after,.ops button.mal::after,.opsq button.mal::after{content:none!important}
 .ops.dos button{overflow-wrap:break-word}
 @media (max-width:480px){ .ops.dos{grid-template-columns:minmax(0,1fr)} }
+.sig-cerca{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn-expl{font-size:1.05rem;font-weight:700;padding:.7rem 1.1rem;border-radius:14px;border:2px solid #7fd3ff;background:#0f2a4a;color:#fff;cursor:pointer}
+.btn-expl[aria-expanded="true"]{background:#7fd3ff;color:#06203a}
+.caja-expl[hidden]{display:none!important}
+.caja-expl{margin-top:.4rem}
