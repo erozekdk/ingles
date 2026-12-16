@@ -142,7 +142,8 @@ function vxHtmlNivel(cfg){
     <div class="estados"><span><span class="ico-est">🌑</span> ${cuenta.nueva} nuevas</span><span><span class="ico-est">🌓</span> ${cuenta.aprendiendo} aprendiendo</span><span><span class="ico-est">🌕</span> ${cuenta.dominada} dominadas</span><span>⏰ ${pend} para repasar hoy</span></div></div></div>
   <div class="botones" style="margin:.8rem 0"><button class="pri" id="vxRec" style="font-size:1.15em;padding:.8rem 1.4rem" ${todas.length?'':'disabled'}>⚡ Sesión recomendada · 20 preguntas</button>
    <span class="leyenda">${pend ? '⏰ ' + pend + ' para repasar hoy, y el resto, palabras nuevas.' : 'Palabras nuevas y las que más te cuestan.'} ${ayudaI('Sesión recomendada','Te prepara 20 preguntas con lo que más te conviene: primero las palabras que tocan repasar hoy o que has fallado, luego palabras nuevas. No tienes que elegir nada.')}</span></div>
-  <details id="vxFil" ${cfg.fil?'open':''}><summary class="pri-sum" style="cursor:pointer;font-weight:700;font-size:1.05em;margin:.6rem 0">🎛️ Elegir yo mismo (dirección, forma, letra, tema…)</summary>
+  <div class="botones" style="margin:.4rem 0 .8rem"><button type="button" id="vxPers" aria-expanded="${cfg.fil?'true':'false'}" aria-controls="vxFil" style="font-size:1.15em;padding:.8rem 1.4rem;font-weight:800">⚙️ Personalizar <span aria-hidden="true">${cfg.fil?'▴':'▾'}</span></button><span class="leyenda">Elige dirección, forma de responder, letra o tema.</span></div>
+  <div id="vxFil" ${cfg.fil?'':'hidden'}>
   <div class="opciones">
    <div><h3>Dirección ${ayudaI('Dirección','Inglés → español: ves la palabra en inglés y eliges o escribes su significado. Español → inglés: al revés, que es más difícil y es lo que más ayuda a hablar. Mezcla: alterna al azar.')}</h3>${seg('dir',[['en-es','🇬🇧 → 🇪🇸'],['es-en','🇪🇸 → 🇬🇧'],['mix','🔀 Mezcla']])}</div>
    <div><h3>Forma de responder ${ayudaI('Forma de responder','Elegir: cuatro respuestas en orden aleatorio, una es la buena. Escribir: tecleas tú la palabra; no importa si te dejas una tilde, pero te avisa. Escribir cuesta más y se recuerda mucho mejor.')}</h3>${seg('modo',[['elegir','☑️ Elegir'],['escribir','⌨️ Escribir'],['mix','🔀 Mezcla']])}</div>
@@ -157,7 +158,7 @@ function vxHtmlNivel(cfg){
    <button class="pri" id="vxEmp" ${sel.length?'':'disabled'}>▶ Empezar (${Math.min(sel.length, cfg.cant)} de ${sel.length})</button>
    <button id="vxLista" ${sel.length?'':'disabled'}>📋 Ver la lista</button>
    <label class="chk" style="margin:0"><input type="checkbox" id="vxAuto" ${cfg.auto?'checked':''}> Oír la palabra y su frase de ejemplo automáticamente</label>
-  </div></details>`;
+  </div></div>`;
 }
 function vxEnlazarNivel(cfg){
   ['dir','modo','cant','est','letra','cat'].forEach(campo => document.querySelectorAll(`[data-${campo}]`).forEach(b => b.onclick = () => {
@@ -165,7 +166,7 @@ function vxEnlazarNivel(cfg){
     if (campo === 'dir') cfg.letra = '*';
     guardar(); verVocabulario(); }));
   $('#vxAuto').onchange = e => { cfg.auto = e.target.checked; guardar(); };
-  const det = $('#vxFil'); if (det) det.addEventListener('toggle', () => { cfg.fil = det.open; guardar(); });
+  const pers = $('#vxPers'); if (pers) pers.onclick = () => { const d = $('#vxFil'); d.hidden = !d.hidden; cfg.fil = !d.hidden; guardar(); pers.setAttribute('aria-expanded', String(cfg.fil)); pers.lastElementChild.textContent = cfg.fil ? '▴' : '▾'; };
   $('#vxRec').onclick = () => {
     const todas = vxDelNivel(cfg.tab), pr = e => (vxPendiente(e) || vxFallada(e)) ? 0 : (vxTipoEstado(e) === 'nueva' ? 1 : 2);
     const cola = shuffle(todas.slice()).sort((a,b) => pr(a) - pr(b)).slice(0, 20);
@@ -280,10 +281,10 @@ function vxResponder(ok, el, tilde, escrito){
     if (!ok) el.classList.add('mal');
   } else {
     el.disabled = true; $('#vxComp').disabled = true; $('#vxNoSe').disabled = true;
-    el.style.borderColor = ok ? '#2f9e44' : '#d9480f';
+    if (escrito !== '') marcaCampo(el, ok);
   }
   if (ok) vxFiesta(el);
-  const titulo = ok ? (tilde ? '✅ ¡Bien! Ojo con las tildes.' : '✅ ¡Correcto!') : (escrito === '' ? '📖 Esta es:' : '❌ No era esa.');
+  const titulo = ok ? (tilde ? '✔ ¡Bien! Ojo con las tildes.' : '✔ ¡Correcto!') : (escrito === '' ? '📖 Esta es:' : '✖ Fallaste.');
   $('#vxFb').innerHTML = `<div class="fb ${ok?'bien':'malo'}"><b>${titulo}</b>
     <div class="resp">
       <span class="lab">🇬🇧 Inglés</span><span><b style="font-size:1.2rem">${esc(e.en)}</b> ${vxBotonAudio(e,'en')} ${e.extra&&e.nivel!=='BAS'?`<span class="leyenda">${esc(e.extra)}</span>`:''}</span>
@@ -292,7 +293,8 @@ function vxResponder(ok, el, tilde, escrito){
     </div>${!ok&&q.intento<3?'<p class="leyenda">🔁 Te la volveré a preguntar dentro de unas preguntas.</p>':''}</div>`;
   vxEnlazarAudios($('#vxFb'));
   if (S.cfg.auto && e.exEn) setTimeout(() => { if (vxSes === S && q.respondida && S.cola[S.i] === q) vxAudio(e, 'ej'); }, 450);
-  $('#vxPie').innerHTML = `<button class="pri" id="vxSig">Siguiente ▶ <span class="kbd">Intro</span></button>`;
+  $('#vxPie').innerHTML = '';
+  $('#vxFb').insertAdjacentHTML('afterbegin', `<div class="botones sig-cerca"><button class="pri" id="vxSig">Siguiente ▶ <span class="kbd">Intro</span></button></div>`);
   $('#vxSig').onclick = () => { S.i++; vxPregunta(); };
   setTimeout(() => { const b = $('#vxSig'); if (b) b.focus(); }, 30);
 }

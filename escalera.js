@@ -61,9 +61,9 @@ function metodo1(it,des,caja){
   $('#ePlay').onclick=function(){ reproducir(it.id,it.text,it.v); }; enlazarVel();
   document.querySelectorAll('[data-op]').forEach(function(b){ b.onclick=function(){
     var i=+b.dataset.op, ok=i===idx;
-    document.querySelectorAll('[data-op]').forEach(function(x){ x.disabled=true; if(+x.dataset.op===idx) x.classList.add(ok?'ok':'mal'); });
-    if(!ok) b.classList.add('tuyo');
-    fin(it,des,ok,ok?'':'<br>La correcta era la marcada en verde.'); }; });
+    document.querySelectorAll('[data-op]').forEach(function(x){ x.disabled=true; if(+x.dataset.op===idx) x.classList.add('ok'); });
+    if(!ok) b.classList.add('mal');
+    fin(it,des,ok,ok?'':'<br>La correcta lleva ✔.'); }; });
   setTimeout(function(){ reproducir(it.id,it.text,it.v); },250);
 }
 function escribirFrase(it,des,caja,conOpciones){

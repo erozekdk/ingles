@@ -298,7 +298,10 @@ function marco(cuerpo){
   <div class="botones" id="pie"></div><div class="botones" style="margin-top:.8rem"><button id="bSalir">✖ Salir del módulo</button></div></div>`;
 }
 function pie(html){ $('#pie').innerHTML=html; }
-function siguienteBtn(){ pie(`<button class="pri" id="bSig">Siguiente ▶</button>`); $('#bSig').onclick=()=>{ run.i++; mostrarItem(); }; $('#bSig').focus(); }
+function marcaCampo(el,ok){ el.classList.add(ok?'campo-ok':'campo-mal'); if(!el.nextElementSibling||!el.nextElementSibling.classList.contains('marca')) el.insertAdjacentHTML('afterend',`<span class="marca ${ok?'ok':'mal'}" aria-hidden="true">${ok?'✔':'✖'}</span>`); }
+function siguienteBtn(){ const fb=$('#fb'), h=`<button class="pri" id="bSig">Siguiente ▶</button>`;
+  if(fb){ fb.insertAdjacentHTML('afterbegin',`<div class="botones sig-cerca">${h}</div>`); pie(''); } else pie(h);
+  $('#bSig').onclick=()=>{ run.i++; mostrarItem(); }; $('#bSig').focus(); }
 function mostrarItem(){
   pararAudio();
   const m=run.m;
@@ -332,9 +335,9 @@ RENDER.mc={
   html:(it)=>`${it.ctx?`<div class="texto">${esc(it.ctx)}</div>`:''}<div class="q">${esc(it.q)}</div>${oirHtml(it,it.ops[it.ok])}<div class="ops">${it.ops.map((o,i)=>`<button data-op="${i}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`,
   bind:(it,des)=>{ const oir=oirBind(it,it.ops[it.ok]); document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.op, ok=i===it.ok; registrar(ok,des); contar(ok); if(oir) oir();
-    document.querySelectorAll('[data-op]').forEach(x=>{ x.disabled=true; if(+x.dataset.op===it.ok) x.classList.add(ok?'ok':'mal'); });
-    if(!ok) b.classList.add('tuyo');
-    $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✅ ¡Correcto!':'❌ No. La correcta era «'+esc(it.ops[it.ok])+'» (en rojo).'}</b>${it.exp?'<br>'+esc(it.exp):''}</div>`;
+    document.querySelectorAll('[data-op]').forEach(x=>{ x.disabled=true; if(+x.dataset.op===it.ok) x.classList.add('ok'); });
+    if(!ok) b.classList.add('mal');
+    $('#fb').innerHTML=(ok&&!it.exp)?'':`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✔ ¡Correcto!':'✖ Fallaste. La correcta lleva ✔: «'+esc(it.ops[it.ok])+'»'}</b>${it.exp?'<br>'+esc(it.exp):''}</div>`;
     siguienteBtn(); }); }
 };
 // Hueco para escribir
@@ -343,8 +346,8 @@ RENDER.gap={
   html:(it)=>`<div class="q">${esc(it.q).replace('___','<input type="text" class="gap" id="gIn" autocomplete="off" autocapitalize="off" spellcheck="false">')}</div>${it.pista?`<div class="leyenda">Pista: ${esc(it.pista)}</div>`:''}${oirHtml(it,it.a[0])}<div id="fb"></div>`,
   bind:(it,des)=>{ const oir=oirBind(it,it.a[0]); pie(`<button class="pri" id="bComp">Comprobar</button>`); const f=()=>{
       const v=normG($('#gIn').value); if(!v) return; const ok=it.a.map(normG).includes(v); registrar(ok,des); contar(ok); if(oir) oir();
-      $('#gIn').disabled=true; $('#gIn').style.background=ok?'var(--ok)':'var(--mal)'; $('#gIn').style.color=ok?'var(--okTx)':'var(--malTx)';
-      $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✅ ¡Correcto!':'❌ No. La respuesta era: «'+esc(it.a[0])+'»'}</b>${it.a.length>1?`<br><span class="leyenda">También vale: ${esc(it.a.slice(1).join(' / '))}</span>`:''}${it.exp?'<br>'+esc(it.exp):''}</div>`; siguienteBtn(); };
+      $('#gIn').disabled=true; marcaCampo($('#gIn'),ok);
+      $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✔ ¡Correcto!':'✖ Fallaste. La respuesta era: «'+esc(it.a[0])+'»'}</b>${it.a.length>1?`<br><span class="leyenda">También vale: ${esc(it.a.slice(1).join(' / '))}</span>`:''}${it.exp?'<br>'+esc(it.exp):''}</div>`; siguienteBtn(); };
     $('#bComp').onclick=f; $('#gIn').onkeydown=e=>{ if(e.key==='Enter') f(); }; $('#gIn').focus(); }
 };
 // Dictado
@@ -385,7 +388,7 @@ function enlazarPreguntas(qs,des,alTerminar){
     let bien=0;
     qs.forEach((q,k)=>{ const g=document.querySelector(`.opsq[data-q="${k}"]`); g.dataset.hecho=1; const e=elegida[k]; const ok=e===q.ok; if(ok) bien++;
       registrar(ok,des); contar(ok);
-      g.querySelectorAll('button').forEach(x=>{ x.disabled=true; if(+x.dataset.i===q.ok) x.classList.add(ok?'ok':'mal'); if(+x.dataset.i===e && !ok) x.classList.add('tuyo'); });
+      g.querySelectorAll('button').forEach(x=>{ x.disabled=true; if(+x.dataset.i===q.ok) x.classList.add('ok'); if(+x.dataset.i===e && !ok) x.classList.add('mal'); });
       if(q.exp) $('#exp'+k).innerHTML=`<div class="leyenda">${ok?'✅':'❌'} ${esc(q.exp)}</div>`; });
     alTerminar(bien); };
 }

@@ -40,8 +40,8 @@ function instala(){
       return '<div class="q">🎧 Escucha y marca la frase correcta</div>'+barra()+'<div class="ops">'+it._o.map(function(o,i){ return '<button data-op="'+i+'">'+esc(o)+'</button>'; }).join('')+'</div><div id="fb"></div>'; },
     bind:function(it,des){ oye(it);
       document.querySelectorAll('[data-op]').forEach(function(b){ b.onclick=function(){ var i=+b.dataset.op, ok=it._o[i]===it.full; reg(ok,des);
-        document.querySelectorAll('[data-op]').forEach(function(x){ x.disabled=true; if(it._o[+x.dataset.op]===it.full) x.classList.add(ok?'ok':'mal'); }); if(!ok) b.classList.add('tuyo');
-        $('#fb').innerHTML='<div class="fb '+(ok?'bien':'malo')+'"><b>'+(ok?'✅ ¡Correcto!':'❌ No. La que sonaba era la marcada en rojo.')+'</b><br>'+esc(it.full)+'</div>'; siguienteBtn(); }; }); } };
+        document.querySelectorAll('[data-op]').forEach(function(x){ x.disabled=true; if(it._o[+x.dataset.op]===it.full) x.classList.add('ok'); }); if(!ok) b.classList.add('mal');
+        $('#fb').innerHTML='<div class="fb '+(ok?'bien':'malo')+'"><b>'+(ok?'✔ ¡Correcto!':'✖ Fallaste. La que sonaba lleva ✔.')+'</b><br>'+esc(it.full)+'</div>'; siguienteBtn(); }; }); } };
   /* 2) Ordenar la frase oída */
   RENDER.gordena={
     html:function(it){ return '<div class="q">🧩 Escucha y ordena la frase</div>'+barra()+'<div class="rlinea" id="rLinea"></div><div class="rbanco" id="rBanco"></div><div id="fb"></div>'; },

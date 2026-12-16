@@ -230,3 +230,18 @@ footer a{color:inherit;text-decoration:underline}
   #bEf{display:none}
   .pest,.pest[hidden]{display:block!important;position:static;white-space:normal;box-shadow:none;background:var(--chip);border:1px solid var(--bd);border-radius:999px;padding:.3rem .8rem;text-align:center;font-size:.9rem}
 }
+
+/* Acierto / fallo muy claros: verde ✔ y rojo ✖ (siempre con símbolo, no solo color) */
+.ops button.ok,.opsq button.ok,.ops button.ok:disabled,.opsq button.ok:disabled{background:#0f8a3c!important;color:#fff!important;border:3px solid #8dffb2!important;opacity:1!important;font-weight:800}
+.ops button.mal,.opsq button.mal,.ops button.mal:disabled,.opsq button.mal:disabled{background:#d12f2f!important;color:#fff!important;border:3px solid #ffb3b3!important;opacity:1!important;font-weight:800}
+.ops button.ok::before,.opsq button.ok::before{content:'✔ ';font-weight:900}
+.ops button.mal::before,.opsq button.mal::before{content:'✖ ';font-weight:900}
+.campo-ok{background:#0f8a3c!important;color:#fff!important;border:3px solid #8dffb2!important}
+.campo-mal{background:#d12f2f!important;color:#fff!important;border:3px solid #ffb3b3!important}
+.marca{display:inline-block;margin-left:.5rem;font-size:1.6em;font-weight:900;vertical-align:middle}
+.marca.ok{color:#2dff7a}.marca.mal{color:#ff5a5a}
+.sig-cerca{margin:.6rem 0}
+.fb{font-size:1rem}
+.ops button.ok::after,.opsq button.ok::after,.ops button.mal::after,.opsq button.mal::after{content:none!important}
+.ops.dos button{overflow-wrap:break-word}
+@media (max-width:480px){ .ops.dos{grid-template-columns:minmax(0,1fr)} }
