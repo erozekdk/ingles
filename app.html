@@ -263,7 +263,7 @@ window.addEventListener('popstate',()=>{
   else { try{history.pushState({h:1},'');}catch(e){} }
 });
 new MutationObserver(()=>{ if(pila.length===profNav() && !document.querySelector('#bRepaso, #bIndice, .vista-nivel')) pushVista(()=>renderInicio()); }).observe(document.querySelector('#vista'),{childList:true});
-function irInicio(){ salirNiveles(0); return renderInicio(); }
+function irInicio(){ return irInicio0(); }
 function irInicio0(){
   pararAudio(); run=null;
   const p=P(), niveles=['TEST','A1','A2','B1','B2','C1','C2','EXAM'];
@@ -682,9 +682,10 @@ function syncPila(want){
   const fns=[()=>{ secInicio=null; secCarp=null; renderInicio(); },()=>{ secCarp=null; renderInicio(); }];
   while(pila.length<want) pushVista(fns[pila.length]); }
 function instalarIndice(){
+  const cadena=irInicio;
   irInicio=function(){ salirNiveles(0); renderInicio(); };
   renderInicio=function(){
-    irInicio0(); window.scrollTo(0,0);
+    cadena(); window.scrollTo(0,0);
     const v=vista(), cards=[...v.children], porNivel={}, resto=[];
     cards.forEach(c=>{ const s=c.querySelector(':scope > h2 > .niv'); if(s&&c.querySelector('.modgrid')){ const nv=['TEST','A1','A2','B1','B2','C1','C2','EXAM'].find(n=>s.classList.contains(n)); if(nv){ porNivel[nv]=c; c.remove(); return; } } resto.push(c); });
     if(secInicio&&porNivel[secInicio]){

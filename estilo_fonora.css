@@ -425,3 +425,10 @@ body.claro .pie-legal,body.claro footer.pie-legal a{color:#2B3555}
   main{overflow-x:hidden}
 }
 #bMov::before{content:"Animaciones: "}
+@media (max-width:760px){
+  #vista > .heroes{display:grid!important;grid-template-columns:1fr 1fr;gap:.5rem;margin:.5rem 0}
+  #vista > .heroes .hero{padding:.55rem .6rem;min-height:0;margin:0}
+  #vista > .heroes .hero .gran{font-size:1.6rem;margin:0}
+  #vista > .heroes .hero b{font-size:1rem}
+  #vista > .heroes .hero small{font-size:.78rem;line-height:1.2}
+}
