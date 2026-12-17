@@ -1,6 +1,9 @@
 /* English UI — clave: texto en español (números → #, nombre del perfil → @) */
 window.I18N=window.I18N||{};
 window.I18N.en={
+"▶ Escuchar todo en orden": "▶ Listen to all in order",
+"⏹ Parar": "⏹ Stop",
+"🎯 Practicar esta sección": "🎯 Practise this section",
 "(# respuestas)": "(# answers)",
 "# aprendiendo": "# learning",
 "# dominadas": "# mastered",

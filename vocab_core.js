@@ -59,15 +59,20 @@ function BASICO(secciones){
 
 /* Curso con otra lengua a aprender: se invierten los pares (la lengua que se aprende pasa a ocupar el sitio de «en»).
    Así todos los módulos funcionan igual sin cambios. e.rol dice qué audio corresponde a cada papel. */
-var VX_LEARN = 'en';
+var VX_LEARN = 'en', BASICO_ES_DATA = null;
+function BASICO_ES(d){ BASICO_ES_DATA = d; }
 function vxInvertir(){
   VX_LEARN = 'es';
   VX = VX.filter(function(e){ return e.nivel !== 'BAS'; });
   VXB.length = 0;
-  VX.forEach(function(e){
+  if (BASICO_ES_DATA){ BASICO(BASICO_ES_DATA); BASICO_ES_DATA = null; }
+  var todos = VX.slice();
+  VXB.forEach(function(sec){ sec.items.forEach(function(e){ if (todos.indexOf(e) < 0) todos.push(e); }); });
+  todos.forEach(function(e){
     var t = e.en; e.en = e.es; e.es = t;
     t = e.exEn; e.exEn = e.exEs; e.exEs = t;
-    e.extra = '';
+    if (e.nivel !== 'BAS') e.extra = '';
+    e.audios = e.audios.filter(function(a){ return a.text !== '-'; });
     e.rol = {en:'es', es:'en', ej:'ejes'};
     if (window.ES_GEN && ES_GEN[e.id]) e.en = ES_GEN[e.id];
   });
