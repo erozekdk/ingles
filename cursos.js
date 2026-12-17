@@ -6,10 +6,10 @@ window.CURSOS=[
 ];
 /* Lista de comprobación del curso de español: un módulo por cada módulo del curso de inglés. ok:true cuando exista. */
 window.CHECK_ES=[
-  {n:'Vocabulario por niveles A1–C2',d:'Las mismas 8.592 palabras, al revés',ok:true,go:'vx'},
-  {n:'Lo básico',d:'Alfabeto con ñ, números, fechas, horas, dinero',ok:false},
+  {n:'Vocabulario por niveles A1–C2',d:'4.542 palabras con artículo y audio',ok:true,go:'vx'},
+  {n:'Lo básico',d:'Alfabeto con ñ, números, fechas, horas, dinero',ok:true,go:'vx'},
   {n:'Gramática A1–C2',d:'Lecciones y ejercicios de gramática española',ok:false},
-  {n:'Sonidos y pronunciación',d:'Vocales, ñ, rr, j, z/c, b/v, h muda, acentos',ok:false},
+  {n:'Sonidos y pronunciación',d:'Vocales, ñ, rr, j, z/c, b/v, h muda, acentos',ok:true,go:'vx'},
   {n:'Escalera de frases y Reconstruir',d:'Con las frases de ejemplo',ok:false},
   {n:'Escucha',d:'Audios en español por nivel',ok:false},
   {n:'Lectura',d:'Textos en español por nivel',ok:false},

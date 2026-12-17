@@ -2610,5 +2610,905 @@ null,
 null
 ]
 ]
+},
+{
+"id":"vocales",
+"titulo":"The five vowels",
+"icono":"🅰️",
+"tipo":"n",
+"intro":"<p>Spanish has only <b>five vowel sounds</b>, and each one is always pronounced the same way: short, clear and without gliding. English “no” ends in a little “w”; Spanish <i>no</i> does not. Do not reduce unstressed vowels to “uh”: <i>casa</i> is “KAH-sah”, not “KAH-suh”. <b>a</b> “ah” · <b>e</b> “eh” · <b>i</b> “ee” · <b>o</b> “oh” · <b>u</b> “oo”.</p>",
+"items":[
+[
+"house — “ah” (as in father)",
+"casa",
+"a",
+"The house is big.",
+"La casa es grande.",
+null,
+null
+],
+[
+"water — “ah” (as in father)",
+"agua",
+"a",
+"I want water.",
+"Quiero agua.",
+null,
+null
+],
+[
+"map — “ah” (as in father)",
+"mapa",
+"a",
+"I look at the map.",
+"Miro el mapa.",
+null,
+null
+],
+[
+"table — “eh” (as in bed)",
+"mesa",
+"e",
+"The table is made of wood.",
+"La mesa es de madera.",
+null,
+null
+],
+[
+"green — “eh” (as in bed)",
+"verde",
+"e",
+"The tree is green.",
+"El árbol es verde.",
+null,
+null
+],
+[
+"milk — “eh” (as in bed)",
+"leche",
+"e",
+"I drink milk.",
+"Bebo leche.",
+null,
+null
+],
+[
+"island — “ee” (as in see)",
+"isla",
+"i",
+"I live on an island.",
+"Vivo en una isla.",
+null,
+null
+],
+[
+"book — “ee” (as in see)",
+"libro",
+"i",
+"I read a book.",
+"Leo un libro.",
+null,
+null
+],
+[
+"friend — “ee” (as in see)",
+"amigo",
+"i",
+"He is my friend.",
+"Es mi amigo.",
+null,
+null
+],
+[
+"eye — “oh”, short and pure — no “w” glide",
+"ojo",
+"o",
+"I have a blue eye.",
+"Tengo un ojo azul.",
+null,
+null
+],
+[
+"sun — “oh”, short and pure — no “w” glide",
+"sol",
+"o",
+"It is sunny.",
+"Hace sol.",
+null,
+null
+],
+[
+"a little — “oh”, short and pure — no “w” glide",
+"poco",
+"o",
+"I speak a little.",
+"Hablo un poco.",
+null,
+null
+],
+[
+"one — “oo” (as in moon)",
+"uno",
+"u",
+"I have one.",
+"Tengo uno.",
+null,
+null
+],
+[
+"moon — “oo” (as in moon)",
+"luna",
+"u",
+"The moon is white.",
+"La luna es blanca.",
+null,
+null
+],
+[
+"a lot — “oo” (as in moon)",
+"mucho",
+"u",
+"Thanks, a lot.",
+"Gracias, mucho.",
+null,
+null
+]
+]
+},
+{
+"id":"diptongos",
+"titulo":"Two vowels together",
+"icono":"🔗",
+"tipo":"n",
+"intro":"<p>Two vowels in one syllable (a <b>diphthong</b>) are said as one smooth sound: <i>bue-no</i> (2 syllables), <i>cuatro</i> (2). Weak vowels are <b>i</b> and <b>u</b>; strong ones are <b>a, e, o</b>. Two strong vowels stay separate: <i>le-er</i>, <i>ca-er</i>.</p>",
+"items":[
+[
+"air",
+"aire",
+"ai / ay",
+"The air is fresh.",
+"El aire es fresco.",
+null,
+null
+],
+[
+"cause",
+"causa",
+"au",
+"It is a good cause.",
+"Es una buena causa.",
+null,
+null
+],
+[
+"six",
+"seis",
+"ei / ey",
+"I am six.",
+"Tengo seis años.",
+null,
+null
+],
+[
+"Europe",
+"Europa",
+"eu",
+"I live in Europe.",
+"Vivo en Europa.",
+null,
+null
+],
+[
+"today",
+"hoy",
+"oi / oy",
+"Today is Monday.",
+"Hoy es lunes.",
+null,
+null
+],
+[
+"family",
+"familia",
+"ia",
+"My family is big.",
+"Mi familia es grande.",
+null,
+null
+],
+[
+"has",
+"tiene",
+"ie",
+"She has a cat.",
+"Ella tiene un gato.",
+null,
+null
+],
+[
+"goodbye",
+"adiós",
+"io",
+"Goodbye, see you later.",
+"Adiós, hasta luego.",
+null,
+null
+],
+[
+"four",
+"cuatro",
+"ua",
+"It is four o’clock.",
+"Son las cuatro.",
+null,
+null
+],
+[
+"good",
+"bueno",
+"ue",
+"It is very good.",
+"Es muy bueno.",
+null,
+null
+],
+[
+"city",
+"ciudad",
+"ui",
+"I live in the city.",
+"Vivo en la ciudad.",
+null,
+null
+],
+[
+"old, ancient",
+"antiguo",
+"uo",
+"It is an old book.",
+"Es un libro antiguo.",
+null,
+null
+]
+]
+},
+{
+"id":"consonantes",
+"titulo":"Tricky consonants",
+"icono":"🗣️",
+"tipo":"n",
+"intro":"<p>Most consonants sound close to English. These are the ones to practise: <b>h</b> is silent, <b>j</b> and <b>g</b> before e/i are a throat “h”, <b>ñ</b> is “ny”, <b>qu</b> is “k”, <b>b</b> and <b>v</b> are identical, and <b>r</b> has two versions: a single tap (<i>pero</i>) and a roll (<i>perro</i>). Tap a tile to hear the word; the big letters show the sound.</p>",
+"items":[
+[
+"cow — Same sound as b: no English “v”.",
+"vaca",
+"b / v",
+"The cow eats grass.",
+"La vaca come hierba.",
+null,
+null
+],
+[
+"to drink",
+"beber",
+"b / v",
+"I want to drink water.",
+"Quiero beber agua.",
+null,
+null
+],
+[
+"to live",
+"vivir",
+"b / v",
+"I want to live here.",
+"Quiero vivir aquí.",
+null,
+null
+],
+[
+"house — Like English “k”.",
+"casa",
+"c + a/o/u",
+"My house is small.",
+"Mi casa es pequeña.",
+null,
+null
+],
+[
+"cinema — Spain: “th” as in think. Latin America: “s”.",
+"cine",
+"c + e/i",
+"I am going to the cinema.",
+"Voy al cine.",
+null,
+null
+],
+[
+"shoe — Same as c before e/i.",
+"zapato",
+"z",
+"A new shoe.",
+"Un zapato nuevo.",
+null,
+null
+],
+[
+"light",
+"luz",
+"z",
+"Turn off the light.",
+"Apaga la luz.",
+null,
+null
+],
+[
+"chocolate — Like English “ch” in cheese.",
+"chocolate",
+"ch",
+"I like chocolate.",
+"Me gusta el chocolate.",
+null,
+null
+],
+[
+"car",
+"coche",
+"ch",
+"I have a car.",
+"Tengo un coche.",
+null,
+null
+],
+[
+"cat — Hard “g” as in go.",
+"gato",
+"g + a/o/u",
+"The cat sleeps.",
+"El gato duerme.",
+null,
+null
+],
+[
+"people — A strong “h” (from the throat).",
+"gente",
+"g + e/i",
+"There are many people.",
+"Hay mucha gente.",
+null,
+null
+],
+[
+"war — The u is silent: “GEH-rra”.",
+"guerra",
+"gu + e/i",
+"I do not want war.",
+"No quiero guerra.",
+null,
+null
+],
+[
+"penguin — The dots mean the u IS pronounced.",
+"pingüino",
+"gü + e/i",
+"The penguin swims.",
+"El pingüino nada.",
+null,
+null
+],
+[
+"hello — Always silent.",
+"hola",
+"h",
+"Hello, how are you?",
+"Hola, ¿qué tal?",
+null,
+null
+],
+[
+"egg",
+"huevo",
+"h",
+"A fried egg.",
+"Un huevo frito.",
+null,
+null
+],
+[
+"ham — A strong “h”, scraped in the throat.",
+"jamón",
+"j",
+"I like ham.",
+"Me gusta el jamón.",
+null,
+null
+],
+[
+"work / job",
+"trabajo",
+"j",
+"My job is hard.",
+"Mi trabajo es difícil.",
+null,
+null
+],
+[
+"key — Like English “y” in yes (or “j” in some countries).",
+"llave",
+"ll / y",
+"I am looking for the key.",
+"Busco la llave.",
+null,
+null
+],
+[
+"street",
+"calle",
+"ll / y",
+"The street is long.",
+"La calle es larga.",
+null,
+null
+],
+[
+"I",
+"yo",
+"y",
+"I am Ana.",
+"Yo soy Ana.",
+null,
+null
+],
+[
+"Spain — “ny” as in canyon.",
+"España",
+"ñ",
+"I live in Spain.",
+"Vivo en España.",
+null,
+null
+],
+[
+"child",
+"niño",
+"ñ",
+"The child plays.",
+"El niño juega.",
+null,
+null
+],
+[
+"tomorrow / morning",
+"mañana",
+"ñ",
+"See you tomorrow.",
+"Hasta mañana.",
+null,
+null
+],
+[
+"cheese — Always “k”; the u is silent.",
+"queso",
+"qu",
+"Cheese and bread.",
+"Queso con pan.",
+null,
+null
+],
+[
+"park",
+"parque",
+"qu",
+"I go to the park.",
+"Voy al parque.",
+null,
+null
+],
+[
+"but — One quick tap of the tongue, like “tt” in butter.",
+"pero",
+"r (single)",
+"I want to go, but I cannot.",
+"Quiero ir, pero no puedo.",
+null,
+null
+],
+[
+"face",
+"cara",
+"r (single)",
+"His face is red.",
+"Tiene la cara roja.",
+null,
+null
+],
+[
+"dog — A rolled “r”: the tongue vibrates.",
+"perro",
+"rr / r- at start",
+"The dog barks.",
+"El perro ladra.",
+null,
+null
+],
+[
+"fast — At the start of a word, r is rolled.",
+"rápido",
+"rr / r- at start",
+"It is very fast.",
+"Es muy rápido.",
+null,
+null
+],
+[
+"up / upstairs",
+"arriba",
+"rr",
+"I go upstairs.",
+"Voy arriba.",
+null,
+null
+],
+[
+"taxi — Like “ks”.",
+"taxi",
+"x",
+"I take a taxi.",
+"Tomo un taxi.",
+null,
+null
+],
+[
+"Mexico — In Mexico and a few words, x sounds like a strong “h”.",
+"México",
+"x",
+"I am from Mexico.",
+"Soy de México.",
+null,
+null
+],
+[
+"finger — Between vowels it is soft, like the “th” in this.",
+"dedo",
+"d",
+"My finger hurts.",
+"Me duele el dedo.",
+null,
+null
+],
+[
+"nothing",
+"nada",
+"d",
+"Nothing happens.",
+"No pasa nada.",
+null,
+null
+]
+]
+},
+{
+"id":"pares",
+"titulo":"Sounds that look alike",
+"icono":"🔀",
+"tipo":"n",
+"intro":"<p>Small differences change the word: <b>pero / perro</b>, <b>una / uña</b>, <b>caro / carro</b>. Listen carefully to each tile; later, the practice mode will ask you to type what you hear.</p>",
+"items":[
+[
+"but",
+"pero",
+null,
+"The dog eats bread, but not rice.",
+"El perro come pan, pero no come arroz.",
+null,
+null
+],
+[
+"dog",
+"perro",
+null,
+"The dog runs.",
+"El perro corre.",
+null,
+null
+],
+[
+"expensive",
+"caro",
+null,
+"It is expensive.",
+"Es caro.",
+null,
+null
+],
+[
+"cart / car",
+"carro",
+null,
+"A shopping cart.",
+"Un carro de compra.",
+null,
+null
+],
+[
+"sorrow / pity",
+"pena",
+null,
+"What a pity!",
+"¡Qué pena!",
+null,
+null
+],
+[
+"rock, cliff",
+"peña",
+null,
+"A big rock.",
+"Una peña grande.",
+null,
+null
+],
+[
+"nail",
+"uña",
+null,
+"I cut my nail.",
+"Me corto la uña.",
+null,
+null
+],
+[
+"a / one (fem.)",
+"una",
+null,
+"A house.",
+"Una casa.",
+null,
+null
+],
+[
+"grey hair",
+"cana",
+null,
+"He has grey hair.",
+"Tiene canas.",
+null,
+null
+],
+[
+"cane, reed",
+"caña",
+null,
+"A fishing rod.",
+"Una caña de pescar.",
+null,
+null
+],
+[
+"to sew",
+"coser",
+null,
+"I can sew.",
+"Sé coser.",
+null,
+null
+],
+[
+"to cook",
+"cocer",
+null,
+"The rice must be boiled.",
+"Hay que cocer el arroz.",
+null,
+null
+],
+[
+"year",
+"año",
+null,
+"A new year.",
+"Un año nuevo.",
+null,
+null
+]
+]
+},
+{
+"id":"acentos",
+"titulo":"Stress and accents",
+"icono":"✏️",
+"tipo":"n",
+"intro":"<p><b>Rule:</b> words ending in a vowel, <b>n</b> or <b>s</b> are stressed on the <b>second-to-last</b> syllable (<i>CA-sa</i>, <i>CO-men</i>). All other words are stressed on the <b>last</b> syllable (<i>ha-BLAR</i>, <i>ciu-DAD</i>). If a word breaks the rule, it carries a written <b>accent</b> (<i>te-LÉ-fo-no</i>, <i>ca-MIÓN</i>). A few small words use the accent to tell two meanings apart: <b>él / el</b>, <b>tú / tu</b>, <b>sí / si</b>, <b>qué / que</b>.</p>",
+"items":[
+[
+"house",
+"casa",
+"CA-sa",
+"The house is new.",
+"La casa es nueva.",
+null,
+null
+],
+[
+"to speak",
+"hablar",
+"ha-BLAR",
+"I want to speak.",
+"Quiero hablar.",
+null,
+null
+],
+[
+"telephone",
+"teléfono",
+"te-LÉ-fo-no",
+"My phone is ringing.",
+"Mi teléfono suena.",
+null,
+null
+],
+[
+"song",
+"canción",
+"can-CIÓN",
+"A nice song.",
+"Una canción bonita.",
+null,
+null
+],
+[
+"tree",
+"árbol",
+"ÁR-bol",
+"The tree is tall.",
+"El árbol es alto.",
+null,
+null
+],
+[
+"easy",
+"fácil",
+"FÁ-cil",
+"It is very easy.",
+"Es muy fácil.",
+null,
+null
+],
+[
+"pencil",
+"lápiz",
+"LÁ-piz",
+"Give me a pencil.",
+"Dame un lápiz.",
+null,
+null
+],
+[
+"young",
+"joven",
+"JO-ven",
+"She is young.",
+"Ella es joven.",
+null,
+null
+],
+[
+"dad",
+"papá",
+"pa-PÁ",
+"My dad works.",
+"Mi papá trabaja.",
+null,
+null
+],
+[
+"potato (LatAm)",
+"papa",
+"PA-pa",
+"A fried potato.",
+"Una papa frita.",
+null,
+null
+],
+[
+"he",
+"él",
+"él",
+"He is my brother.",
+"Él es mi hermano.",
+null,
+null
+],
+[
+"the (masc.)",
+"el",
+"el",
+"The book.",
+"El libro.",
+null,
+null
+],
+[
+"you",
+"tú",
+"tú",
+"Are you Ana?",
+"¿Tú eres Ana?",
+null,
+null
+],
+[
+"your",
+"tu",
+"tu",
+"Your house.",
+"Tu casa.",
+null,
+null
+],
+[
+"yes",
+"sí",
+"sí",
+"Yes, of course.",
+"Sí, claro.",
+null,
+null
+],
+[
+"if",
+"si",
+"si",
+"If you want.",
+"Si quieres.",
+null,
+null
+],
+[
+"more",
+"más",
+"más",
+"I want more.",
+"Quiero más.",
+null,
+null
+],
+[
+"what",
+"qué",
+"qué",
+"What is this?",
+"¿Qué es esto?",
+null,
+null
+],
+[
+"that / than",
+"que",
+"que",
+"He says yes.",
+"Dice que sí.",
+null,
+null
+],
+[
+"how",
+"cómo",
+"cómo",
+"How are you?",
+"¿Cómo estás?",
+null,
+null
+],
+[
+"like / I eat",
+"como",
+"como",
+"I eat bread.",
+"Como pan.",
+null,
+null
+]
+]
 }
 ]);
