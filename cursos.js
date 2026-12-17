@@ -14,8 +14,8 @@ window.CHECK_ES=[
   {n:'Escucha',d:'Audios en español por nivel',ok:false},
   {n:'Lectura',d:'Textos en español por nivel',ok:false},
   {n:'Expresión escrita y oral',d:'Producción por nivel',ok:false},
-  {n:'Prueba de nivel',d:'Te dice por dónde empezar',ok:false},
-  {n:'Simulacros A1–C2',d:'Examen completo con nota y nivel',ok:false},
+  {n:'Prueba de nivel',d:'Te dice por dónde empezar',ok:true,go:'vx'},
+  {n:'Simulacros A1–C2',d:'Examen completo con nota y nivel',ok:true,go:'vx'},
   {n:'Juegos de aprendizaje',d:'Los 8 juegos y errores curados',ok:false},
   {n:'Repaso de tarjetas',d:'Repetición espaciada del curso',ok:false},
   {n:'Noticias por nivel',d:'Noticias en español adaptadas',ok:false}

@@ -245,7 +245,7 @@ function avisoMic(v){
 
 /* ===================== COMPARAR TEXTOS (dictado y voz) ===================== */
 const expandir=s=>s.replace(/\bcan't\b/g,'can not').replace(/\bcannot\b/g,'can not').replace(/\bwon't\b/g,'will not').replace(/\bshan't\b/g,'shall not').replace(/n't\b/g,' not').replace(/'re\b/g,' are').replace(/'m\b/g,' am').replace(/'ve\b/g,' have').replace(/'ll\b/g,' will').replace(/'d\b/g,' would');
-const normW=s=>expandir(s.toLowerCase().replace(/[’‘]/g,"'")).replace(/[^a-z0-9'\s-]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
+const normW=s=>ES_CURSO()?s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean):expandir(s.toLowerCase().replace(/[’‘]/g,"'")).replace(/[^a-z0-9'\s-]/g,' ').replace(/-/g,' ').split(/\s+/).filter(Boolean);
 function comparar(objetivo,usuario){
   const a=normW(objetivo), b=normW(usuario);
   const m=a.length, n=b.length, L=Array.from({length:m+1},()=>new Array(n+1).fill(0));
