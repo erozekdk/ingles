@@ -3,11 +3,12 @@
    {"texto en español": "traducción"}. Números → «#» y nombre del perfil → «@» (se rellenan solos).
    Si falta una traducción, se ve el español (nunca una clave rota). Añadir un idioma = añadir un archivo. */
 window.I18N=window.I18N||{};
-window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬🇧',n:'English'}];
+window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬🇧',n:'English'},{id:'fr',flag:'🇫🇷',n:'Français'}];
 (function(){
   var lang='es', D=null, nombre='', swap=false, hecho=new WeakMap();
   var SW={'🇬🇧':'🇪🇸','🇪🇸':'🇬🇧','Inglés':'Español','inglés':'español','Español':'Inglés','español':'inglés','English':'Spanish','Spanish':'English'};
   function swapL(s){ return s.replace(/🇬🇧|🇪🇸|\b[Ii]ngl[ée]s\b|\b[Ee]spañol\b|\bEnglish\b|\bSpanish\b/g,function(m){return SW[m]||m;}); }
+  function swapX(s){ var P=D&&D.__sw; if(!P) return s; for(var i=0;i<P.length;i++){ var a=P[i][0], b=P[i][1], k='\u0001'+i+'\u0002', j='\u0003'+i+'\u0004'; s=s.split(a).join(k).split(b).join(j); s=s.split(k).join(b).split(j).join(a); } return s; }
   function norm(s){ return s.replace(/\s+/g,' ').trim(); }
   function pre(core){
     var P=D&&D.__pre, R=D&&D.__re, i, x;
@@ -20,10 +21,10 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
     var nums=[], k=norm(core).replace(/\d+/g,function(x){nums.push(x);return '#';});
     if(nombre.length>1) k=k.split(nombre).join('@');
     var t=D?D[k]:undefined, i=0;
-    if((t===undefined||t===null)&&D){ var r=pre(core); if(r!==null){ if(swap) r=swapL(r); return m[1]+r+m[3]; } }
+    if((t===undefined||t===null)&&D){ var r=pre(core); if(r!==null){ if(swap) r=swapX(swapL(r)); return m[1]+r+m[3]; } }
     if(t===undefined||t===null){ if(swap&&/^(🇬🇧 |🇪🇸 )?(Inglés|Español|English|Spanish)$|^en (inglés|español)$|→/.test(core)) return m[1]+swapL(core)+m[3]; return s; }
     t=t.replace(/#/g,function(){return nums[i++]!==undefined?nums[i-1]:'#';}).split('@').join(nombre);
-    if(swap) t=swapL(t);
+    if(swap) t=swapX(swapL(t));
     return m[1]+t+m[3];
   }
   window.tr=tr;
