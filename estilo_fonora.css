@@ -460,3 +460,6 @@ button.fcurso:hover{border-color:var(--acc2)}
 .cp-lista li{display:flex;gap:.7rem;align-items:flex-start;background:var(--chip);border:1px solid var(--bd);border-radius:.9rem;padding:.6rem .8rem}
 .cp-lista li.ok{border-color:var(--acc2)}
 .cp-lista .cp-i{font-size:1.3rem}.cp-lista small{display:block;color:var(--mut)}
+
+.lang-aj{display:flex;gap:.4rem;flex-wrap:wrap}.lang-aj button{flex:1}.lang-aj button[aria-pressed="true"]{outline:3px solid var(--acc2);outline-offset:1px}
+html[lang="en"] #bMov::before{content:"Animations: "}
