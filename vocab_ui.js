@@ -53,7 +53,7 @@ function vxEnlazarAudios(raiz){
 }
 function vxBuscarBasico(id){ for (const s of VXB) for (const e of s.items) if (e.id === id) return e; return null; }
 function vxFiesta(el){
-  if (document.body.classList.contains('quieto') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.body.classList.contains('quieto')) return;
   const r = el.getBoundingClientRect(), cx = r.left + r.width/2, cy = r.top + r.height/2;
   const cols = ['#ffd166','#06d6a0','#118ab2','#ef476f','#a78bfa','#f78c6b'];
   for (let i = 0; i < 22; i++){

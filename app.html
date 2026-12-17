@@ -77,6 +77,7 @@ label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
 </style>
 <link rel="stylesheet" href="estilo_pro.css">
 <link rel="stylesheet" href="estilo_fonora.css">
+<link rel="stylesheet" href="estilo_hiper.css">
 </head>
 <body class="oscuro">
 <header>
@@ -92,6 +93,7 @@ label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
   <div id="pAj" class="pajustes" hidden>
   <label class="perfil-aj">👤 Perfil <select id="selPerfil" title="Perfil"></select><button type="button" id="bRenom" title="Cambiar mi apodo" aria-label="Cambiar mi apodo">✏️</button></label>
   <button id="bTema" title="Tema claro / oscuro" hidden>🌓</button>
+  <div class="ui-aj tema-aj-ui" role="group" aria-label="Interfaz"><button type="button" data-ui="clasica">🌌 Clásica</button><button type="button" data-ui="hiper">🚀 Futurista</button></div>
   <div class="tema-aj" role="group" aria-label="Tema"><button type="button" data-tema="oscuro">🌙 Oscuro</button><button type="button" data-tema="claro">☀️ Claro</button></div>
   <div class="zoom" role="group" aria-label="Tamaño del texto">
    <svg class="zl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
@@ -148,7 +150,7 @@ function cabecera(){
 }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#bEf'), p=$('#pEf'); if(!p) return; if(b){ p.hidden=!p.hidden; b.setAttribute('aria-expanded',String(!p.hidden)); } else if(!p.hidden&&!p.contains(e.target)){ p.hidden=true; const bb=$('#bEf'); if(bb) bb.setAttribute('aria-expanded','false'); } });
 document.addEventListener('keydown',e=>{ const p=$('#pEf'); if(e.key==='Escape'&&p&&!p.hidden){ p.hidden=true; const bb=$('#bEf'); if(bb){ bb.setAttribute('aria-expanded','false'); bb.focus(); } } });
-function aplicarAjustes(){ document.body.className=(DB.aj.tema==='claro'?'claro':'oscuro')+(DB.aj.quieto?' quieto':''); document.documentElement.classList.toggle('tema-claro',DB.aj.tema==='claro'); document.querySelectorAll('[data-tema]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tema===(DB.aj.tema==='claro'?'claro':'oscuro')))); document.documentElement.style.setProperty('--z',DB.aj.zoom+'px'); document.documentElement.style.setProperty('--zf',document.documentElement.classList.contains('movil390')?'1':(DB.aj.zoom/19).toFixed(3)); if(window.fzRefresh)fzRefresh(); }
+function aplicarAjustes(){ const hp=DB.aj.ui==='hiper'; document.body.className=(hp||DB.aj.tema==='claro'?'claro':'oscuro')+(hp?' hiper':'')+(DB.aj.quieto?' quieto':''); document.documentElement.classList.toggle('ui-hiper',hp); document.querySelectorAll('[data-ui]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ui===(hp?'hiper':'clasica')))); document.documentElement.classList.toggle('tema-claro',hp||DB.aj.tema==='claro'); document.querySelectorAll('[data-tema]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tema===(DB.aj.tema==='claro'?'claro':'oscuro')))); document.documentElement.style.setProperty('--z',DB.aj.zoom+'px'); document.documentElement.style.setProperty('--zf',document.documentElement.classList.contains('movil390')?'1':(DB.aj.zoom/19).toFixed(3)); if(window.fzRefresh)fzRefresh(); }
 window.fzoomApi={min:11.4,max:38,step:1.9,get:()=>DB.aj.zoom,set:v=>{DB.aj.zoom=v;guardar();aplicarAjustes();},pct:v=>Math.round(v/19*100)+'%'};
 function llenarPerfiles(){
   const s=$('#selPerfil'); s.innerHTML=Object.keys(DB.perfiles).map(n=>`<option>${esc(n)}</option>`).join('')+'<option value="__nuevo">➕ Nuevo perfil…</option>'; s.value=DB.actual;
@@ -745,7 +747,7 @@ function armarMenuPC(){
   const panel=document.createElement('div'); panel.id='pMenu'; panel.className='pmenu'; panel.hidden=true;
   const cerrar=()=>{ panel.hidden=true; bm.setAttribute('aria-expanded','false'); };
   const bm=document.createElement('button'); bm.id='bMenu'; bm.type='button'; bm.setAttribute('aria-haspopup','true'); bm.setAttribute('aria-expanded','false'); bm.innerHTML='<span class="ic" aria-hidden="true">☰</span><span class="tx">Menú</span>';
-  ini.after(bm);
+  const ef=document.getElementById('efic'); if(ef) ef.before(bm); else ini.after(bm);
   ['bVx','bVocab','bProg','bSincro'].forEach(id=>{ const o=document.getElementById(id); if(!o) return; const b=document.createElement('button'); b.type='button'; b.className='pmi'; b.innerHTML=o.innerHTML; b.onclick=()=>{ cerrar(); o.click(); }; panel.appendChild(b); o.classList.add('oculto-pc'); });
   const aj=h.querySelector('.grp.ajustes'); if(aj){ aj.classList.add('en-menu'); panel.appendChild(aj); }
   h.appendChild(panel);
@@ -775,6 +777,7 @@ function iniciar(){
   $('#bRenom').onclick=()=>{ const v=DB.actual; let n=prompt('Tu nuevo apodo:',v); if(n===null) return; n=n.trim().slice(0,24); if(!n||n===v) return;
     if(DB.perfiles[n]){ alert('Ya existe un perfil con ese apodo.'); return; }
     DB.perfiles[n]=DB.perfiles[v]; delete DB.perfiles[v]; DB.actual=n; guardar(); llenarPerfiles(); cabecera(); irInicio(); };
+  document.querySelectorAll('[data-ui]').forEach(b=>b.onclick=()=>{ DB.aj.ui=b.dataset.ui; guardar(); aplicarAjustes(); });
   document.querySelectorAll('[data-tema]').forEach(b=>b.onclick=()=>{ DB.aj.tema=b.dataset.tema; guardar(); aplicarAjustes(); });
   $('#bTema').onclick=()=>{ DB.aj.tema=DB.aj.tema==='oscuro'?'claro':'oscuro'; guardar(); aplicarAjustes(); };
   $('#bZmas').onclick=()=>{ DB.aj.zoom=Math.min(38,+(Math.round(DB.aj.zoom/1.9)*1.9+1.9).toFixed(3)); guardar(); aplicarAjustes(); };

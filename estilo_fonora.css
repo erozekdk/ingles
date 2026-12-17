@@ -171,11 +171,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2) 
 .ops button.ok,.opsq button.ok{border-width:3px}
 .ops button.mal,.opsq button.mal{border-width:3px;border-style:dashed}
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  .card:hover,.mod:hover,.tile:hover,.precio:hover{transform:none!important}
-}
+body.quieto .rv{opacity:1;transform:none}
 body.quieto .card:hover,body.quieto .mod:hover,body.quieto .tile:hover,body.quieto .precio:hover{transform:none!important}
 body.quieto *,body.quieto *::before,body.quieto *::after{animation:none!important;transition:none!important}
 
@@ -448,3 +444,6 @@ body.claro .pie-legal,body.claro footer.pie-legal a{color:#2B3555}
   #vista > .heroes{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-columns:none!important;gap:1rem}
   #vista > .heroes .hero{margin:0}
 }
+
+@media (min-width:761px){ #bMenu{margin-left:auto} }
+@media (min-width:761px){ header #efic{margin-left:.6rem!important} header #bMenu{margin-left:auto!important} }

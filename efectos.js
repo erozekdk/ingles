@@ -25,11 +25,10 @@
   }
   iniciaZoom(); document.addEventListener('DOMContentLoaded',iniciaZoom);
 
-  var quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (quieto) return;
+  
   var SEL = '.card,.mod,.tile,.precio';
   document.addEventListener('pointermove', function(e){
-    var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
+    if(document.body.classList.contains('quieto'))return; var t = e.target && e.target.closest ? e.target.closest(SEL) : null;
     if (!t) return;
     var r = t.getBoundingClientRect();
     t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
