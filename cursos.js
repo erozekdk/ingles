@@ -16,9 +16,9 @@ window.CHECK_ES=[
   {n:'Expresión escrita y oral',d:'Producción por nivel',ok:true,go:'vx'},
   {n:'Prueba de nivel',d:'Te dice por dónde empezar',ok:true,go:'vx'},
   {n:'Simulacros A1–C2',d:'Examen completo con nota y nivel',ok:true,go:'vx'},
-  {n:'Juegos de aprendizaje',d:'5 juegos y errores curados',ok:true,go:'vx'},
-  {n:'Repaso de tarjetas',d:'Repetición espaciada del curso',ok:false},
-  {n:'Noticias por nivel',d:'Noticias en español adaptadas',ok:false}
+  {n:'Juegos de aprendizaje',d:'Los 8 juegos y errores curados',ok:true,go:'vx'},
+  {n:'Repaso de tarjetas',d:'Repetición espaciada del curso',ok:true,go:'vx'},
+  {n:'Noticias por nivel',d:'Noticias en español adaptadas',ok:true,go:'vx'}
 ];
 window.cursoAct=function(){ var id=(typeof DB!=='undefined'&&DB.curso)||'en'; return CURSOS.find(function(c){return c.id===id;})||CURSOS[0]; };
 window.instalarCursos=function(){

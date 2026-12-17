@@ -71,7 +71,7 @@ function vxInvertir(){
   todos.forEach(function(e){
     var t = e.en; e.en = e.es; e.es = t;
     t = e.exEn; e.exEn = e.exEs; e.exEs = t;
-    if (e.nivel !== 'BAS') e.extra = '';
+    if (e.nivel !== 'BAS') e.extra = (window.ES_NOTAS && ES_NOTAS[e.id]) || '';
     e.audios = e.audios.filter(function(a){ return a.text !== '-'; });
     e.rol = {en:'es', es:'en', ej:'ejes'};
     if (window.ES_GEN && ES_GEN[e.id]) e.en = ES_GEN[e.id];

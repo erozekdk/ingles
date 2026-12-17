@@ -132,7 +132,81 @@ var CAJAS = [
    ['regular','relevant','responsible','rational','replaceable','reversible'],
    ['legal','logical','legible','literate','legitimate']]}
 ];
-function temasDe(nivel){ return CAJAS.filter(function(c){ return c.nivel === nivel; }); }
+
+
+var ERR_ES = [
+ ['A2','Yo soy cansado hoy.','Yo estoy cansado hoy.'],['A2','Me gusta las manzanas.','Me gustan las manzanas.'],['A2','Hay muy gente en la calle.','Hay mucha gente en la calle.'],['A2','Ayer yo voy al cine.','Ayer yo fui al cine.'],
+ ['A2','Mi hermana es en casa.','Mi hermana está en casa.'],['A2','Tengo veinte años edad.','Tengo veinte años.'],['A2','Vamos a la casa de Ana mañana en.','Vamos a casa de Ana mañana.'],['A2','Ella tiene un coche roja.','Ella tiene un coche rojo.'],
+ ['B1','Cuando era niño, fui a la playa cada verano.','Cuando era niño, iba a la playa cada verano.'],['B1','Yo conozco que vive aquí.','Yo sé que vive aquí.'],['B1','Hace dos años que vivo en Madrid desde.','Vivo en Madrid desde hace dos años.'],
+ ['B1','Ya he ido al banco ayer.','Ya fui al banco ayer.'],['B1','Dame lo libro, por favor.','Dame el libro, por favor.'],['B1','Se lo dije a ella ayer.','Se lo dije a ella ayer.'],
+ ['B1','Voy a comprar pan para me.','Voy a comprar pan para mí.'],['B1','No tengo nada de dinero.','No tengo nada de dinero.'],['B1','Les di el regalo a mis padres, y yo les quiero.','Les di el regalo a mis padres, y los quiero.'],,
+ ['B2','Espero que vienes mañana.','Espero que vengas mañana.'],['B2','Si tendría dinero, viajaría.','Si tuviera dinero, viajaría.'],['B2','Me alegro que estés aquí.','Me alegro de que estés aquí.'],['B2','Dudo que es verdad.','Dudo que sea verdad.'],
+ ['C1','No es rojo pero azul.','No es rojo sino azul.'],['C1','Me preocupa de que no llegue.','Me preocupa que no llegue.'],
+ ['C1','Es la persona que su hijo vive en Londres.','Es la persona cuyo hijo vive en Londres.'],['C1','Pienso de que tienes razón.','Pienso que tienes razón.'],['C1','Cuanto más estudias, más aprendes mejor.','Cuanto más estudias, más aprendes.'],['C1','Se la di a ellos ayer.','Se lo di a ellos ayer.'],
+ ['C1','Habían muchos invitados en la fiesta.','Había muchos invitados en la fiesta.'],['C1','Hace tres años atrás que me mudé.','Hace tres años que me mudé.'],['C1','Quisiera que me ayudas con esto.','Quisiera que me ayudaras con esto.'],['C1','Les recomiendo que lo piensan bien.','Les recomiendo que lo piensen bien.'],
+ ['C2','Cuyas razones me convencen poco.','Cuyas razones me convencen poco.'],['C2','Dijo que le gustaría que vengas.','Dijo que le gustaría que vinieras.'],['C2','En cuanto lleguen, se lo diré.','En cuanto lleguen, se lo diré.'],['C2','Por mucho que lo intentas, no lo lograrás.','Por mucho que lo intentes, no lo lograrás.'],
+ ['C2','Quien lo sepa, que lo diga.','Quien lo sepa, que lo diga.'],['C2','No sabía a dónde ir.','No sabía adónde ir.'],['C2','Con respecto a tu pregunta, te lo diré.','Con respecto a tu pregunta, te lo diré.'],
+ ['C2','Contra más lo pienso, menos lo entiendo.','Cuanto más lo pienso, menos lo entiendo.'],['C2','Es de suponer de que vendrá.','Es de suponer que vendrá.'],['C2','Me enteré que había dimitido.','Me enteré de que había dimitido.'],['C2','Habló sobre que era necesario cambiar.','Habló de que era necesario cambiar.'],
+ ['C2','Lo vi en frente de la casa.','Lo vi enfrente de la casa.'],['C2','El problema es de que nadie lo sabe.','El problema es que nadie lo sabe.'],
+ ['C2','Se fue sin que nadie lo ve.','Se fue sin que nadie lo viera.'],['C2','A nivel de empresa, hay cambios.','A nivel de empresa, hay cambios.'],['C2','Detrás mío hay una silla.','Detrás de mí hay una silla.'],['C2','Había mucha gentes allí.','Había mucha gente allí.']
+].filter(function(x){ return x[1] !== x[2]; });
+function errEs(L){
+  return ERR_ES.filter(function(x){ return x[0] === L; }).map(function(x){
+    var a = x[2].split(/\s+/), b = x[1].split(/\s+/), p = 0, s2 = 0;
+    while (p < a.length && p < b.length && a[p] === b[p]) p++;
+    while (s2 < a.length - p && s2 < b.length - p && a[a.length-1-s2] === b[b.length-1-s2]) s2++;
+    var ini = p, fin = b.length - s2 - 1; if (fin < ini){ ini = Math.max(0, p-1); fin = Math.min(b.length-1, p); }
+    return {full:x[2], mal:x[1], words:b, ini:ini, fin:fin};
+  });
+}
+var CAJAS_ES = [
+ {id:'elala', nivel:'A1', t:'EL · LA', unir:'pre', cubos:['el','la'], items:[
+   ['coche','libro','día','problema','mapa','teléfono','agua','pan','café','tren'],
+   ['casa','mesa','mano','foto','noche','ciudad','leche','calle','playa','radio']]},
+ {id:'serestar1', nivel:'A1', t:'ES · ESTÁ', unir:'hueco', cubos:['es','está'], items:[
+   ['Madrid ___ la capital de España','Mi padre ___ profesor','Hoy ___ lunes','La casa ___ grande','Ella ___ de México'],
+   ['El café ___ caliente','Mi madre ___ en casa','La farmacia ___ cerca','Hoy ___ nublado','El libro ___ en la mesa']]},
+ {id:'muymucho', nivel:'A1', t:'MUY · MUCHO', unir:'hueco', cubos:['muy','mucho'], items:[
+   ['El café está ___ caliente','Es ___ simpático','Vivo ___ lejos','Estoy ___ cansada','Habla ___ bien'],
+   ['Me gusta ___','Trabajo ___','Come ___ pan','Llueve ___','Duermo ___']]},
+ {id:'porpara', nivel:'A2', t:'POR · PARA', unir:'hueco', cubos:['por','para'], items:[
+   ['Gracias ___ tu ayuda','Paseo ___ el parque','Trabajo ___ la mañana','Voy a Madrid ___ el puente','Lo compré ___ diez euros'],
+   ['Este regalo es ___ ti','Estudio ___ ser médico','Salimos ___ Madrid a las ocho','Necesito el informe ___ mañana','Es bueno ___ la salud']]},
+ {id:'aen', nivel:'A2', t:'A · EN', unir:'hueco', cubos:['a','en'], items:[
+   ['Voy ___ Madrid','Llego ___ las ocho','Vamos ___ la playa','Subimos ___ casa de Ana','Salgo ___ las seis'],
+   ['Vivo ___ Madrid','Estoy ___ casa','Nos vemos ___ el cine','Trabajo ___ un hotel','Viajo ___ tren']]},
+ {id:'gusta', nivel:'A2', t:'GUSTA · GUSTAN', unir:'hueco', cubos:['gusta','gustan'], items:[
+   ['Me ___ el chocolate','Le ___ bailar','Nos ___ esta ciudad','¿Te ___ el café?','Me ___ viajar'],
+   ['Me ___ los gatos','Le ___ las películas','Nos ___ estos zapatos','¿Te ___ las fresas?','Me ___ tus ideas']]},
+ {id:'indimp', nivel:'B1', t:'PRETÉRITO · IMPERFECTO', unir:'hueco', cubos:['fui','iba'], items:[
+   ['Ayer ___ al cine','El lunes ___ al médico','Anoche ___ a casa temprano','El año pasado ___ a Italia','Esta mañana ___ al mercado'],
+   ['De niño ___ a la playa cada verano','Siempre ___ a pie al colegio','Cuando era joven ___ al gimnasio','Antes ___ en bici','Todos los domingos ___ a casa de mi abuela']]},
+ {id:'saberconocer', nivel:'B1', t:'SABER · CONOCER', unir:'hueco', cubos:['sé','conozco'], items:[
+   ['Yo ___ hablar tres idiomas','Ya ___ la respuesta','No ___ dónde vive','___ cocinar muy bien','Ya ___ la hora'],
+   ['Yo ___ Sevilla','___ a tu hermano','No ___ ese restaurante','___ a mucha gente aquí','___ bien este barrio']]},
+ {id:'modos', nivel:'B2', t:'INDICATIVO · SUBJUNTIVO', unir:'hueco', cubos:['viene','venga'], items:[
+   ['Creo que ___ mañana','Es verdad que ___ tarde','Sé que ___ con su hermana','Pienso que ___ a las ocho','Estoy seguro de que ___ hoy'],
+   ['Espero que ___ mañana','Quiero que ___ pronto','Dudo que ___ hoy','No creo que ___ solo','Es posible que ___ tarde']]},
+ {id:'porparab2', nivel:'B2', t:'POR · PARA (matices)', unir:'hueco', cubos:['por','para'], items:[
+   ['Lo hizo ___ amor al arte','Se fue ___ el mal tiempo','Estamos aquí ___ casualidad','Votó ___ el partido nuevo','Cambié el coche ___ una moto'],
+   ['Lo hizo ___ ganar dinero','Se fue ___ buscar trabajo','Estamos aquí ___ ayudarte','Votó ___ cambiar el país','Cambié el coche ___ ahorrar']]},
+ {id:'perosino', nivel:'C1', t:'PERO · SINO', unir:'hueco', cubos:['pero','sino'], items:[
+   ['Quiero ir, ___ no tengo tiempo','Es caro, ___ merece la pena','Estudia mucho, ___ no aprueba','Es pequeño, ___ muy cómodo','Llegó pronto, ___ nadie lo vio'],
+   ['No quiero té, ___ café','No es azul, ___ verde','No vino ella, ___ su hermano','No trabaja, ___ estudia','No lo hizo por dinero, ___ por amistad']]},
+ {id:'prefneg', nivel:'C1', t:'Prefijos: IN- · IM- · DES-', unir:'prefijo', cubos:['in-','im-','des-'], items:[
+   ['capaz','justo','seguro','visible','útil','activo'],
+   ['posible','perfecto','paciente','probable','puro','prudente'],
+   ['confiar','hacer','cubrir','orden','igual','agradable']]},
+ {id:'sinosi', nivel:'C2', t:'SINO · SI NO', unir:'hueco', cubos:['sino','si no'], items:[
+   ['No es rojo, ___ azul','No solo canta, ___ también baila','No quiero eso, ___ esto','Nadie, ___ él, lo sabía','No lo dijo ella, ___ él'],
+   ['___ vienes, me voy','Dime ___ estás de acuerdo','___ llueve, saldremos','No sé ___ llegará a tiempo','___ estudias, no aprobarás']]},
+ {id:'porque4', nivel:'C2', t:'PORQUE · POR QUÉ · PORQUÉ', unir:'hueco', cubos:['porque','por qué','porqué'], items:[
+   ['No fui ___ estaba enfermo','Llegó tarde ___ perdió el tren','Lo hizo ___ quiso','Me quedé en casa ___ llovía'],
+   ['¿___ no vienes?','No sé ___ lloras','Dime ___ te fuiste','¿___ lo hiciste así?'],
+   ['No entiendo el ___ de tu enfado','Quiero saber el ___ de todo esto','Es el ___ de la cuestión','Explícame el ___ de tu decisión']]}
+];
+
+function temasDe(nivel){ return (ESC() ? CAJAS_ES : CAJAS).filter(function(c){ return c.nivel === nivel; }); }
 function temaCfg(nivel, c){ var l = temasDe(nivel); return l.filter(function(x){ return x.id === c.tema; })[0] || l[0] || null; }
 function fraseCaja(T, k, it){
   var lab = T.cubos[k].replace(/-$/, '');
@@ -264,7 +338,7 @@ JUEGOS.hueco = {
         titulo:'🧩 Completa la frase',
         prompt:'<div class="botones" style="margin:.2rem 0"><button id="jgOir" class="pri">🔊 Escuchar la frase</button></div>' +
                '<div class="jg-frase">' + esc(h.ant) + '<span aria-label="hueco">______</span>' + esc(h.pos) + '</div>',
-        tiles:ops.map(function(x){ return {txt:txtDe(x), aud:null, rev:'🇪🇸 ' + esc(x.es)}; }), k:ops.indexOf(e),
+        tiles:ops.map(function(x){ return {txt:txtDe(x), aud:null, rev:(ESC() ? '🇬🇧 ' : '🇪🇸 ') + esc(x.es)}; }), k:ops.indexOf(e),
         fallos:function(){ return [e]; }, marcaK:'✔ Era esta',
         oir:oir, alMostrar:oir, alResponder:oir,
         fb:function(ok){ return '<b>' + (ok ? '✔ ¡Correcto!' : '✖ No era esa.') + '</b><br>' + esc(h.ant) + '<b>' + esc(h.hallada) + '</b>' + esc(h.pos) + '<br><span class="leyenda">🇪🇸 ' + esc(e.exEs || '') + '</span>'; }
@@ -303,7 +377,7 @@ JUEGOS.cirujano = {
   ico:'🕵️', nombre:'El Cirujano', corto:'Una frase tiene un error típico. Toca la palabra culpable.',
   ayuda:'Sale una frase en inglés con un único error de gramática (de los que cometen casi todos los estudiantes). Toca la palabra que está mal. Al responder oyes la frase correcta.',
   modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:12, auto:2300, cuenta:'frases',
-  pool:function(nivel){ return window.errorGram ? errorGram(nivel) : []; },
+  pool:function(nivel){ var b = window.errorGram ? errorGram(nivel) : []; return ESC() ? b.concat(errEs(nivel)) : b; },
   ronda:function(G){
     var libres = G.pool.filter(function(x){ return !G.usadas[x.mal]; }); if (!libres.length) libres = G.pool; if (!libres.length) return null;
     var x = az(libres); G.usadas[x.mal] = 1;
@@ -402,6 +476,30 @@ function finTablero(){
   $('#jgOtra').onclick = function(){ empezarTablero(niv); }; $('#jgCamb').onclick = function(){ menuJuego('tablero'); }; $('#jgJ').onclick = verJuegos;
 }
 /* ---- Pares mínimos: Oído de francotirador ---- */
+
+var PARES_ES = [
+ ['A1','pero','but','perro','dog'],['A1','caro','expensive','carro','cart'],['A1','pena','pity','peña','rock; group'],['A1','cana','grey hair','caña','reed; small beer'],
+ ['A1','mesa','table','misa','mass'],['A1','casa','house','cosa','thing'],['A1','pelo','hair','palo','stick'],['A1','sal','salt','sol','sun'],
+ ['A1','tos','cough','dos','two'],['A1','gato','cat','pato','duck'],['A1','rata','rat','lata','tin can'],['A1','ropa','clothes','rosa','rose'],
+ ['A1','tía','aunt','día','day'],['A1','mono','monkey','moño','bun'],['A1','para','for','pera','pear'],['A1','queso','cheese','beso','kiss'],
+ ['A2','foca','seal','boca','mouth'],['A2','canto','I sing','campo','countryside'],['A2','cuento','story','cuenta','bill'],['A2','peso','weight','beso','kiss'],
+ ['A2','poder','to be able','poner','to put'],['A2','hablo','I speak','habló','he spoke'],['A2','esta','this','está','is'],['A2','papa','potato','papá','dad'],
+ ['A2','tomo','I take','tomó','he took'],['A2','cara','face','cada','each'],['A2','vaso','glass','paso','step'],
+ ['B1','canto','I sing','cantó','he sang'],['B1','miro','I look','miró','he looked'],['B1','compro','I buy','compró','he bought'],['B1','llego','I arrive','llegó','he arrived'],
+ ['B1','trabajo','work','trabajó','he worked'],['B1','termino','I finish','terminó','he finished'],['B1','paro','I stop','paró','he stopped'],['B1','salto','jump','saltó','he jumped'],
+ ['B1','sábana','sheet','sabana','savannah'],['B1','práctica','practice','practica','he practises'],['B1','pago','payment','pagó','he paid'],['B1','espero','I wait','esperó','he waited'],
+ ['B2','célebre','famous','celebré','I celebrated'],['B2','ánimo','spirit','animó','he cheered up'],['B2','práctico','practical','practico','I practise'],['B2','depósito','tank','deposito','I deposit'],
+ ['B2','público','public','publico','I publish'],['B2','tránsito','traffic','transito','I pass through'],['B2','término','term','terminó','he finished'],['B2','límite','limit','limité','I limited'],
+ ['B2','título','title','titulé','I titled'],['B2','número','number','numeré','I numbered'],['B2','médico','doctor','medico','I measure'],['B2','hábito','habit','habito','I live in'],
+ ['C1','estímulo','stimulus','estimulo','I stimulate'],['C1','cálculo','calculation','calculo','I calculate'],['C1','crítica','criticism','critica','he criticises'],['C1','diálogo','dialogue','dialogó','he talked'],
+ ['C1','cantara','he sang (subj.)','cantará','he will sing'],['C1','hablara','he spoke (subj.)','hablará','he will speak'],['C1','comiera','he ate (subj.)','comerá','he will eat'],['C1','viviera','he lived (subj.)','vivirá','he will live'],
+ ['C1','sabía','he knew','sabia','wise'],['C1','hacia','towards','hacía','he did'],['C1','pelícano','pelican','película','film'],['C1','secretaria','secretary','secretaría','secretariat'],
+ ['C2','continuo','continuous','continúo','I continue'],['C2','continuó','he continued','continuo','continuous'],
+ ['C2','hablé','I spoke','hable','speak (subj.)'],['C2','cambié','I changed','cambie','change (subj.)'],['C2','miré','I looked','mire','look (subj.)'],['C2','jugó','he played','jugo','juice'],
+ ['C2','bebé','baby','bebe','he drinks'],['C2','mamá','mum','mama','he breastfeeds'],['C2','baño','bathroom','bañó','he bathed'],['C2','paso','step','pasó','he passed'],
+ ['C2','dimitió','he resigned','dimito','I resign'],['C2','amó','he loved','amo','I love']
+];
+
 var PARES = [
  ['A1','ship','barco','sheep','oveja'],['A1','live','vivir','leave','irse'],['A1','full','lleno','fool','tonto'],['A1','bad','malo','bed','cama'],
  ['A1','cat','gato','cut','cortar'],['A1','hat','sombrero','hot','caliente'],['A1','pen','bolígrafo','pan','sartén'],['A1','sit','sentarse','seat','asiento'],
@@ -438,7 +536,7 @@ JUEGOS.pares = {
   ico:'🎯', nombre:'Oído de francotirador', corto:'Oyes una palabra y eliges cuál de las dos, casi iguales, era: ship / sheep.',
   ayuda:'Suena una palabra en inglés y ves dos palabras que suenan casi igual (por ejemplo ship y sheep). Toca la que has oído. Puedes volver a escucharla las veces que quieras. Al responder oyes las dos seguidas para notar la diferencia y ves lo que significa cada una. Con la voz del navegador algunas parejas suenan muy parecidas: es normal, es entrenamiento de oído. Puedes usar las teclas 1 y 2.',
   modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:6, manual:1, cuenta:'parejas',
-  pool:function(nivel){ return PARES.filter(function(p){ return p[0] === nivel; }); },
+  pool:function(nivel){ return (ESC() ? PARES_ES : PARES).filter(function(p){ return p[0] === nivel; }); },
   ronda:function(G){
     var libres = G.pool.filter(function(p){ return !G.usadas[p[1]]; }); if (!libres.length) libres = G.pool;
     var p = az(libres); G.usadas[p[1]] = 1;
@@ -483,7 +581,7 @@ function verJuegos(){
     '<p><b style="font-size:1.6rem">' + cur.length + '</b> curados · ' + pend.length + ' por curar</p>' +
     (cur.length ? '<ul class="jg-lista">' + lista + '</ul>' : '<p class="leyenda">Aún no hay ninguno. Cuando falles una palabra y la aciertes 3 veces seguidas en tu repaso, aparecerá aquí.</p>') + '</div>' +
     '<div class="card"><h2>Elige un juego</h2><div class="modgrid">' +
-    ORDEN.filter(function(id){ return !(ESC() && (id === 'cirujano' || id === 'cajas' || id === 'pares')); }).map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + d.corto + (m ? ' · mejor marca: ' + m + (d.unidad || '') : '') + '</small></div>'; }).join('') +
+    ORDEN.map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + d.corto + (m ? ' · mejor marca: ' + m + (d.unidad || '') : '') + '</small></div>'; }).join('') +
     '</div></div>';
   $('#jgAtras').onclick = irInicio;
   document.querySelectorAll('[data-jg]').forEach(function(d){ var id = d.dataset.jg; d.onclick = function(){ menuJuego(id); }; d.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); menuJuego(id); } }; });
