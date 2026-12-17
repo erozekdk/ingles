@@ -3,7 +3,7 @@
    {"texto en español": "traducción"}. Números → «#» y nombre del perfil → «@» (se rellenan solos).
    Si falta una traducción, se ve el español (nunca una clave rota). Añadir un idioma = añadir un archivo. */
 window.I18N=window.I18N||{};
-window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬🇧',n:'English'},{id:'fr',flag:'🇫🇷',n:'Français'},{id:'de',flag:'🇩🇪',n:'Deutsch'},{id:'it',flag:'🇮🇹',n:'Italiano'},{id:'pt',flag:'🇧🇷',n:'Português'},{id:'ru',flag:'🇷🇺',n:'Русский'},{id:'zh',flag:'🇨🇳',n:'中文'},{id:'ja',flag:'🇯🇵',n:'日本語'}];
+window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬🇧',n:'English'},{id:'fr',flag:'🇫🇷',n:'Français'},{id:'de',flag:'🇩🇪',n:'Deutsch'},{id:'it',flag:'🇮🇹',n:'Italiano'},{id:'pt',flag:'🇧🇷',n:'Português'},{id:'ru',flag:'🇷🇺',n:'Русский'},{id:'zh',flag:'🇨🇳',n:'中文'},{id:'ja',flag:'🇯🇵',n:'日本語'},{id:'tr',flag:'🇹🇷',n:'Türkçe'},{id:'pl',flag:'🇵🇱',n:'Polski'},{id:'nl',flag:'🇳🇱',n:'Nederlands'}];
 (function(){
   var lang='es', D=null, nombre='', swap=false, hecho=new WeakMap();
   var SW={'🇬🇧':'🇪🇸','🇪🇸':'🇬🇧','Inglés':'Español','inglés':'español','Español':'Inglés','español':'inglés','English':'Spanish','Spanish':'English'};
