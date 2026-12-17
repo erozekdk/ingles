@@ -85,17 +85,19 @@ function vxCfg(){
   DB.aj.vx = DB.aj.vx || {};
   const c = DB.aj.vx;
   return Object.assign(c, {
-    tab: c.tab || 'A1', letra: c.letra || '*', cat: c.cat || '*', est: c.est || 'todas',
-    dir: c.dir || 'en-es', modo: c.modo || 'elegir', cant: c.cant || 20, auto: c.auto !== false
+    tab: c.tab || 'A1', letra: vxArr(c.letra), cat: vxArr(c.cat), est: c.est || 'todas',
+    dir: c.dir || 'en-es', modo: c.modo || 'elegir', cant: c.cant || 20, audP: c.audP !== false, audE: c.audE === true, tdir: c.tdir || 'mix'
   });
 }
 function vxDelNivel(n){ return VX.filter(e => e.nivel === n); }
+function vxArr(x){ return Array.isArray(x) ? x : (x && x !== '*' ? [x] : []); }
 function vxFiltrar(lista, cfg, ignorar){
+  const LC = vxArr(cfg.cat), LL = vxArr(cfg.letra);
   return lista.filter(e => {
-    if (ignorar !== 'cat' && cfg.cat !== '*' && e.cat !== cfg.cat) return false;
-    if (ignorar !== 'letra' && cfg.letra !== '*'){
+    if (ignorar !== 'cat' && LC.length && !LC.includes(e.cat)) return false;
+    if (ignorar !== 'letra' && LL.length){
       const txt = cfg.dir === 'es-en' ? e.es : e.en;
-      if (vxInicial(txt) !== cfg.letra) return false;
+      if (!LL.includes(vxInicial(txt))) return false;
     }
     if (ignorar !== 'est'){
       if (cfg.est === 'nuevas' && vxEstado(e.id)) return false;
@@ -109,7 +111,7 @@ function vxFiltrar(lista, cfg, ignorar){
 }
 
 /* ---------- pantalla principal ---------- */
-function verVocabulario(){ if(window.salirNiveles) salirNiveles(1); return verVocabulario0(); }
+function verVocabulario(){ if(window.salirNiveles) salirNiveles(profNav()+1); return verVocabulario0(); }
 function verVocabulario0(){
   pararAudio(); run = null; vxSes = null;
   const cfg = vxCfg();
@@ -117,14 +119,24 @@ function verVocabulario0(){
      <button data-tab="BAS" class="${cfg.tab==='BAS'?'act':''}">🧱 Lo básico</button>
      ${VX_NIVELES.map(n => { const k = vxDelNivel(n).length; return `<button data-tab="${n}" class="${cfg.tab===n?'act':''}" ${k?'':'disabled title="Próximamente"'}>${n}${k?` <small>(${k})</small>`:' · pronto'}</button>`; }).join('')}
    </div>`;
-  let h = `<div class="card"><h2>📚 Vocabulario ${ayudaI('Cómo funciona','Elige un nivel o «Lo básico». Después decide qué palabras quieres practicar (por letra, por tema o según cómo las llevas), en qué dirección y si quieres elegir entre 4 respuestas o escribirla tú. Las que falles te volverán a salir en la misma sesión y, después, en los días siguientes hasta que las domines.')}</h2>${tabs}`;
+  let h = `<div class="card"><h2>📚 Vocabulario ${ayudaI('Cómo funciona','Elige nivel y qué palabras practicar. Lo que falles vuelve a salir.')}</h2>
+   <div class="botones tarj-row"><button class="pri" id="vxTarj" style="font-size:1.1em;padding:.7rem 1.2rem;font-weight:800">🃏 Tarjetas</button><button type="button" id="vxTarjI" aria-expanded="false" aria-label="Opciones de las tarjetas" title="Opciones">ⓘ</button></div>
+   <div id="vxTarjOp" hidden><span class="leyenda">10 palabras, escribes la respuesta. Las que falles vuelven a salir.</span><div class="seg">${[['en-es','🇬🇧 → 🇪🇸'],['es-en','🇪🇸 → 🇬🇧'],['mix','🔀 Mezcla']].map(([k,t]) => `<button data-tdir="${k}" class="${cfg.tdir===k?'act':''}">${t}</button>`).join('')}</div></div>${tabs}`;
   if (cfg.tab === 'BAS') h += vxHtmlBasico();
   else h += vxHtmlNivel(cfg);
   h += `</div>`;
   vista().innerHTML = h;
-  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { cfg.tab = b.dataset.tab; cfg.letra = '*'; cfg.cat = '*'; guardar(); verVocabulario(); });
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { cfg.tab = b.dataset.tab; cfg.letra = []; cfg.cat = []; guardar(); verVocabulario(); });
   if (cfg.tab === 'BAS') vxEnlazarBasico(); else vxEnlazarNivel(cfg);
+  $('#vxTarjI').onclick = () => { const d = $('#vxTarjOp'); d.hidden = !d.hidden; $('#vxTarjI').setAttribute('aria-expanded', String(!d.hidden)); };
+  document.querySelectorAll('[data-tdir]').forEach(b => b.onclick = () => { cfg.tdir = b.dataset.tdir; guardar(); document.querySelectorAll('[data-tdir]').forEach(x => x.classList.toggle('act', x === b)); });
+  $('#vxTarj').onclick = () => {
+    const tab = cfg.tab, todas = vxDelNivel(tab).length ? vxDelNivel(tab) : vxDelNivel('A1'), pr = e => (vxPendiente(e) || vxFallada(e)) ? 0 : (vxTipoEstado(e) === 'nueva' ? 1 : 2);
+    const cola = shuffle(todas.slice()).sort((a,b) => pr(a) - pr(b)).slice(0, 10);
+    vxEmpezar(cola, Object.assign({}, cfg, {cant:10, est:'todas', letra:[], cat:[], modo:'escribir', dir:cfg.tdir}), 'Tarjetas · ' + (tab === 'BAS' ? 'Lo básico' : tab), {tal:true, tarj:true});
+  };
 }
+let vxAb = {L:false, C:false};
 function vxHtmlNivel(cfg){
   const todas = vxDelNivel(cfg.tab);
   const cuenta = {nueva:0, aprendiendo:0, dominada:0}; todas.forEach(e => cuenta[vxTipoEstado(e)]++);
@@ -137,41 +149,47 @@ function vxHtmlNivel(cfg){
   const sel = vxFiltrar(todas, cfg);
   const seg = (campo, ops) => `<div class="seg">${ops.map(([v,t]) => `<button data-${campo}="${v}" class="${String(cfg[campo])===String(v)?'act':''}">${t}</button>`).join('')}</div>`;
   const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const LL = vxArr(cfg.letra), LC = vxArr(cfg.cat);
   return `
   <div class="saludo"><div class="anillo" style="--p:${pctDom}"><span>${pctDom}%</span></div>
-   <div class="txt"><b>Nivel ${cfg.tab}: ${todas.length} palabras y expresiones</b> ${ayudaI('Estados de cada palabra','🌑 Nueva: aún no la has practicado. 🌓 Aprendiendo: la has visto pero todavía no está asentada. 🌕 Dominada: la has acertado varias veces seguidas en días distintos. El porcentaje del círculo es lo que ya dominas.')}
+   <div class="txt"><b>Nivel ${cfg.tab}: ${todas.length} palabras solo de este nivel</b> ${ayudaI('Estados de cada palabra','🌑 Nueva · 🌓 Aprendiendo · 🌕 Dominada (acertada varias veces en días distintos).')}
     <div class="estados"><span><span class="ico-est">🌑</span> ${cuenta.nueva} nuevas</span><span><span class="ico-est">🌓</span> ${cuenta.aprendiendo} aprendiendo</span><span><span class="ico-est">🌕</span> ${cuenta.dominada} dominadas</span><span>⏰ ${pend} para repasar hoy</span></div></div></div>
   <div class="botones" style="margin:.8rem 0"><button class="pri" id="vxRec" style="font-size:1.15em;padding:.8rem 1.4rem" ${todas.length?'':'disabled'}>⚡ Sesión recomendada · 20 preguntas</button>
-   <span class="leyenda">${pend ? '⏰ ' + pend + ' para repasar hoy, y el resto, palabras nuevas.' : 'Palabras nuevas y las que más te cuestan.'} ${ayudaI('Sesión recomendada','Te prepara 20 preguntas con lo que más te conviene: primero las palabras que tocan repasar hoy o que has fallado, luego palabras nuevas. No tienes que elegir nada.')}</span></div>
+   <span class="leyenda">${pend ? '⏰ ' + pend + ' para repasar hoy, y el resto, palabras nuevas.' : 'Palabras nuevas y las que más te cuestan.'} ${ayudaI('Sesión recomendada','20 preguntas ya elegidas: primero repaso y fallos, luego nuevas.')}</span></div>
   <div class="botones" style="margin:.4rem 0 .8rem"><button type="button" id="vxPers" aria-expanded="${cfg.fil?'true':'false'}" aria-controls="vxFil" style="font-size:1.15em;padding:.8rem 1.4rem;font-weight:800">⚙️ Personalizar <span aria-hidden="true">${cfg.fil?'▴':'▾'}</span></button><span class="leyenda">Elige dirección, forma de responder, letra o tema.</span></div>
   <div id="vxFil" ${cfg.fil?'':'hidden'}>
   <div class="opciones">
-   <div><h3>Dirección ${ayudaI('Dirección','Inglés → español: ves la palabra en inglés y eliges o escribes su significado. Español → inglés: al revés, que es más difícil y es lo que más ayuda a hablar. Mezcla: alterna al azar.')}</h3>${seg('dir',[['en-es','🇬🇧 → 🇪🇸'],['es-en','🇪🇸 → 🇬🇧'],['mix','🔀 Mezcla']])}</div>
-   <div><h3>Forma de responder ${ayudaI('Forma de responder','Elegir: cuatro respuestas en orden aleatorio, una es la buena. Escribir: tecleas tú la palabra; no importa si te dejas una tilde, pero te avisa. Escribir cuesta más y se recuerda mucho mejor.')}</h3>${seg('modo',[['elegir','☑️ Elegir'],['escribir','⌨️ Escribir'],['mix','🔀 Mezcla']])}</div>
+   <div><h3>Dirección ${ayudaI('Dirección','✓ Inglés → Español · ✓ Español → Inglés (más difícil) · ✓ Mixto')}</h3>${seg('dir',[['en-es','🇬🇧 → 🇪🇸'],['es-en','🇪🇸 → 🇬🇧'],['mix','🔀 Mezcla']])}</div>
+   <div><h3>Forma de responder ${ayudaI('Forma de responder','✓ Elegir: 4 opciones · ✓ Escribir: la tecleas tú (cuesta más y se recuerda mejor).')}</h3>${seg('modo',[['elegir','☑️ Elegir'],['escribir','⌨️ Escribir'],['mix','🔀 Mezcla']])}</div>
    <div><h3>Cuántas preguntas</h3>${seg('cant',[[10,'10'],[20,'20'],[50,'50'],[9999,'Todas']])}</div>
-   <div><h3>Cuáles ${ayudaI('Qué palabras','Todas: cualquiera del filtro. Nuevas: solo las que nunca has visto. Para repasar: las que tocan hoy según tu repaso espaciado. Falladas: las que has fallado alguna vez y aún no dominas.')}</h3>${seg('est',[['todas','Todas'],['nuevas','🌑 Nuevas'],['repasar','⏰ Repasar'],['falladas','✖ Falladas'],['dominadas','🌕 Dominadas']])}</div>
+   <div><h3>Cuáles ${ayudaI('Qué palabras','Todas · Nuevas · Para repasar hoy · Falladas.')}</h3>${seg('est',[['todas','Todas'],['nuevas','🌑 Nuevas'],['repasar','⏰ Repasar'],['falladas','✖ Falladas'],['dominadas','🌕 Dominadas']])}</div>
   </div>
-  <h3>Por letra ${ayudaI('Por letra','Practica solo las palabras que empiezan por esa letra. Cuenta la primera letra de la palabra que se te pregunta: en inglés si vas de inglés a español, y en español si vas al revés. El número pequeño es cuántas hay.')}</h3>
-  <div class="letras"><button data-letra="*" class="todas ${cfg.letra==='*'?'act':''}">Todas<small>${baseLetras.length}</small></button>${letras.map(l => `<button data-letra="${l}" class="${cfg.letra===l?'act':''}" ${porLetra[l]?'':'disabled'}>${l}<small>${porLetra[l]||0}</small></button>`).join('')}</div>
-  <h3>Por tema ${ayudaI('Por tema','Practica un grupo concreto: la familia, la comida, los verbos más usados… Al responder te saldrán opciones del mismo tema, así que no podrás acertar por descarte.')}</h3>
-  <div class="chips"><button data-cat="*" class="${cfg.cat==='*'?'act':''}">Todos (${baseCats.length})</button>${Object.keys(porCat).sort((a,b)=>{ const o=Object.keys(VX_CATS); return (o.indexOf(a)<0?99:o.indexOf(a))-(o.indexOf(b)<0?99:o.indexOf(b)); }).map(c => `<button data-cat="${esc(c)}" class="${cfg.cat===c?'act':''}">${esc(VX_CATS[c]||c)} (${porCat[c]})</button>`).join('')}</div>
+  <button type="button" class="acord" id="vxAcL" aria-expanded="${vxAb.L?'true':'false'}"><span>🔤 Por letra${LL.length?': <b>'+LL.join(', ')+'</b>':''}</span><span>${vxAb.L?'Ocultar ▴':'Ver más ▾'}</span></button>
+  <div id="vxCuL" ${vxAb.L?'':'hidden'}><div class="letras"><button data-letra="*" class="todas ${LL.length?'':'act'}">Todas<small>${baseLetras.length}</small></button>${letras.map(l => `<button data-letra="${l}" class="${LL.includes(l)?'act':''}" ${porLetra[l]?'':'disabled'}>${l}<small>${porLetra[l]||0}</small></button>`).join('')}</div></div>
+  <button type="button" class="acord" id="vxAcC" aria-expanded="${vxAb.C?'true':'false'}"><span>🏷️ Por tema${LC.length?': <b>'+LC.map(c=>esc(VX_CATS[c]||c)).join(', ')+'</b>':''}</span><span>${vxAb.C?'Ocultar ▴':'Ver más ▾'}</span></button>
+  <div id="vxCuC" ${vxAb.C?'':'hidden'}><div class="chips"><button data-cat="*" class="${LC.length?'':'act'}">Todos (${baseCats.length})</button>${Object.keys(porCat).sort((a,b)=>{ const o=Object.keys(VX_CATS); return (o.indexOf(a)<0?99:o.indexOf(a))-(o.indexOf(b)<0?99:o.indexOf(b)); }).map(c => `<button data-cat="${esc(c)}" class="${LC.includes(c)?'act':''}">${esc(VX_CATS[c]||c)} (${porCat[c]})</button>`).join('')}</div></div>
   <div class="botones" style="margin-top:1rem">
    <button class="pri" id="vxEmp" ${sel.length?'':'disabled'}>▶ Empezar (${Math.min(sel.length, cfg.cant)} de ${sel.length})</button>
    <button id="vxLista" ${sel.length?'':'disabled'}>📋 Ver la lista</button>
-   <label class="chk" style="margin:0"><input type="checkbox" id="vxAuto" ${cfg.auto?'checked':''}> Oír la palabra y su frase de ejemplo automáticamente</label>
-  </div></div>`;
+  </div>
+  <div class="audios-p"><label class="chk"><input type="checkbox" id="vxAudP" ${cfg.audP?'checked':''}> 🔊 Oír la palabra al aparecer</label>
+   <label class="chk"><input type="checkbox" id="vxAudE" ${cfg.audE?'checked':''}> 🔊 Oír la frase de ejemplo al responder</label></div></div>`;
 }
 function vxEnlazarNivel(cfg){
   ['dir','modo','cant','est','letra','cat'].forEach(campo => document.querySelectorAll(`[data-${campo}]`).forEach(b => b.onclick = () => {
-    let v = b.dataset[campo]; if (campo === 'cant') v = +v; cfg[campo] = v;
-    if (campo === 'dir') cfg.letra = '*';
+    let v = b.dataset[campo]; if (campo === 'cant') v = +v;
+    if (campo === 'letra' || campo === 'cat'){ const A = vxArr(cfg[campo]).slice(); if (v === '*') cfg[campo] = []; else { const k = A.indexOf(v); if (k >= 0) A.splice(k,1); else A.push(v); cfg[campo] = A; } }
+    else cfg[campo] = v;
+    if (campo === 'dir') cfg.letra = [];
     guardar(); verVocabulario(); }));
-  $('#vxAuto').onchange = e => { cfg.auto = e.target.checked; guardar(); };
+  $('#vxAudP').onchange = e => { cfg.audP = e.target.checked; guardar(); };
+  $('#vxAudE').onchange = e => { cfg.audE = e.target.checked; guardar(); };
+  [['vxAcL','vxCuL','L'],['vxAcC','vxCuC','C']].forEach(([b,c,k]) => { const bb = $('#'+b); if (bb) bb.onclick = () => { vxAb[k] = !vxAb[k]; $('#'+c).hidden = !vxAb[k]; bb.setAttribute('aria-expanded', String(vxAb[k])); bb.lastElementChild.textContent = vxAb[k] ? 'Ocultar ▴' : 'Ver más ▾'; }; });
   const pers = $('#vxPers'); if (pers) pers.onclick = () => { const d = $('#vxFil'); d.hidden = !d.hidden; cfg.fil = !d.hidden; guardar(); pers.setAttribute('aria-expanded', String(cfg.fil)); pers.lastElementChild.textContent = cfg.fil ? '▴' : '▾'; };
   $('#vxRec').onclick = () => {
     const todas = vxDelNivel(cfg.tab), pr = e => (vxPendiente(e) || vxFallada(e)) ? 0 : (vxTipoEstado(e) === 'nueva' ? 1 : 2);
     const cola = shuffle(todas.slice()).sort((a,b) => pr(a) - pr(b)).slice(0, 20);
-    vxEmpezar(cola, Object.assign({}, cfg, {cant:20, est:'todas', letra:'*', cat:'*'}), 'Sesión recomendada · ' + cfg.tab, {tal:true});
+    vxEmpezar(cola, Object.assign({}, cfg, {cant:20, est:'todas', letra:[], cat:[]}), 'Sesión recomendada · ' + cfg.tab, {tal:true});
   };
   const sel = () => vxFiltrar(vxDelNivel(cfg.tab), cfg);
   $('#vxEmp').onclick = () => vxEmpezar(sel(), cfg, 'Nivel ' + cfg.tab);
@@ -196,7 +214,7 @@ function vxVerLista(lista, titulo){
 
 /* ---------- sesión de práctica ---------- */
 function vxEmpezar(lista, cfg, titulo, opciones){
-  if(window.pushVista){ salirNiveles(1); pushVista(verVocabulario0); }
+  if(window.pushVista){ salirNiveles(profNav()+1); pushVista(verVocabulario0); }
   opciones = opciones || {};
   let elegidas = shuffle(lista.slice());
   // primero las que tocan repasar y las falladas, luego el resto
@@ -249,7 +267,7 @@ function vxPregunta(){
   enlazarVel();
   const oir = () => vxAudio(e, q.haciaEn ? 'es' : 'en');
   $('#vxOir').onclick = oir;
-  if (cfg.auto) setTimeout(oir, 250);
+  if (cfg.audP !== false) setTimeout(oir, 250);
   $('#vxSalir').onclick = () => { if (confirm('¿Terminar la sesión ahora?')) vxFinSesion(); };
   if (q.modo === 'elegir'){
     document.querySelectorAll('[data-op]').forEach(b => b.onclick = () => vxResponder(q.ops[+b.dataset.op] === (q.haciaEn ? e.en : e.es), b));
@@ -294,7 +312,7 @@ function vxResponder(ok, el, tilde, escrito){
       ${e.exEn?`<span class="lab">Ejemplo</span><span style="font-size:1.15rem">${esc(e.exEn)} ${vxBotonAudio(e,'ej')}<br><span class="leyenda">${esc(e.exEs||'')}</span></span>`:''}
     </div>${!ok&&q.intento<3?'<p class="leyenda">🔁 Te la volveré a preguntar dentro de unas preguntas.</p>':''}</div>`;
   vxEnlazarAudios($('#vxFb'));
-  if (S.cfg.auto && e.exEn) setTimeout(() => { if (vxSes === S && q.respondida && S.cola[S.i] === q) vxAudio(e, 'ej'); }, 450);
+  if (S.cfg.audE && e.exEn) setTimeout(() => { if (vxSes === S && q.respondida && S.cola[S.i] === q) vxAudio(e, 'ej'); }, 450);
   $('#vxPie').innerHTML = '';
   $('#vxFb').insertAdjacentHTML('afterbegin', `<div class="botones sig-cerca"><button class="pri" id="vxSig">Siguiente ▶ <span class="kbd">Intro</span></button></div>`);
   plegarExpl($('#vxFb'));
@@ -328,7 +346,7 @@ function vxFinSesion(){
 /* ---------- Lo básico ---------- */
 function vxHtmlBasico(){
   if (!VXB.length) return '<p>Cargando…</p>';
-  return `<p>Lo imprescindible para arrancar: cómo suena cada letra, números, fechas, horas, dinero… Toca cualquier tarjeta para oírla en inglés y en español. ${ayudaI('Lo básico','Cada sección tiene tarjetas: al tocarlas suenan primero en inglés y luego en español. Con «Practicar esta sección» te pregunta esas mismas palabras, igual que en los niveles.')}</p>
+  return `<p>Lo imprescindible para arrancar: cómo suena cada letra, números, fechas, horas, dinero… Toca cualquier tarjeta para oírla en inglés y en español. ${ayudaI('Lo básico','Toca una tarjeta para oírla. «Practicar» te pregunta esas palabras.')}</p>
    <div class="heroes">${VXB.map(s => `<div class="hero" data-sec="${esc(s.id)}"><div class="gran">${s.icono||'🧱'}</div><b>${esc(s.titulo)}</b><small>${s.items.length} ${s.juego==='deletreo'?'palabras para deletrear':'tarjetas'}</small></div>`).join('')}</div>`;
 }
 function vxEnlazarBasico(){ document.querySelectorAll('[data-sec]').forEach(d => d.onclick = () => vxVerSeccion(d.dataset.sec)); }
@@ -406,7 +424,7 @@ function instalarVocabUI(){
       cont.innerHTML = `<div class="anillo" style="--p:${ef}" title="Eficacia global"><span>${ef}%</span></div><div class="txt"></div>`;
       primera.insertBefore(cont, h2); const txt = cont.querySelector('.txt');
       while (cont.nextSibling && cont.nextSibling.className !== 'botones') txt.appendChild(cont.nextSibling);
-      txt.insertAdjacentHTML('beforeend', `<p class="leyenda">Eficacia global en ${s.tot.n} respuestas ${ayudaI('Eficacia','Porcentaje de respuestas acertadas en todos los ejercicios desde que empezaste. Arriba a la derecha ves también el de tus últimas 50 respuestas, que refleja mejor cómo vas ahora.')}</p>`);
+      txt.insertAdjacentHTML('beforeend', `<p class="leyenda">Eficacia global en ${s.tot.n} respuestas ${ayudaI('Eficacia','% de aciertos de siempre y de tus últimas 50 respuestas.')}</p>`);
     }
     const heroes = document.createElement('div'); heroes.className = 'heroes';
     heroes.innerHTML = `

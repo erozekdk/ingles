@@ -144,7 +144,7 @@ function previsualizar(d, msg){
   const cuando = d.fecha ? new Date(d.fecha).toLocaleString('es-ES') : 'fecha desconocida';
   const z = $('#sinPrev');
   z.innerHTML = `<div class="card">
-    <h3>📄 Archivo recibido ${ayudaI('Qué estoy viendo', 'Arriba ves lo que trae el archivo y abajo lo que tienes ahora en este aparato. Compáralos antes de decidir. Nada se cambia hasta que pulses uno de los dos botones.')}</h3>
+    <h3>📄 Archivo recibido ${ayudaI('Qué estoy viendo', 'Arriba, lo que trae el archivo. Abajo, lo que tienes ahora. Nada cambia hasta que elijas.')}</h3>
     <p>Creado en <b>${esc(d.aparato||'?')}</b> el <b>${esc(cuando)}</b>.</p>
     <table>${cab}${Object.entries(d.perfiles).map(([n,p]) => fila(n, prepararPerfil(clon(p)))).join('')}</table>
     <h3>💻 Lo que hay ahora en este aparato</h3>
@@ -197,18 +197,18 @@ window.verSincro = function(){
   prepararTodo();
   const hayDeshacer = (() => { try { return !!localStorage.getItem(LS_DESHACER); } catch(e){ return false; } })();
   vista().innerHTML = `<div class="card">
-    <h2>💾 Copia de seguridad y sincronización ${ayudaI('Para qué sirve', 'Tu progreso (respuestas, palabras aprendidas, repasos, simulacros) se guarda solo en el navegador de este aparato. Si se borran los datos del navegador, se pierde. Con estos botones lo guardas en un archivo y lo puedes recuperar aquí o pasarlo a otro aparato (del PC al móvil y al revés).')}</h2>
+    <h2>💾 Copia de seguridad y sincronización ${ayudaI('Para qué sirve', 'Tu progreso se guarda solo en este navegador. Exporta una copia para no perderlo o pasarlo al móvil.')}</h2>
     <p id="sinEstado" class="big"></p>
-    <h3>1 · Exportar ${ayudaI('Exportar', 'Crea un archivo pequeño (unos pocos KB) con el progreso de TODOS los perfiles. En el PC te deja elegir dónde guardarlo (por ejemplo en G:). En el móvil se abre el menú de compartir para mandarlo por WhatsApp, correo o guardarlo en Archivos.')}</h3>
+    <h3>1 · Exportar ${ayudaI('Exportar', 'Crea un archivo pequeño con el progreso de todos los perfiles.')}</h3>
     <p>Guarda todo tu progreso en un archivo. Hazlo de vez en cuando como copia de seguridad, y siempre antes de cambiar de aparato.</p>
     <div class="botones"><button class="pri" id="sinExp">⬇ Exportar mi progreso</button></div>
-    <h3>2 · Importar ${ayudaI('Importar', 'Abre un archivo exportado antes (desde este u otro aparato). Antes de cambiar nada te enseña lo que trae y te deja elegir entre COMBINAR (junta lo de los dos aparatos, recomendado) o SUSTITUIR (deja solo lo del archivo).')}</h3>
+    <h3>2 · Importar ${ayudaI('Importar', 'Abre un archivo exportado. Elige COMBINAR (recomendado) o SUSTITUIR.')}</h3>
     <p>Abre un archivo de progreso exportado aquí o en otro aparato. Antes de cambiar nada verás qué trae.</p>
     <div class="botones"><button id="sinImp">⬆ Importar un archivo</button><input type="file" id="sinFile" accept=".json,application/json" class="oculto">
     ${hayDeshacer ? `<button id="sinDes">↩ Deshacer la última importación</button>` : ''}</div>
     <div id="sinMsg" class="leyenda" role="status"></div>
     <div id="sinPrev"></div>
-    <h3>¿Cómo paso mi progreso del PC al móvil? ${ayudaI('Paso a paso', '1) En el PC: Exportar. 2) Pasa el archivo al móvil (WhatsApp, correo, cable o la nube). 3) En el móvil: Importar → Combinar. Para volver del móvil al PC, lo mismo al revés. Si estudias en los dos, combina siempre: así no se pierde nada de ninguno.')}</h3>
+    <h3>¿Cómo paso mi progreso del PC al móvil? ${ayudaI('Paso a paso', '1) Exportar en un aparato · 2) Pasar el archivo · 3) Importar → Combinar en el otro.')}</h3>
     <ol><li>En este aparato pulsa <b>Exportar</b>.</li><li>Pasa el archivo al otro aparato (WhatsApp, correo, cable…).</li><li>En el otro aparato pulsa <b>Importar</b> y elige <b>Combinar</b>.</li></ol>
     <p class="leyenda">Los ajustes de pantalla (tema, tamaño de letra, velocidad) no viajan en el archivo: cada aparato conserva los suyos.</p>
     <div class="botones"><button id="sinVolver">🏠 Volver al inicio</button></div></div>`;

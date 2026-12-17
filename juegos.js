@@ -474,9 +474,9 @@ function verJuegos(){
   var lista = cur.slice(0, 12).map(function(e){ return '<li>🏆 <b>' + esc(e.en) + '</b> — ' + esc(e.es) + '</li>'; }).join('');
   vista().innerHTML =
     '<div class="botones" style="margin:0 0 .9rem"><button id="jgAtras">◀ Inicio</button></div>' +
-    '<div class="card"><h2>🎮 Juegos ' + ayudaI('Juegos', 'Son opcionales: sirven para repetir palabras de forma rápida y divertida. No cuentan en la eficacia de tus módulos. Lo que falles aquí vuelve a salir en tu repaso, y cuando lo aciertes varias veces seguidas pasa a «Errores curados».') + '</h2>' +
+    '<div class="card"><h2>🎮 Juegos ' + ayudaI('Juegos', 'Opcionales y rápidos. No cuentan en tus módulos. Lo que falles vuelve a tu repaso.') + '</h2>' +
     '<p class="leyenda">Juegos opcionales de aprendizaje</p></div>' +
-    '<div class="card"><h2>🏆 Errores curados ' + ayudaI('Errores curados', 'Palabras que antes fallabas y ahora ya has acertado 3 veces seguidas en tu repaso. Es la prueba de que lo que te costaba ya lo dominas.') + '</h2>' +
+    '<div class="card"><h2>🏆 Errores curados ' + ayudaI('Errores curados', 'Palabras que fallabas y ya has acertado 3 veces seguidas.') + '</h2>' +
     '<p><b style="font-size:1.6rem">' + cur.length + '</b> curados · ' + pend.length + ' por curar</p>' +
     (cur.length ? '<ul class="jg-lista">' + lista + '</ul>' : '<p class="leyenda">Aún no hay ninguno. Cuando falles una palabra y la aciertes 3 veces seguidas en tu repaso, aparecerá aquí.</p>') + '</div>' +
     '<div class="card"><h2>Elige un juego</h2><div class="modgrid">' +
