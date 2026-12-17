@@ -124,3 +124,6 @@ var LISTA_DATOS = [
   '40_simulacros.js',
   '41_simulacros_a2_c2.js'
 ];
+
+/* Archivos que solo carga el curso de español */
+var LISTA_ES = ['es_a1_gramatica.js','es_a2_gramatica.js','es_b1_gramatica.js','es_b2_gramatica.js','es_c1_gramatica.js','es_c2_gramatica.js'];

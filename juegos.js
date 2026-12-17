@@ -645,6 +645,7 @@ window.instalarJuegos = function(){
   irInicio = function(){
     parar(); G = null;
     original();
+    if (typeof ES_CURSO === 'function' && ES_CURSO()) return;
     var h = document.querySelector('#vista > .heroes'); if (!h || document.getElementById('hJg')) return;
     var d = document.createElement('div'); d.className = 'hero'; d.id = 'hJg'; d.tabIndex = 0; d.setAttribute('role', 'button');
     d.innerHTML = '<div class="gran">🎮</div><b>Juegos</b><small>Juegos opcionales de aprendizaje · ' + curados().length + ' errores curados</small>';

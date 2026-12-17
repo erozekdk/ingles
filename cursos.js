@@ -2,13 +2,13 @@
    (La interfaz tendrá su propio idioma aparte: ajuste `ui`.) */
 window.CURSOS=[
   {id:'en',flag:'🇬🇧',nombre:'Inglés EOI',corto:'Inglés EOI',learn:'en',gloss:'es',listo:true},
-  {id:'es',flag:'🇪🇸',nombre:'Español para extranjeros',corto:'Español',learn:'es',gloss:'en',listo:false}
+  {id:'es',flag:'🇪🇸',nombre:'Español para extranjeros',corto:'Español',learn:'es',gloss:'en',listo:true}
 ];
 /* Lista de comprobación del curso de español: un módulo por cada módulo del curso de inglés. ok:true cuando exista. */
 window.CHECK_ES=[
   {n:'Vocabulario por niveles A1–C2',d:'4.542 palabras con artículo y audio',ok:true,go:'vx'},
   {n:'Lo básico',d:'Alfabeto con ñ, números, fechas, horas, dinero',ok:true,go:'vx'},
-  {n:'Gramática A1–C2',d:'Lecciones y ejercicios de gramática española',ok:false},
+  {n:'Gramática A1–C2',d:'18 módulos, unos 650 ejercicios',ok:true,go:'vx'},
   {n:'Sonidos y pronunciación',d:'Vocales, ñ, rr, j, z/c, b/v, h muda, acentos',ok:true,go:'vx'},
   {n:'Escalera de frases y Reconstruir',d:'Con las frases de ejemplo',ok:false},
   {n:'Escucha',d:'Audios en español por nivel',ok:false},
