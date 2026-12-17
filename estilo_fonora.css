@@ -464,3 +464,8 @@ button.fcurso:hover{border-color:var(--acc2)}
 .lang-aj{display:flex;gap:.4rem;flex-wrap:wrap}.lang-aj button{flex:1}.lang-aj button[aria-pressed="true"]{outline:3px solid var(--acc2);outline-offset:1px}
 html[lang="en"] #bMov::before{content:"Animations: "}
 .cp-lista li{padding:0}.cp-lista li>:not(button){padding:.6rem .8rem;display:flex;gap:.7rem}.cp-go{display:flex;gap:.7rem;align-items:flex-start;text-align:left;width:100%;padding:.6rem .8rem;background:transparent;border:0;color:inherit;cursor:pointer;border-radius:.9rem}.cp-go:hover{background:var(--panel2)}
+
+.pcurso.pidioma{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.15rem;padding:.3rem;min-width:0}
+.pcurso.pidioma button{padding:.28rem .45rem;gap:.4rem;font-size:.82rem;border-radius:.5rem}
+.pcurso.pidioma .pc-f{font-size:1rem}.pcurso.pidioma b{font-weight:700}.pcurso.pidioma .pc-v{font-size:.8rem}
+.pcurso.pidioma{box-sizing:border-box;max-width:calc(100vw - 16px)}

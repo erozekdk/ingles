@@ -71,14 +71,15 @@ window.instalarCursos=function(){
     b.onclick=function(e){
       e.stopPropagation(); cierra();
       if(panelI){cierraI();return;}
-      panelI=document.createElement('div'); panelI.className='pcurso'; panelI.setAttribute('translate','no'); panelI.setAttribute('role','menu');
+      panelI=document.createElement('div'); panelI.className='pcurso pidioma'; panelI.setAttribute('translate','no'); panelI.setAttribute('role','menu');
       panelI.innerHTML=lista.map(function(k){return '<button type="button" role="menuitem" data-l="'+k.id+'"'+(k.id===cur.id?' aria-current="true"':'')+'><span class="pc-f">'+k.flag+'</span><span><b>'+eh(k.n)+'</b></span>'+(k.id===cur.id?'<span class="pc-v" aria-hidden="true">✓</span>':'')+'</button>';}).join('');
       document.body.appendChild(panelI);
-      var r=b.getBoundingClientRect(); panelI.style.top=(r.bottom+6)+'px'; panelI.style.left=Math.max(8,Math.min(r.left,innerWidth-panelI.offsetWidth-8))+'px';
+      var r=b.getBoundingClientRect(); panelI.style.width=Math.min(28*16,innerWidth-16)+'px'; panelI.style.left=Math.max(8,Math.min(r.left,innerWidth-panelI.offsetWidth-8))+'px'; panelI.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-panelI.offsetHeight-8))+'px';
       b.setAttribute('aria-expanded','true');
       panelI.querySelectorAll('button').forEach(function(x){ x.onclick=function(ev){ev.stopPropagation(); var id=x.dataset.l; cierraI(); if(id!==cur.id&&window.cambiarIdiomaUI){ DB.aj.langManual=1; cambiarIdiomaUI(id); }}; });
     };
   }
+  window.addEventListener('scroll',function(){cierraI();cierra();},true); window.addEventListener('resize',function(){cierraI();cierra();});
   document.addEventListener('click',cierraI); document.addEventListener('keydown',function(e){if(e.key==='Escape')cierraI();});
   document.addEventListener('click',cierra); document.addEventListener('keydown',function(e){if(e.key==='Escape')cierra();});
   window.repintaCursos=function(){ pintaCurso(); pintaIdioma(); };
