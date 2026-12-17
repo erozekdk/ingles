@@ -58,6 +58,27 @@ window.instalarCursos=function(){
       panel.querySelectorAll('button').forEach(function(x){ x.onclick=function(ev){ev.stopPropagation(); var id=x.dataset.c; cierra(); if(id!==cursoAct().id) cambiarCurso(id);}; });
     };
   }
+  var panelI=null;
+  function cierraI(){ if(panelI){panelI.remove(); panelI=null;} var b=document.querySelector('#bIdioma'); if(b)b.setAttribute('aria-expanded','false'); }
+  function pintaIdioma(){
+    var lista=(window.IDIOMAS_UI||[]).filter(function(x){return x.id==='es'||(window.I18N&&I18N[x.id]);}); if(lista.length<2) return;
+    var act=(DB.aj&&DB.aj.lang)||'es', cur=lista.find(function(x){return x.id===act;})||lista[0];
+    var h=document.querySelector('#bIdioma'); if(h) h.remove();
+    var ref=document.querySelector('#bCurso'); if(!ref) return;
+    var b=document.createElement('button'); b.type='button'; b.id='bIdioma'; b.className='fcurso'; b.setAttribute('translate','no'); b.setAttribute('aria-haspopup','true'); b.setAttribute('aria-expanded','false'); b.title='Idioma / Language';
+    b.textContent='🌐 '+cur.n+' ▾'; ref.insertAdjacentElement('afterend',b);
+    b.onclick=function(e){
+      e.stopPropagation(); cierra();
+      if(panelI){cierraI();return;}
+      panelI=document.createElement('div'); panelI.className='pcurso'; panelI.setAttribute('translate','no'); panelI.setAttribute('role','menu');
+      panelI.innerHTML=lista.map(function(k){return '<button type="button" role="menuitem" data-l="'+k.id+'"'+(k.id===cur.id?' aria-current="true"':'')+'><span class="pc-f">'+k.flag+'</span><span><b>'+eh(k.n)+'</b></span>'+(k.id===cur.id?'<span class="pc-v" aria-hidden="true">✓</span>':'')+'</button>';}).join('');
+      document.body.appendChild(panelI);
+      var r=b.getBoundingClientRect(); panelI.style.top=(r.bottom+6)+'px'; panelI.style.left=Math.max(8,Math.min(r.left,innerWidth-panelI.offsetWidth-8))+'px';
+      b.setAttribute('aria-expanded','true');
+      panelI.querySelectorAll('button').forEach(function(x){ x.onclick=function(ev){ev.stopPropagation(); var id=x.dataset.l; cierraI(); if(id!==cur.id&&window.cambiarIdiomaUI){ DB.aj.langManual=1; cambiarIdiomaUI(id); }}; });
+    };
+  }
+  document.addEventListener('click',cierraI); document.addEventListener('keydown',function(e){if(e.key==='Escape')cierraI();});
   document.addEventListener('click',cierra); document.addEventListener('keydown',function(e){if(e.key==='Escape')cierra();});
-  pintaCurso();
+  pintaCurso(); pintaIdioma();
 };
