@@ -10,7 +10,7 @@ window.CHECK_ES=[
   {n:'Lo básico',d:'Alfabeto con ñ, números, fechas, horas, dinero',ok:true,go:'vx'},
   {n:'Gramática A1–C2',d:'18 módulos, unos 650 ejercicios',ok:true,go:'vx'},
   {n:'Sonidos y pronunciación',d:'Vocales, ñ, rr, j, z/c, b/v, h muda, acentos',ok:true,go:'vx'},
-  {n:'Escalera de frases y Reconstruir',d:'Con las frases de ejemplo',ok:false},
+  {n:'Escalera de frases y Reconstruir',d:'Con las frases de ejemplo',ok:true,go:'vx'},
   {n:'Escucha',d:'Audios en español por nivel',ok:true,go:'vx'},
   {n:'Lectura',d:'Textos en español por nivel',ok:true,go:'vx'},
   {n:'Expresión escrita y oral',d:'Producción por nivel',ok:true,go:'vx'},

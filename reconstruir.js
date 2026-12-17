@@ -1,7 +1,7 @@
 /* reconstruir.js — «Reconstruir frases»: ves una frase en un idioma y construyes su traducción tocando fichas.
    Pasos de dificultad (por frase): 1) inglés → español con pocas trampas, 2) inglés → español con más,
    3) español → inglés con muchas, 4) español → inglés con aún más. Si aciertas subes; si fallas bajas. */
-(function(){
+(function(){ function VZ(){ return (typeof VOZ_APR==='function')?VOZ_APR():'gbF'; }
 'use strict';
 var INICIO={A1:0,A2:0,B1:1,B2:1,C1:2,C2:2};
 var TRAMPAS=[3,4,6,8], TAM=12;
@@ -31,7 +31,7 @@ function instala(){
     html:function(it){
       var e=estado(it), d=dir(e.p), origen=d==='en-es'?it.text:it.es;
       return '<div class="q">🧩 Reconstruir · <span class="rpaso">Paso '+(e.p+1)+' de 4</span> '+'●'.repeat(e.p+1)+'○'.repeat(3-e.p)+(e.dom?' · 🏆 ya la dominaste':'')+'</div>'+
-        '<div class="leyenda">Traduce al '+(d==='en-es'?'español':'inglés')+' tocando las fichas en orden. Hay fichas que sobran. Si aciertas, subes un paso; si fallas, bajas.</div>'+
+        '<div class="leyenda">Traduce al '+(((typeof ES_CURSO==='function'&&ES_CURSO())?d!=='en-es':d==='en-es')?'español':'inglés')+' tocando las fichas en orden. Hay fichas que sobran. Si aciertas, subes un paso; si fallas, bajas.</div>'+
         '<div class="texto '+(d==='en-es'?'en':'')+'" id="rOri">'+esc(origen)+'</div>'+
         (d==='en-es'?'<div class="botones"><button id="rPlay">▶ Escuchar</button>'+selVel()+'</div>':'')+
         '<div class="rlinea" id="rLinea" aria-live="polite"></div><div class="rbanco" id="rBanco"></div><div id="fb"></div>';
@@ -64,6 +64,10 @@ function instala(){
 }
 var INTRO='<p>Ves una frase y la <b>reconstruyes</b> en el otro idioma tocando fichas. Por ejemplo: «How are you» → fichas «tú», «él», «estás», «tener», «Cómo», «comer»… y construyes «Cómo estás tú».</p>'+
   '<p class="leyenda">Cuatro pasos por frase: primero del inglés al español con pocas fichas de más; después, al revés (del español al inglés) y con muchas más trampas. Si aciertas, la frase sube de paso; si fallas, baja.</p>';
+
+function poolVX(L,vistos,pool,frEn,frEs){ if(!(typeof ES_CURSO==='function'&&ES_CURSO())||typeof VX==='undefined') return;
+  VX.forEach(function(e){ if(e.nivel!==L||!e.exEn||!e.exEs) return; var a=palabrasDe(e.exEn), b=palabrasDe(e.exEs), k=norma(e.exEn);
+    if(a.length>=2&&a.length<=12&&b.length>=2&&b.length<=12&&!vistos[k]&&pool.length<400){ vistos[k]=1; pool.push({id:e.id+'_ejes',v:VZ(),text:e.exEn,es:e.exEs}); a.forEach(function(w){ var n=norma(w); frEn[n]=frEn[n]||{w:w,c:0}; frEn[n].c++; }); b.forEach(function(w){ var n=norma(w); frEs[n]=frEs[n]||{w:w,c:0}; frEs[n].c++; }); } }); }
 function crea(){
   if(typeof MODULOS==='undefined'||typeof RENDER==='undefined'||window._recOk) return; window._recOk=1; instala();
   ['A1','A2','B1','B2','C1','C2'].forEach(function(L){
@@ -71,7 +75,8 @@ function crea(){
     MODULOS.forEach(function(m){ if(m.nivel!==L||m.examen||m.prueba||m.destreza==='escalera'||m.destreza==='reconstruir') return;
       (m.items||[]).forEach(function(it){ if((it.t==='dict'||it.t==='shadow')&&it.text&&it.es&&it.id){
         var a=palabrasDe(it.text), b=palabrasDe(it.es), k=norma(it.text);
-        if(a.length>=2&&a.length<=12&&b.length>=2&&b.length<=12&&!vistos[k]){ vistos[k]=1; pool.push({id:it.id,v:it.v||'gbF',text:it.text,es:it.es}); a.forEach(function(w){ var n=norma(w); frEn[n]=frEn[n]||{w:w,c:0}; frEn[n].c++; }); b.forEach(function(w){ var n=norma(w); frEs[n]=frEs[n]||{w:w,c:0}; frEs[n].c++; }); } } }); });
+        if(a.length>=2&&a.length<=12&&b.length>=2&&b.length<=12&&!vistos[k]){ vistos[k]=1; pool.push({id:it.id,v:it.v||VZ(),text:it.text,es:it.es}); a.forEach(function(w){ var n=norma(w); frEn[n]=frEn[n]||{w:w,c:0}; frEn[n].c++; }); b.forEach(function(w){ var n=norma(w); frEs[n]=frEs[n]||{w:w,c:0}; frEs[n].c++; }); } } }); });
+    poolVX(L,vistos,pool,frEn,frEs);
     if(pool.length<4) return;
     function trampasDe(fr){ return Object.keys(fr).map(function(k){ return {w:fr[k].w,s:fr[k].c+Math.random()*2}; }).sort(function(a,b){ return b.s-a.s; }).slice(0,80).map(function(x){ return x.w; }); }
     var tr={'en-es':trampasDe(frEs),'es-en':trampasDe(frEn)};

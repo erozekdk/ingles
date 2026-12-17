@@ -6,7 +6,7 @@
    Método 5: oyes un trozo y lo ESCRIBES sin ver nada; sigues con el siguiente.
    Orden de la escalera (de más a menos ayuda): 1 → 2 → 4 → 5 → 3. Si aciertas subes un paso; si fallas bajas uno.
    Los trozos (métodos 4 y 5) suenan con la voz del navegador; las frases completas, con los audios de Azure. */
-(function(){
+(function(){ function VZ(){ return (typeof VOZ_APR==='function')?VOZ_APR():'gbF'; }
 'use strict';
 var ORDEN=[1,2,4,5,3];
 var INICIO={A1:0,A2:0,B1:1,B2:2,C1:3,C2:4};
@@ -32,7 +32,7 @@ function hablar(texto,alias){
   return new Promise(function(res){
     if(!('speechSynthesis' in window)||!hayVozEn()){ res(); return; }
     speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(texto), v=vozNavegador(alias); if(v){ u.voice=v; u.lang=v.lang; } else u.lang='en-GB';
+    var u=new SpeechSynthesisUtterance(texto), v=vozNavegador(alias); if(v){ u.voice=v; u.lang=v.lang; } else u.lang=(typeof ES_CURSO==='function'&&ES_CURSO())?'es-ES':'en-GB';
     u.rate=DB.aj.vel||1; u.onend=res; u.onerror=res; speechSynthesis.speak(u);
   });
 }
@@ -162,14 +162,19 @@ function construye(L,pool,idMod,titulo){
   mod.renovar=function(){ mod.items=lote(); };
   MODULO(mod);
 }
+
+function poolVX(L,vistos,pool,conEs){ if(!(typeof ES_CURSO==='function'&&ES_CURSO())||typeof VX==='undefined') return;
+  VX.forEach(function(e){ if(e.nivel!==L||!e.exEn||!e.exEs) return; var n=palabras(e.exEn).length, k=claveT(e.exEn);
+    if(n>=2&&n<=12&&!vistos[k]&&pool.length<400){ vistos[k]=1; pool.push({id:e.id+'_ejes',v:VZ(),text:e.exEn,es:conEs?e.exEs:''}); } }); }
 function crea(){
   if(typeof MODULOS==='undefined'||typeof RENDER==='undefined'||window._escOk) return; window._escOk=1; instala();
   ['A1','A2','B1','B2','C1','C2'].forEach(function(L){
     var pool=[], vistos={};
     MODULOS.forEach(function(m){ if(m.nivel!==L||m.examen||m.prueba||m.destreza==='escalera') return;
-      (m.items||[]).forEach(function(it){ if((it.t==='dict'||it.t==='shadow')&&it.text&&it.id){ var n=palabras(it.text).length, k=claveT(it.text); if(n>=2&&n<=14&&!vistos[k]){ vistos[k]=1; pool.push({id:it.id,v:it.v||'gbF',text:it.text,es:it.es||''}); } } }); });
+      (m.items||[]).forEach(function(it){ if((it.t==='dict'||it.t==='shadow')&&it.text&&it.id){ var n=palabras(it.text).length, k=claveT(it.text); if(n>=2&&n<=14&&!vistos[k]){ vistos[k]=1; pool.push({id:it.id,v:it.v||VZ(),text:it.text,es:it.es||''}); } } }); });
+    poolVX(L,vistos,pool,false);
     construye(L,pool,'escalera_'+L.toLowerCase(),'Escalera de frases');
-    var pg=[], vg={}; (window.frasesGramatica?window.frasesGramatica(L):[]).forEach(function(f){ var n=palabras(f.text).length, k=claveT(f.text); if(n>=3&&n<=14&&!vg[k]){ vg[k]=1; pg.push({id:f.id,v:'gbF',text:f.text,es:''}); } });
+    var pg=[], vg={}; (window.frasesGramatica?window.frasesGramatica(L):[]).forEach(function(f){ var n=palabras(f.text).length, k=claveT(f.text); if(n>=3&&n<=14&&!vg[k]){ vg[k]=1; pg.push({id:f.id,v:VZ(),text:f.text,es:''}); } });
     construye(L,pg,'escalera_g_'+L.toLowerCase(),'Escalera de gramática');
   });
 }

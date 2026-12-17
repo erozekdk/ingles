@@ -178,7 +178,7 @@ function vozNavegador(alias){
   const g=p2.filter(v=>fem? /female|woman|sonia|libby|jenny|aria|emily|natasha|samantha|susan|hazel|kate|serena|elvira|helena|laura|lucia|monica|paulina/i.test(v.name) : /male|man|ryan|thomas|guy|connor|william|daniel|george|arthur/i.test(v.name) && !/female/i.test(v.name));
   return (g[0]||p2[0]||null);
 }
-function hayVozEn(){ if(!('speechSynthesis' in window)) return false; const vs=speechSynthesis.getVoices(); return !vs.length||vs.some(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('en')); }
+function hayVozEn(){ if(!('speechSynthesis' in window)) return false; const vs=speechSynthesis.getVoices(); return !vs.length||vs.some(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(ES_CURSO()?'es':'en')); }
 function hablarNavegador(text,alias,rate){
   return new Promise(res=>{
     if(!('speechSynthesis' in window)||(!String(alias).startsWith('es')&&!hayVozEn())){ res(); return; }
@@ -765,7 +765,7 @@ function armarMenuPC(){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
 }
 function iniciar(){
-  if(window.cursoAct&&cursoAct().learn==='es'&&window.vxInvertir) vxInvertir();
+  if(window.cursoAct&&cursoAct().learn==='es'&&window.vxInvertir&&VX_LEARN!=='es') vxInvertir();
   if(window.instalarVocabUI&&!window._vxInst){ window._vxInst=1; instalarVocabUI(); }
   if(window.instalarJuegos&&!window._jgInst){ window._jgInst=1; instalarJuegos(); }
   if(window.instalarSincro&&!window._sinInst){ window._sinInst=1; instalarSincro(); }
@@ -799,7 +799,7 @@ function iniciar(){
   irInicio();
 }
 (function(){ const ESC=ES_CURSO(); const L=((typeof LISTA_DATOS!=='undefined')?LISTA_DATOS:[]).concat(ESC&&typeof LISTA_ES!=='undefined'?LISTA_ES:[]); let pend=L.length; if(!pend) return iniciar();
-  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ if(window.ampliarGramaticas) ampliarGramaticas(); if(window.crearEscaleras) crearEscaleras(); if(window.crearReconstruir) crearReconstruir(); if(window.crearSonidos) crearSonidos(); if(ESC){ MODULOS.length=0; MODS_ES.forEach(m=>MODULOS.push(m)); } const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
+  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ if(ESC){ MODULOS.length=0; MODS_ES.forEach(m=>MODULOS.push(m)); if(window.vxInvertir&&VX_LEARN!=='es') vxInvertir(); } else if(window.ampliarGramaticas) ampliarGramaticas(); if(window.crearEscaleras) crearEscaleras(); if(window.crearReconstruir) crearReconstruir(); if(!ESC && window.crearSonidos) crearSonidos(); const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
 </script>
 </body>
 </html>
