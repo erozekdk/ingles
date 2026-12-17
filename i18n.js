@@ -9,12 +9,18 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
   var SW={'🇬🇧':'🇪🇸','🇪🇸':'🇬🇧','Inglés':'Español','inglés':'español','Español':'Inglés','español':'inglés','English':'Spanish','Spanish':'English'};
   function swapL(s){ return s.replace(/🇬🇧|🇪🇸|\b[Ii]ngl[ée]s\b|\b[Ee]spañol\b|\bEnglish\b|\bSpanish\b/g,function(m){return SW[m]||m;}); }
   function norm(s){ return s.replace(/\s+/g,' ').trim(); }
+  function pre(core){
+    var P=D&&D.__pre, R=D&&D.__re, i, x;
+    if(P) for(i=0;i<P.length;i++) if(core.indexOf(P[i][0])===0) return P[i][1]+core.slice(P[i][0].length);
+    if(R) for(i=0;i<R.length;i++){ x=new RegExp(R[i][0]); if(x.test(core)) return core.replace(x,R[i][1]); }
+    return null; }
   function tr(s){
     if(!s||(!D&&!swap)) return s;
     var m=s.match(/^(\s*)([\s\S]*?)(\s*)$/); var core=m[2]; if(!core) return s;
     var nums=[], k=norm(core).replace(/\d+/g,function(x){nums.push(x);return '#';});
     if(nombre.length>1) k=k.split(nombre).join('@');
     var t=D?D[k]:undefined, i=0;
+    if((t===undefined||t===null)&&D){ var r=pre(core); if(r!==null){ if(swap) r=swapL(r); return m[1]+r+m[3]; } }
     if(t===undefined||t===null){ if(swap&&/^(🇬🇧 |🇪🇸 )?(Inglés|Español|English|Spanish)$|^en (inglés|español)$|→/.test(core)) return m[1]+swapL(core)+m[3]; return s; }
     t=t.replace(/#/g,function(){return nums[i++]!==undefined?nums[i-1]:'#';}).split('@').join(nombre);
     if(swap) t=swapL(t);

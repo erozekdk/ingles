@@ -81,6 +81,8 @@ function otrosDe(pool, e, n, filtro){
 
 /* =================== DEFINICIÓN DE LOS JUEGOS =================== */
 var JUEGOS = {};
+function CT(d){ return ESC() && d.cortoES ? d.cortoES : d.corto; }
+function AY(d){ return ESC() && d.ayudaES ? d.ayudaES : d.ayuda; }
 
 /* ---- Cajas de clasificación ----
    Cada tema tiene 2 o 3 «cajas» y una lista de elementos por caja. unir: cómo se dice entero lo que va en la caja correcta. */
@@ -217,6 +219,8 @@ function fraseCaja(T, k, it){
   return it + ' → ' + T.cubos[k];
 }
 JUEGOS.cajas = {
+  cortoES:'A word or sentence appears and you put it in its box: el/la, es/está, por/para…',
+  ayudaES:'Each topic has 2 or 3 boxes. A word or sentence appears and you tap the box it goes in. When you answer you hear the whole sentence, so the right form ends up sounding right to your ear without studying the rule.',
   ico:'📦', nombre:'Cajas de clasificación', corto:'Va saliendo una palabra y la metes en su caja: in/on/at, make/do, for/since…',
   ayuda:'Cada tema tiene 2 o 3 cajas. Va saliendo una palabra o expresión y tocas la caja donde va. Al responder oyes la expresión completa, para que acabe sonándote «bien» o «mal» de oído, sin estudiar la regla. Puedes usar las teclas 1, 2, 3.',
   modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:1, auto:1100, cuenta:'temas', temas:true,
@@ -533,6 +537,8 @@ function dosPares(a, b){
   G.pT = setTimeout(function(){ if (G && !G.fin){ pararAudio(); hablarNavegador(b, VZ(), v); } }, 1600);
 }
 JUEGOS.pares = {
+  cortoES:'You hear a word and choose which of two almost identical words it was: pero / perro.',
+  ayudaES:'A Spanish word plays and you see two words that sound almost the same (for example pero and perro). Tap the one you heard. You can listen again as many times as you like. When you answer you hear both in a row to notice the difference and you see what each one means. With the browser voice some pairs sound very alike: that is normal, it is ear training.',
   ico:'🎯', nombre:'Oído de francotirador', corto:'Oyes una palabra y eliges cuál de las dos, casi iguales, era: ship / sheep.',
   ayuda:'Suena una palabra en inglés y ves dos palabras que suenan casi igual (por ejemplo ship y sheep). Toca la que has oído. Puedes volver a escucharla las veces que quieras. Al responder oyes las dos seguidas para notar la diferencia y ves lo que significa cada una. Con la voz del navegador algunas parejas suenan muy parecidas: es normal, es entrenamiento de oído. Puedes usar las teclas 1 y 2.',
   modos:{t:'⏱ Con tiempo · 60 s', s:'🧘 Sin tiempo · 10 rondas'}, nivelTxt:'Nivel', min:6, manual:1, cuenta:'parejas',
@@ -581,7 +587,7 @@ function verJuegos(){
     '<p><b style="font-size:1.6rem">' + cur.length + '</b> curados · ' + pend.length + ' por curar</p>' +
     (cur.length ? '<ul class="jg-lista">' + lista + '</ul>' : '<p class="leyenda">Aún no hay ninguno. Cuando falles una palabra y la aciertes 3 veces seguidas en tu repaso, aparecerá aquí.</p>') + '</div>' +
     '<div class="card"><h2>Elige un juego</h2><div class="modgrid">' +
-    ORDEN.map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + d.corto + (m ? ' · mejor marca: ' + m + (d.unidad || '') : '') + '</small></div>'; }).join('') +
+    ORDEN.map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + CT(d) + (m ? ' · mejor marca: ' + m + (d.unidad || '') : '') + '</small></div>'; }).join('') +
     '</div></div>';
   $('#jgAtras').onclick = irInicio;
   document.querySelectorAll('[data-jg]').forEach(function(d){ var id = d.dataset.jg; d.onclick = function(){ menuJuego(id); }; d.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); menuJuego(id); } }; });
@@ -597,7 +603,7 @@ function menuJuego(id){
   var pool = d.pool(c.nivel), r = JG().rec[clave(id, c, d)], Tm = d.temas ? temaCfg(c.nivel, c) : null;
   vista().innerHTML =
     '<div class="botones" style="margin:0 0 .9rem"><button id="jgAtras">◀ Juegos</button></div>' +
-    '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' ' + ayudaI(d.nombre, d.ayuda) + '</h2><p>' + esc(d.corto) + '</p>' +
+    '<div class="card"><h2>' + d.ico + ' ' + d.nombre + ' ' + ayudaI(d.nombre, AY(d)) + '</h2><p>' + esc(CT(d)) + '</p>' +
     '<h3>' + d.nivelTxt + '</h3><div class="jg-chips">' + NIVELES.map(function(n){ return '<button class="jg-chip" data-n="' + n + '" aria-pressed="' + (n === c.nivel) + '">' + (n === c.nivel ? '✔ ' : '') + n + '</button>'; }).join('') + '</div>' +
     (d.temas ? '<h3>Tema</h3><div class="jg-chips">' + temasDe(c.nivel).map(function(x){ var sel = Tm && x.id === Tm.id; return '<button class="jg-chip" data-t="' + x.id + '" aria-pressed="' + !!sel + '">' + (sel ? '✔ ' : '') + esc(x.t) + '</button>'; }).join('') + '</div>' : '') +
     (d.modos ? '<h3>Modo</h3><div class="jg-chips">' + Object.keys(d.modos).map(function(m){ return '<button class="jg-chip" data-m="' + m + '" aria-pressed="' + (c.modo === m) + '">' + (c.modo === m ? '✔ ' : '') + d.modos[m] + '</button>'; }).join('') + '</div>' : '<p class="leyenda">' + esc(d.reglas || '') + '</p>') +

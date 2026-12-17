@@ -31,7 +31,7 @@ function instala(){
     html:function(it){
       var e=estado(it), d=dir(e.p), origen=d==='en-es'?it.text:it.es;
       return '<div class="q">🧩 Reconstruir · <span class="rpaso">Paso '+(e.p+1)+' de 4</span> '+'●'.repeat(e.p+1)+'○'.repeat(3-e.p)+(e.dom?' · 🏆 ya la dominaste':'')+'</div>'+
-        '<div class="leyenda">Traduce al '+(((typeof ES_CURSO==='function'&&ES_CURSO())?d!=='en-es':d==='en-es')?'español':'inglés')+' tocando las fichas en orden. Hay fichas que sobran. Si aciertas, subes un paso; si fallas, bajas.</div>'+
+        '<div class="leyenda">Traduce al '+(d==='en-es'?'español':'inglés')+' tocando las fichas en orden. Hay fichas que sobran. Si aciertas, subes un paso; si fallas, bajas.</div>'+
         '<div class="texto '+(d==='en-es'?'en':'')+'" id="rOri">'+esc(origen)+'</div>'+
         (d==='en-es'?'<div class="botones"><button id="rPlay">▶ Escuchar</button>'+selVel()+'</div>':'')+
         '<div class="rlinea" id="rLinea" aria-live="polite"></div><div class="rbanco" id="rBanco"></div><div id="fb"></div>';

@@ -45,7 +45,7 @@ window.instalarCursos=function(){
   function cierra(){ if(panel){panel.remove(); panel=null;} var b=document.querySelector('#bCurso'); if(b)b.setAttribute('aria-expanded','false'); }
   function pintaCurso(){
     var c=cursoAct(), el=document.querySelector('header .fcurso'); if(!el) return;
-    el.outerHTML='<button type="button" translate="no" id="bCurso" class="fcurso" aria-haspopup="true" aria-expanded="false" title="Cambiar de curso">'+c.flag+' '+eh(c.corto)+' ▾</button>';
+    el.outerHTML='<button type="button" translate="no" id="bCurso" class="fcurso" aria-haspopup="true" aria-expanded="false" title="'+(window.tr?tr('Cambiar de curso'):'Cambiar de curso')+'">'+c.flag+' '+eh(c.corto)+' ▾</button>';
     var b=document.querySelector('#bCurso');
     b.onclick=function(e){
       e.stopPropagation();
