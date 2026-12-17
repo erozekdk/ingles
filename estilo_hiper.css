@@ -3,67 +3,80 @@
    Se activa con body.hiper (siempre sobre el tema claro). Nada de esto afecta al modo clásico.
    Texto oscuro sobre fondos claros; nunca información solo con color.
    ========================================================== */
-body.hiper{
+body.hiper.claro{
   --bg:#F5F7FF;--panel:rgba(255,255,255,.78);--panel2:#EEF1FF;--tx:#0B1030;--mut:#3A4470;--bd:rgba(80,96,200,.22);
   --acc:#4338FF;--acc2:#00B7D4;--acc3:#FF3D8B;--accTx:#fff;--chip:#E8ECFF;
   --glow:rgba(67,56,255,.28);--glow2:rgba(0,183,212,.22);
   --sombra:0 24px 50px -26px rgba(40,50,160,.45),0 2px 6px rgba(40,50,160,.06);
+  --h-hdr:rgba(255,255,255,.72);--h-btn:rgba(255,255,255,.88);--h-btnh:#fff;--h-op:#fff;--h-ln:rgba(255,255,255,.9);--h-in:rgba(80,96,200,.14);--h-barra:#E1E6FB;--h-fondo:#F5F7FF;
+  --h-ok-bg:#DDF8E6;--h-ok-bd:#138a3d;--h-ok-tx:#06310f;--h-mal-bg:#FFE4E4;--h-mal-bd:#c21f1f;--h-mal-tx:#4a0808;--h-ch:linear-gradient(135deg,#E8ECFF,#DDF7FC);
+  --h-m1:rgba(67,56,255,.20);--h-m2:rgba(0,183,212,.22);--h-m3:rgba(255,61,139,.16);--h-m4:rgba(120,90,255,.16);
+}
+body.hiper.oscuro{
+  --bg:#070A1C;--panel:rgba(20,27,62,.62);--panel2:#121A3C;--tx:#F3F6FF;--mut:#BCC6EA;--bd:rgba(140,160,255,.28);
+  --acc:#7C8CFF;--acc2:#22E1FF;--acc3:#FF5FA8;--accTx:#070A1C;--chip:#1A2350;
+  --glow:rgba(110,120,255,.45);--glow2:rgba(34,225,255,.32);
+  --sombra:0 24px 50px -26px rgba(0,0,0,.9),0 0 0 1px rgba(140,160,255,.10);
+  --h-hdr:rgba(9,13,36,.72);--h-btn:rgba(30,40,90,.7);--h-btnh:rgba(50,64,130,.85);--h-op:rgba(255,255,255,.07);--h-ln:rgba(140,160,255,.22);--h-in:rgba(140,160,255,.10);--h-barra:rgba(255,255,255,.12);--h-fondo:#070A1C;
+  --h-ok-bg:#0E3B22;--h-ok-bd:#5CFF9A;--h-ok-tx:#EFFFF5;--h-mal-bg:#4A1414;--h-mal-bd:#FF7A7A;--h-mal-tx:#FFF0F0;--h-ch:linear-gradient(135deg,#1A2350,#12304a);
+  --h-m1:rgba(100,90,255,.34);--h-m2:rgba(34,225,255,.22);--h-m3:rgba(255,61,168,.22);--h-m4:rgba(120,90,255,.24);
+}
+body.hiper{
   --borde-deg:linear-gradient(135deg,#4338FF,#00B7D4 55%,#FF3D8B);
   --rad:1.5rem;
   font-family:"Twemoji Country Flags","Segoe UI Variable Text","Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
-  background:#F5F7FF;
+  background:var(--h-fondo);
 }
 /* Fondo: malla de color que flota despacio */
 body.hiper::before{display:block!important;content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
   background:
-   radial-gradient(38% 32% at 15% 18%,rgba(67,56,255,.20),transparent 70%),
-   radial-gradient(34% 30% at 85% 12%,rgba(0,183,212,.22),transparent 70%),
-   radial-gradient(40% 34% at 70% 88%,rgba(255,61,139,.16),transparent 70%),
-   radial-gradient(34% 30% at 10% 85%,rgba(120,90,255,.16),transparent 70%);
+   radial-gradient(38% 32% at 15% 18%,var(--h-m1),transparent 70%),
+   radial-gradient(34% 30% at 85% 12%,var(--h-m2),transparent 70%),
+   radial-gradient(40% 34% at 70% 88%,var(--h-m3),transparent 70%),
+   radial-gradient(34% 30% at 10% 85%,var(--h-m4),transparent 70%);
   animation:hmalla 26s ease-in-out infinite alternate;will-change:transform}
 @keyframes hmalla{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(4%,-3%,0) scale(1.12) rotate(4deg)}}
 body.hiper>canvas,body.hiper>div[aria-hidden="true"]{display:none!important}
-html.tema-claro::before{display:none!important}
 
 body.hiper h1,body.hiper h2,body.hiper h3,body.hiper .hero b,body.hiper .palabra{font-family:"Twemoji Country Flags","Segoe UI Variable Display","Inter","Segoe UI",system-ui,sans-serif;letter-spacing:-.025em;font-weight:750}
 
 /* Cabecera de cristal */
-body.hiper>header{background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);
-  border:none;border-bottom:1px solid rgba(80,96,200,.16);box-shadow:0 10px 30px -22px rgba(40,50,160,.5)}
-body.hiper header button,body.hiper header .grp>button{background:rgba(255,255,255,.85);border:1px solid var(--bd);border-radius:999px;color:var(--tx);font-weight:650;
-  box-shadow:0 2px 6px rgba(40,50,160,.08);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .18s}
-body.hiper header button:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px var(--glow);background:#fff}
+body.hiper>header{background:var(--h-hdr);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);
+  border:none;border-bottom:1px solid var(--bd);box-shadow:0 10px 30px -22px var(--glow)}
+body.hiper header button,body.hiper header .grp>button{background:var(--h-btn);border:1px solid var(--bd);border-radius:999px;color:var(--tx);font-weight:650;
+  box-shadow:0 2px 6px rgba(0,0,0,.10);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s,background .18s}
+body.hiper header button:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px var(--glow);background:var(--h-btnh)}
 body.hiper header button:active{transform:scale(.96)}
-body.hiper .fcurso{background:linear-gradient(135deg,#E8ECFF,#DDF7FC);color:var(--tx);border:1px solid var(--bd);border-radius:999px}
+body.hiper .fcurso{background:var(--h-ch);color:var(--tx);border:1px solid var(--bd);border-radius:999px}
 
 /* Tarjetas: cristal, borde con degradado fino y elevación */
 body.hiper .card,body.hiper .mod,body.hiper .tile,body.hiper .hero,body.hiper .q,body.hiper .pmenu,body.hiper .pajustes,body.hiper .pest{
   background:var(--panel)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,.9)!important;border-radius:var(--rad)!important;
-  box-shadow:var(--sombra),inset 0 0 0 1px rgba(80,96,200,.14)!important;color:var(--tx)!important}
+  border:1px solid var(--h-ln)!important;border-radius:var(--rad)!important;
+  box-shadow:var(--sombra),inset 0 0 0 1px var(--h-in)!important;color:var(--tx)!important}
 body.hiper .card,body.hiper .mod,body.hiper .hero{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s}
-body.hiper .mod:hover,body.hiper .hero:hover,body.hiper .tile:hover,body.hiper .card:hover{transform:translateY(-5px);box-shadow:0 30px 50px -26px var(--glow),inset 0 0 0 1.5px rgba(67,56,255,.45)!important}
+body.hiper .mod:hover,body.hiper .hero:hover,body.hiper .tile:hover,body.hiper .card:hover{transform:translateY(-5px);box-shadow:0 30px 50px -26px var(--glow),inset 0 0 0 1.5px var(--acc)!important}
 body.hiper .hero b{color:var(--tx)}
 body.hiper .hero small,body.hiper .mut,body.hiper small{color:var(--mut)}
 body.hiper .hero .gran{filter:drop-shadow(0 8px 10px rgba(67,56,255,.25))}
 
 /* Botones de acción: degradado + brillo */
 body.hiper .btn,body.hiper button.primario,body.hiper .btn-p,body.hiper main button.go,body.hiper main .btn-grande{
-  background:linear-gradient(135deg,#4338FF,#7A3FD1 55%,#00B7D4)!important;color:#fff!important;border:none!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#4338FF,#7A3FD1 55%,#00B7D4)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.35);border:none!important;border-radius:999px!important;
   box-shadow:0 14px 28px -12px var(--glow);font-weight:700;transition:transform .18s,box-shadow .18s,filter .18s}
 body.hiper .btn:hover,body.hiper .btn-p:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 18px 32px -12px var(--glow)}
 
 /* Opciones de ejercicio: píldoras claras y táctiles */
-body.hiper .ops button,body.hiper .opsq button{background:#fff;color:var(--tx);border:2px solid var(--bd);border-radius:1.1rem;font-weight:650;
+body.hiper .ops button,body.hiper .opsq button{background:var(--h-op);color:var(--tx);border:2px solid var(--bd);border-radius:1.1rem;font-weight:650;
   transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s,border-color .16s}
 body.hiper .ops button:hover,body.hiper .opsq button:hover{transform:translateY(-2px);border-color:var(--acc);box-shadow:0 10px 20px -12px var(--glow)}
-body.hiper .ops button.ok,body.hiper .opsq button.ok{background:#DDF8E6;border:3px solid #138a3d;color:#06310f}
-body.hiper .ops button.mal,body.hiper .opsq button.mal{background:#FFE4E4;border:3px dashed #c21f1f;color:#4a0808}
-body.hiper input,body.hiper select,body.hiper textarea{background:#fff;color:var(--tx);border:2px solid var(--bd);border-radius:1rem}
+body.hiper .ops button.ok,body.hiper .opsq button.ok{background:var(--h-ok-bg);border:3px solid var(--h-ok-bd);color:var(--h-ok-tx)}
+body.hiper .ops button.mal,body.hiper .opsq button.mal{background:var(--h-mal-bg);border:3px dashed var(--h-mal-bd);color:var(--h-mal-tx)}
+body.hiper input,body.hiper select,body.hiper textarea{background:var(--h-op);color:var(--tx);border:2px solid var(--bd);border-radius:1rem}
 body.hiper input:focus,body.hiper select:focus,body.hiper textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px rgba(67,56,255,.18)}
 
 /* Barras de progreso y efectos */
-body.hiper .barra,body.hiper .barra-rnd{background:#E1E6FB;border-radius:999px;overflow:hidden}
+body.hiper .barra,body.hiper .barra-rnd{background:var(--h-barra);border-radius:999px;overflow:hidden}
 body.hiper .barra>*,body.hiper .barra-rnd>*{background:linear-gradient(90deg,#4338FF,#00B7D4,#FF3D8B);border-radius:999px}
 
 /* Entrada suave de las pantallas */
@@ -75,6 +88,5 @@ body.hiper #vista>*:nth-child(2){animation-delay:.05s}body.hiper #vista>*:nth-ch
 .ui-aj{display:flex;gap:.4rem;flex-wrap:wrap}
 .ui-aj button{flex:1}
 .ui-aj button[aria-pressed="true"]{outline:3px solid var(--acc2);outline-offset:1px}
-body.hiper .tema-aj{display:none}
 body.quieto.hiper::before,body.quieto.hiper #vista>*{animation:none!important}
 body.hiper header .grp,body.hiper header .grp.nav{background:transparent!important;box-shadow:none!important;border:none!important}
