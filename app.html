@@ -90,7 +90,7 @@ label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
   <div class="ajustes">
   <button id="bAj" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pAj" title="Ajustes: tamaño del texto y animaciones">⚙️ Ajustes</button>
   <div id="pAj" class="pajustes" hidden>
-  <label class="perfil-aj">👤 Perfil <select id="selPerfil" title="Perfil"></select></label>
+  <label class="perfil-aj">👤 Perfil <select id="selPerfil" title="Perfil"></select><button type="button" id="bRenom" title="Cambiar mi apodo" aria-label="Cambiar mi apodo">✏️</button></label>
   <button id="bTema" title="Tema claro / oscuro" hidden>🌓</button>
   <div class="tema-aj" role="group" aria-label="Tema"><button type="button" data-tema="oscuro">🌙 Oscuro</button><button type="button" data-tema="claro">☀️ Claro</button></div>
   <div class="zoom" role="group" aria-label="Tamaño del texto">
@@ -739,13 +739,27 @@ function instalarIndice(){
     avisoMic(v);
   };
 }
+function armarMenuPC(){
+  if(window._menuPC||innerWidth<=760||document.documentElement.classList.contains('movil390')) return; window._menuPC=1;
+  const h=document.querySelector('header'), nav=h&&h.querySelector('.grp.nav'), ini=$('#bInicio'); if(!h||!nav||!ini) return;
+  const panel=document.createElement('div'); panel.id='pMenu'; panel.className='pmenu'; panel.hidden=true;
+  const cerrar=()=>{ panel.hidden=true; bm.setAttribute('aria-expanded','false'); };
+  const bm=document.createElement('button'); bm.id='bMenu'; bm.type='button'; bm.setAttribute('aria-haspopup','true'); bm.setAttribute('aria-expanded','false'); bm.innerHTML='<span class="ic" aria-hidden="true">☰</span><span class="tx">Menú</span>';
+  ini.after(bm);
+  ['bVx','bVocab','bProg','bSincro'].forEach(id=>{ const o=document.getElementById(id); if(!o) return; const b=document.createElement('button'); b.type='button'; b.className='pmi'; b.innerHTML=o.innerHTML; b.onclick=()=>{ cerrar(); o.click(); }; panel.appendChild(b); o.classList.add('oculto-pc'); });
+  const aj=h.querySelector('.grp.ajustes'); if(aj){ aj.classList.add('en-menu'); panel.appendChild(aj); }
+  h.appendChild(panel);
+  bm.onclick=e=>{ e.stopPropagation(); panel.hidden=!panel.hidden; bm.setAttribute('aria-expanded',String(!panel.hidden)); };
+  document.addEventListener('click',e=>{ if(!panel.hidden&&!panel.contains(e.target)&&e.target!==bm&&!bm.contains(e.target)) cerrar(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
+}
 function iniciar(){
   if(window.instalarVocabUI&&!window._vxInst){ window._vxInst=1; instalarVocabUI(); }
   if(window.instalarJuegos&&!window._jgInst){ window._jgInst=1; instalarJuegos(); }
   if(window.instalarSincro&&!window._sinInst){ window._sinInst=1; instalarSincro(); }
   if(window.instalarMovil&&!window._movInst){ window._movInst=1; instalarMovil(); }
   if(!window._indInst){ window._indInst=1; instalarIndice(); }
-  aplicarAjustes(); llenarPerfiles(); cabecera();
+  armarMenuPC(); aplicarAjustes(); llenarPerfiles(); cabecera();
   $('#selPerfil').onchange=e=>{ const v=e.target.value;
     if(v==='__nuevo'){ vista().innerHTML=`<div class="card"><h2>Nuevo perfil</h2><input type="text" id="nNom" placeholder="Nombre"><div class="botones"><button class="pri" id="bCrear">Crear</button><button id="bCanc">Cancelar</button></div></div>`;
       $('#bCrear').onclick=()=>{ const n=$('#nNom').value.trim(); if(!n) return; if(!DB.perfiles[n]) DB.perfiles[n]=nuevoPerfil(); DB.actual=n; guardar(); llenarPerfiles(); cabecera(); irInicio(); };
@@ -758,6 +772,9 @@ function iniciar(){
     document.addEventListener('click',e=>{ if(!pA.hidden&&!pA.contains(e.target)&&e.target!==bA) cierra(); });
     document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!pA.hidden){ cierra(); bA.focus(); } });
   })();
+  $('#bRenom').onclick=()=>{ const v=DB.actual; let n=prompt('Tu nuevo apodo:',v); if(n===null) return; n=n.trim().slice(0,24); if(!n||n===v) return;
+    if(DB.perfiles[n]){ alert('Ya existe un perfil con ese apodo.'); return; }
+    DB.perfiles[n]=DB.perfiles[v]; delete DB.perfiles[v]; DB.actual=n; guardar(); llenarPerfiles(); cabecera(); irInicio(); };
   document.querySelectorAll('[data-tema]').forEach(b=>b.onclick=()=>{ DB.aj.tema=b.dataset.tema; guardar(); aplicarAjustes(); });
   $('#bTema').onclick=()=>{ DB.aj.tema=DB.aj.tema==='oscuro'?'claro':'oscuro'; guardar(); aplicarAjustes(); };
   $('#bZmas').onclick=()=>{ DB.aj.zoom=Math.min(40,DB.aj.zoom+2); guardar(); aplicarAjustes(); };

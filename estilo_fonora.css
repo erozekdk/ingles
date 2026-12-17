@@ -432,3 +432,15 @@ body.claro .pie-legal,body.claro footer.pie-legal a{color:#2B3555}
   #vista > .heroes .hero b{font-size:1rem}
   #vista > .heroes .hero small{font-size:.78rem;line-height:1.2}
 }
+@media (min-width:761px){
+  .oculto-pc{display:none!important}
+  #bMenu{display:inline-flex;gap:.4rem;align-items:center}
+  header{position:relative}
+  .pmenu{position:absolute;right:1rem;top:calc(100% + .3rem);z-index:70;width:min(22rem,92vw);background:var(--panel);border:1.5px solid var(--bd);border-radius:1rem;padding:.7rem;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:.45rem;max-height:80vh;overflow:auto;text-shadow:none}
+  .pmenu[hidden]{display:none!important}
+  .pmenu .pmi{display:flex;gap:.6rem;align-items:center;justify-content:flex-start;font-size:1.05rem;padding:.6rem .8rem;width:100%;text-align:left}
+  .pmenu .grp.ajustes{display:block!important;border-top:1px solid var(--bd);padding-top:.6rem;margin-top:.2rem}
+  .pmenu .ajustes>#bAj{display:none!important}
+  .pmenu .pajustes,.pmenu .pajustes[hidden]{display:block!important;position:static!important;background:transparent;border:none;box-shadow:none;padding:0;width:100%}
+}
+#bRenom{min-width:2.6rem;padding:.3rem .5rem}
