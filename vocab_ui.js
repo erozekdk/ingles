@@ -34,7 +34,7 @@ function vxAlternativas(txt, lengua){
   return String(txt).split(/\s*[\/;,]\s*/).map(x => vxNorm(x, lengua)).filter(Boolean);
 }
 function vxComprobar(resp, e, haciaEn){
-  const objetivo = haciaEn ? e.en : e.es, lengua = haciaEn ? 'en' : 'es';
+  const objetivo = haciaEn ? e.en : e.es, lengua = haciaEn ? VX_LEARN : (VX_LEARN === 'en' ? 'es' : 'en');
   const alts = vxAlternativas(objetivo, lengua).concat([vxNorm(objetivo, lengua)]);
   const r = vxNorm(resp, lengua);
   if (!r) return {ok:false};
@@ -43,7 +43,8 @@ function vxComprobar(resp, e, haciaEn){
   return {ok:false};
 }
 function vxAudio(e, cual){
-  const a = e.audios.find(x => x.id.endsWith('_' + cual)); if (!a) return Promise.resolve();
+  const suf = (e.rol && e.rol[cual]) || cual;
+  const a = e.audios.find(x => x.id.endsWith('_' + suf)); if (!a) return Promise.resolve();
   return reproducir(a.id, a.text, a.v);
 }
 function vxBotonAudio(e, cual, etiqueta){ return `<button class="audio-btn" data-aud="${esc(e.id)}|${cual}" title="Escuchar">🔊 ${etiqueta||''}</button>`; }
@@ -116,7 +117,7 @@ function verVocabulario0(){
   pararAudio(); run = null; vxSes = null;
   const cfg = vxCfg();
   const tabs = `<div class="tabs">
-     <button data-tab="BAS" class="${cfg.tab==='BAS'?'act':''}">🧱 Lo básico</button>
+     ${VXB.length?`<button data-tab="BAS" class="${cfg.tab==='BAS'?'act':''}">🧱 Lo básico</button>`:''}
      ${VX_NIVELES.map(n => { const k = vxDelNivel(n).length; return `<button data-tab="${n}" class="${cfg.tab===n?'act':''}" ${k?'':'disabled title="Próximamente"'}>${n}${k?` <small>(${k})</small>`:' · pronto'}</button>`; }).join('')}
    </div>`;
   let h = `<div class="card"><h2>📚 Vocabulario ${ayudaI('Cómo funciona','Elige nivel y qué palabras practicar. Lo que falles vuelve a salir.')}</h2>
@@ -429,11 +430,11 @@ function instalarVocabUI(){
     const heroes = document.createElement('div'); heroes.className = 'heroes';
     heroes.innerHTML = `
       <div class="hero" id="hVx"><div class="gran">📚</div><b>Vocabulario por niveles</b><small>${VX.filter(e=>e.nivel!=='BAS').length} palabras · ${domin} dominadas · ${pend} para hoy</small></div>
-      <div class="hero" id="hBas"><div class="gran">🧱</div><b>Lo básico</b><small>Abecedario, números, fechas, horas, dinero…</small></div>
+      ${VXB.length?`<div class="hero" id="hBas"><div class="gran">🧱</div><b>Lo básico</b><small>Abecedario, números, fechas, horas, dinero…</small></div>`:''}
       <div class="hero" id="hRep"><div class="gran">🔁</div><b>Repaso de tarjetas</b><small>${tarjetasPendientes().length} pendientes de los módulos</small></div>`;
     primera.parentNode.insertBefore(heroes, primera.nextSibling);
     $('#hVx').onclick = () => { const c = vxCfg(); if (c.tab === 'BAS') c.tab = 'A1'; guardar(); verVocabulario(); };
-    $('#hBas').onclick = () => { vxCfg().tab = 'BAS'; guardar(); verVocabulario(); };
+    if($('#hBas')) $('#hBas').onclick = () => { vxCfg().tab = 'BAS'; guardar(); verVocabulario(); };
     $('#hRep').onclick = verRepaso;
     // iconos y color de nivel en los módulos
     document.querySelectorAll('[data-mod]').forEach(d => {

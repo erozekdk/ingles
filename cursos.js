@@ -6,7 +6,7 @@ window.CURSOS=[
 ];
 /* Lista de comprobación del curso de español: un módulo por cada módulo del curso de inglés. ok:true cuando exista. */
 window.CHECK_ES=[
-  {n:'Vocabulario por niveles A1–C2',d:'Las mismas 8.592 palabras, al revés',ok:false},
+  {n:'Vocabulario por niveles A1–C2',d:'Las mismas 8.592 palabras, al revés',ok:true,go:'vx'},
   {n:'Lo básico',d:'Alfabeto con ñ, números, fechas, horas, dinero',ok:false},
   {n:'Gramática A1–C2',d:'Lecciones y ejercicios de gramática española',ok:false},
   {n:'Sonidos y pronunciación',d:'Vocales, ñ, rr, j, z/c, b/v, h muda, acentos',ok:false},
@@ -32,26 +32,25 @@ window.instalarCursos=function(){
     v.innerHTML='<span id="bIndice" hidden></span><div class="card curso-pend"><h2>'+c.flag+' '+eh(c.nombre)+'</h2>'
       +'<p><b>Curso en construcción.</b> Se abre módulo a módulo; aquí ves qué hay y qué falta.</p>'
       +'<p class="cp-n">'+n+' de '+CHECK_ES.length+' módulos listos</p>'
-      +'<ul class="cp-lista">'+CHECK_ES.map(function(x){return '<li class="'+(x.ok?'ok':'')+'"><span class="cp-i" aria-hidden="true">'+(x.ok?'✅':'🔜')+'</span><span><b>'+eh(x.n)+'</b><small>'+eh(x.d)+(x.ok?'':' · Próximamente')+'</small></span></li>';}).join('')+'</ul>'
+      +'<ul class="cp-lista">'+CHECK_ES.map(function(x){var cuerpo='<span class="cp-i" aria-hidden="true">'+(x.ok?'✅':'🔜')+'</span><span><b>'+eh(x.n)+'</b><small>'+eh(x.d)+(x.ok?'':' · Próximamente')+'</small></span>'; return '<li class="'+(x.ok?'ok':'')+'">'+(x.go?'<button type="button" class="cp-go" data-go="'+x.go+'">'+cuerpo+'</button>':cuerpo)+'</li>';}).join('')+'</ul>'
       +'<div class="botones"><button type="button" class="pri" id="bVolverEn">🇬🇧 Volver al curso de Inglés</button></div></div>';
     document.querySelector('#bVolverEn').onclick=function(){ window.cambiarCurso('en'); };
+    document.querySelectorAll('.cp-go').forEach(function(b){ b.onclick=function(){ if(b.dataset.go==='vx'&&window.verVocabulario) verVocabulario(); }; });
   };
   window.cambiarCurso=function(id){
     if(!CURSOS.some(function(c){return c.id===id;})) return;
-    DB.curso=id; guardar(); pintaCurso(); if(window.cabecera)cabecera();
-    if(window.salirNiveles) salirNiveles(0);
-    irInicio();
+    DB.curso=id; var k=CURSOS.find(function(x){return x.id===id;}); if(!DB.aj.langManual) DB.aj.lang=(k&&k.gloss)||'es'; guardar(); location.reload();
   };
   var panel=null;
   function cierra(){ if(panel){panel.remove(); panel=null;} var b=document.querySelector('#bCurso'); if(b)b.setAttribute('aria-expanded','false'); }
   function pintaCurso(){
     var c=cursoAct(), el=document.querySelector('header .fcurso'); if(!el) return;
-    el.outerHTML='<button type="button" id="bCurso" class="fcurso" aria-haspopup="true" aria-expanded="false" title="Cambiar de curso">'+c.flag+' '+eh(c.corto)+' ▾</button>';
+    el.outerHTML='<button type="button" translate="no" id="bCurso" class="fcurso" aria-haspopup="true" aria-expanded="false" title="Cambiar de curso">'+c.flag+' '+eh(c.corto)+' ▾</button>';
     var b=document.querySelector('#bCurso');
     b.onclick=function(e){
       e.stopPropagation();
       if(panel){cierra();return;}
-      panel=document.createElement('div'); panel.className='pcurso'; panel.setAttribute('role','menu');
+      panel=document.createElement('div'); panel.className='pcurso'; panel.setAttribute('translate','no'); panel.setAttribute('role','menu');
       panel.innerHTML=CURSOS.map(function(k){return '<button type="button" role="menuitem" data-c="'+k.id+'"'+(k.id===c.id?' aria-current="true"':'')+'><span class="pc-f">'+k.flag+'</span><span><b>'+eh(k.nombre)+'</b><small>'+(k.listo?'Curso completo':'En construcción')+'</small></span>'+(k.id===c.id?'<span class="pc-v" aria-hidden="true">✓</span>':'')+'</button>';}).join('');
       document.body.appendChild(panel);
       var r=b.getBoundingClientRect(); panel.style.top=(r.bottom+6)+'px'; panel.style.left=Math.max(8,Math.min(r.left,innerWidth-panel.offsetWidth-8))+'px';

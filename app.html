@@ -760,6 +760,7 @@ function armarMenuPC(){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') cerrar(); });
 }
 function iniciar(){
+  if(window.cursoAct&&cursoAct().learn==='es'&&window.vxInvertir) vxInvertir();
   if(window.instalarVocabUI&&!window._vxInst){ window._vxInst=1; instalarVocabUI(); }
   if(window.instalarJuegos&&!window._jgInst){ window._jgInst=1; instalarJuegos(); }
   if(window.instalarSincro&&!window._sinInst){ window._sinInst=1; instalarSincro(); }
@@ -783,7 +784,7 @@ function iniciar(){
   $('#bRenom').onclick=()=>{ const v=DB.actual; let n=prompt('Tu nuevo apodo:',v); if(n===null) return; n=n.trim().slice(0,24); if(!n||n===v) return;
     if(DB.perfiles[n]){ alert('Ya existe un perfil con ese apodo.'); return; }
     DB.perfiles[n]=DB.perfiles[v]; delete DB.perfiles[v]; DB.actual=n; guardar(); llenarPerfiles(); cabecera(); irInicio(); };
-  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ if(window.cambiarIdiomaUI) cambiarIdiomaUI(b.dataset.lang); });
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ if(window.cambiarIdiomaUI) { DB.aj.langManual=1; cambiarIdiomaUI(b.dataset.lang); }; });
   document.querySelectorAll('[data-ui]').forEach(b=>b.onclick=()=>{ DB.aj.ui=b.dataset.ui; guardar(); aplicarAjustes(); });
   document.querySelectorAll('[data-tema]').forEach(b=>b.onclick=()=>{ DB.aj.tema=b.dataset.tema; guardar(); aplicarAjustes(); });
   $('#bTema').onclick=()=>{ DB.aj.tema=DB.aj.tema==='oscuro'?'claro':'oscuro'; guardar(); aplicarAjustes(); };

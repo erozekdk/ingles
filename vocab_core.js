@@ -33,6 +33,7 @@ function vxAlta(pre, nivel, e, i){
   ];
   if (e.audEs !== '-') e.audios.push({id: id + '_es', v: e.vEs, text: e.audEs || vxTextoAudio(e.es)});
   if (e.exEn) e.audios.push({id: id + '_ej', v: e.vEn, text: e.exEn});
+  if (e.exEs) e.audios.push({id: id + '_ejes', v: e.vEs, text: e.exEs});
   return e;
 }
 function VOCAB(nivel, lista){
@@ -54,4 +55,19 @@ function BASICO(secciones){
     VXB.push(sec);
     for (var j = 0; j < sec.items.length; j++) if (!sec.soloLectura) VX.push(sec.items[j]);
   }
+}
+
+/* Curso con otra lengua a aprender: se invierten los pares (la lengua que se aprende pasa a ocupar el sitio de «en»).
+   Así todos los módulos funcionan igual sin cambios. e.rol dice qué audio corresponde a cada papel. */
+var VX_LEARN = 'en';
+function vxInvertir(){
+  VX_LEARN = 'es';
+  VX = VX.filter(function(e){ return e.nivel !== 'BAS'; });
+  VXB.length = 0;
+  VX.forEach(function(e){
+    var t = e.en; e.en = e.es; e.es = t;
+    t = e.exEn; e.exEn = e.exEs; e.exEs = t;
+    e.extra = '';
+    e.rol = {en:'es', es:'en', ej:'ejes'};
+  });
 }
