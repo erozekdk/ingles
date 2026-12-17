@@ -10,6 +10,8 @@ var NIVELES = ['A1','A2','B1','B2','C1','C2'];
 var EXCL = {gramatica:1, expresiones:1, ideas:1};
 var CONCRETOS = {personas:1, cuerpo:1, casa:1, objetos:1, comida:1, ropa:1, compras:1, ciudad:1, transporte:1, trabajo:1, ocio:1, naturaleza:1, tiempo:1};
 var G = null;   // partida en curso
+function ESC(){ return typeof ES_CURSO === 'function' && ES_CURSO(); }
+function VZ(){ return ESC() ? 'esF' : 'gbF'; }
 
 function JG(){ var p = P(); p.jg = p.jg || {}; p.jg.cfg = p.jg.cfg || {}; p.jg.rec = p.jg.rec || {}; p.jg.n = p.jg.n || 0; return p.jg; }
 function az(a){ return a[Math.floor(Math.random()*a.length)]; }
@@ -156,8 +158,8 @@ JUEGOS.cajas = {
       prompt:'<div class="jg-pal">' + esc(it) + (hueco ? '' : ' <button id="jgOir" class="jg-s" aria-label="Escuchar">🔊</button>') + '</div>',
       tiles:T.cubos.map(function(c){ return {txt:c}; }), k:k,
       fallos:function(){ return []; }, fallosTxt:function(){ return [frase]; }, marcaK:'Caja correcta',
-      oir:function(){ pararAudio(); hablarNavegador(hueco ? it.replace('___', '') : it, 'gbF', DB.aj.vel || 1); },
-      alResponder:function(){ pararAudio(); hablarNavegador(frase.replace(/\s*→.*$/, ''), 'gbF', DB.aj.vel || 1); },
+      oir:function(){ pararAudio(); hablarNavegador(hueco ? it.replace('___', '') : it, VZ(), DB.aj.vel || 1); },
+      alResponder:function(){ pararAudio(); hablarNavegador(frase.replace(/\s*→.*$/, ''), VZ(), DB.aj.vel || 1); },
       fb:function(ok){ return '<b>' + (ok ? '✔ ¡Bien!' : '✖ No.') + '</b> Se dice: <b>' + esc(frase) + '</b>'; }
     };
   }
@@ -235,8 +237,9 @@ function grupos(l){ var c = {}; l.forEach(function(e){ c[e.cat] = (c[e.cat] || 0
 /* ---- Hueco al vuelo ---- */
 function huecoDe(e){
   if (!e.exEn) return null;
-  var w = e.en.replace(/^to /i, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (!w) return null;
-  var m = new RegExp('(^|[^A-Za-z])(' + reEsc(w) + ')(?=[^A-Za-z]|$)', 'i').exec(e.exEn); if (!m) return null;
+  var L = ESC() ? 'A-Za-zÁÉÍÓÚÜÑáéíóúüñ' : 'A-Za-z';
+  var w = ESC() ? e.en.split(/[,;\/]/)[0].replace(/^(el|la|los|las|un|una)\s+/i, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim() : e.en.replace(/^to /i, '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+/g, ' ').trim(); if (!w) return null;
+  var m = new RegExp('(^|[^' + L + '])(' + reEsc(w) + ')(?=[^' + L + ']|$)', 'i').exec(e.exEn); if (!m) return null;
   var ini = m.index + m[1].length;
   return {w:w, hallada:m[2], ant:e.exEn.slice(0, ini), pos:e.exEn.slice(ini + m[2].length)};
 }
@@ -304,7 +307,7 @@ JUEGOS.cirujano = {
   ronda:function(G){
     var libres = G.pool.filter(function(x){ return !G.usadas[x.mal]; }); if (!libres.length) libres = G.pool; if (!libres.length) return null;
     var x = az(libres); G.usadas[x.mal] = 1;
-    var oir = function(){ pararAudio(); hablarNavegador(x.full, 'gbF', DB.aj.vel || 1); };
+    var oir = function(){ pararAudio(); hablarNavegador(x.full, VZ(), DB.aj.vel || 1); };
     return {
       titulo:'🕵️ Caza la trampa', inline:true,
       prompt:'<p class="leyenda">Esta frase tiene un error de gramática. Toca la palabra culpable.</p>',
@@ -428,8 +431,8 @@ var PARES = [
 function dosPares(a, b){
   if (!G) return; clearTimeout(G.pT); pararAudio();
   var v = (DB.aj.vel || 1) * 0.85;
-  hablarNavegador(a, 'gbF', v);
-  G.pT = setTimeout(function(){ if (G && !G.fin){ pararAudio(); hablarNavegador(b, 'gbF', v); } }, 1600);
+  hablarNavegador(a, VZ(), v);
+  G.pT = setTimeout(function(){ if (G && !G.fin){ pararAudio(); hablarNavegador(b, VZ(), v); } }, 1600);
 }
 JUEGOS.pares = {
   ico:'🎯', nombre:'Oído de francotirador', corto:'Oyes una palabra y eliges cuál de las dos, casi iguales, era: ship / sheep.',
@@ -440,7 +443,7 @@ JUEGOS.pares = {
     var libres = G.pool.filter(function(p){ return !G.usadas[p[1]]; }); if (!libres.length) libres = G.pool;
     var p = az(libres); G.usadas[p[1]] = 1;
     var w = [{en:p[1], es:p[2]}, {en:p[3], es:p[4]}], ops = shuffle(w.slice()), tg = w[Math.random() < 0.5 ? 0 : 1], otro = tg === w[0] ? w[1] : w[0];
-    var oir = function(){ pararAudio(); hablarNavegador(tg.en, 'gbF', DB.aj.vel || 1); };
+    var oir = function(){ pararAudio(); hablarNavegador(tg.en, VZ(), DB.aj.vel || 1); };
     return {
       titulo:'🎯 ¿Cuál has oído?',
       prompt:'<div class="botones" style="margin:.2rem 0"><button id="jgOir" class="pri">🔊 Escuchar otra vez</button></div>',
@@ -450,8 +453,8 @@ JUEGOS.pares = {
       alResponder:function(){ dosPares(tg.en, otro.en); },
       alFb:function(){
         var a = $('#jgPa'), b = $('#jgPb'), c = $('#jgPc');
-        if (a) a.onclick = function(){ clearTimeout(G && G.pT); pararAudio(); hablarNavegador(tg.en, 'gbF', (DB.aj.vel || 1) * 0.85); };
-        if (b) b.onclick = function(){ clearTimeout(G && G.pT); pararAudio(); hablarNavegador(otro.en, 'gbF', (DB.aj.vel || 1) * 0.85); };
+        if (a) a.onclick = function(){ clearTimeout(G && G.pT); pararAudio(); hablarNavegador(tg.en, VZ(), (DB.aj.vel || 1) * 0.85); };
+        if (b) b.onclick = function(){ clearTimeout(G && G.pT); pararAudio(); hablarNavegador(otro.en, VZ(), (DB.aj.vel || 1) * 0.85); };
         if (c) c.onclick = function(){ dosPares(tg.en, otro.en); };
       },
       fb:function(ok){ return '<b>' + (ok ? '✔ ¡Bien oído!' : '✖ No era esa.') + '</b> Sonaba: <b>' + esc(tg.en) + '</b> (' + esc(tg.es) + '). La otra: <b>' + esc(otro.en) + '</b> (' + esc(otro.es) + ').' +
@@ -480,7 +483,7 @@ function verJuegos(){
     '<p><b style="font-size:1.6rem">' + cur.length + '</b> curados · ' + pend.length + ' por curar</p>' +
     (cur.length ? '<ul class="jg-lista">' + lista + '</ul>' : '<p class="leyenda">Aún no hay ninguno. Cuando falles una palabra y la aciertes 3 veces seguidas en tu repaso, aparecerá aquí.</p>') + '</div>' +
     '<div class="card"><h2>Elige un juego</h2><div class="modgrid">' +
-    ORDEN.map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + d.corto + (m ? ' · mejor marca: ' + m + (d.unidad || '') : '') + '</small></div>'; }).join('') +
+    ORDEN.filter(function(id){ return !(ESC() && (id === 'cirujano' || id === 'cajas' || id === 'pares')); }).map(function(id){ var d = JUEGOS[id], m = mejorDe(id); return '<div class="mod" data-jg="' + id + '" tabindex="0" role="button"><b>' + d.ico + ' ' + d.nombre + '</b><small>' + d.corto + (m ? ' · mejor marca: ' + m + (d.unidad || '') : '') + '</small></div>'; }).join('') +
     '</div></div>';
   $('#jgAtras').onclick = irInicio;
   document.querySelectorAll('[data-jg]').forEach(function(d){ var id = d.dataset.jg; d.onclick = function(){ menuJuego(id); }; d.onkeydown = function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); menuJuego(id); } }; });
@@ -625,7 +628,7 @@ function fin(){
     (hayFallos ? '<h3>' + (G.fallosTxt.length && !G.fallos.length ? 'Frases correctas para repasar' : 'Para repasar (ya están en tu repaso)') + '</h3><ul class="jg-lista">' + falla + '</ul>' : '<p>🌟 Sin fallos esta vez.</p>') +
     '<div class="botones"><button class="pri" id="jgOtra">Jugar otra vez ▶</button><button id="jgCamb">Cambiar ajustes</button><button id="jgJ">◀ Juegos</button></div></div>';
   var id = G.id, niv = G.nivel, modo = G.modo, ftx = G.fallosTxt.slice();
-  document.querySelectorAll('[data-ft]').forEach(function(b){ b.onclick = function(){ pararAudio(); hablarNavegador(ftx[+b.dataset.ft], 'gbF', DB.aj.vel || 1); }; });
+  document.querySelectorAll('[data-ft]').forEach(function(b){ b.onclick = function(){ pararAudio(); hablarNavegador(ftx[+b.dataset.ft], VZ(), DB.aj.vel || 1); }; });
   document.querySelectorAll('[data-f]').forEach(function(b){ b.onclick = function(){ var e = VX.find(function(x){ return x.id === b.dataset.f; }); if (e) sonar(e); }; });
   $('#jgOtra').onclick = function(){ empezar(id, niv, modo); };
   $('#jgCamb').onclick = function(){ menuJuego(id); }; $('#jgJ').onclick = verJuegos;
@@ -645,7 +648,6 @@ window.instalarJuegos = function(){
   irInicio = function(){
     parar(); G = null;
     original();
-    if (typeof ES_CURSO === 'function' && ES_CURSO()) return;
     var h = document.querySelector('#vista > .heroes'); if (!h || document.getElementById('hJg')) return;
     var d = document.createElement('div'); d.className = 'hero'; d.id = 'hJg'; d.tabIndex = 0; d.setAttribute('role', 'button');
     d.innerHTML = '<div class="gran">🎮</div><b>Juegos</b><small>Juegos opcionales de aprendizaje · ' + curados().length + ' errores curados</small>';
