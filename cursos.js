@@ -1,0 +1,64 @@
+/* Cursos de Fonora. Cada curso = idioma que se aprende + idioma de las explicaciones.
+   (La interfaz tendrá su propio idioma aparte: ajuste `ui`.) */
+window.CURSOS=[
+  {id:'en',flag:'🇬🇧',nombre:'Inglés EOI',corto:'Inglés EOI',learn:'en',gloss:'es',listo:true},
+  {id:'es',flag:'🇪🇸',nombre:'Español para extranjeros',corto:'Español',learn:'es',gloss:'en',listo:false}
+];
+/* Lista de comprobación del curso de español: un módulo por cada módulo del curso de inglés. ok:true cuando exista. */
+window.CHECK_ES=[
+  {n:'Vocabulario por niveles A1–C2',d:'Las mismas 8.592 palabras, al revés',ok:false},
+  {n:'Lo básico',d:'Alfabeto con ñ, números, fechas, horas, dinero',ok:false},
+  {n:'Gramática A1–C2',d:'Lecciones y ejercicios de gramática española',ok:false},
+  {n:'Sonidos y pronunciación',d:'Vocales, ñ, rr, j, z/c, b/v, h muda, acentos',ok:false},
+  {n:'Escalera de frases y Reconstruir',d:'Con las frases de ejemplo',ok:false},
+  {n:'Escucha',d:'Audios en español por nivel',ok:false},
+  {n:'Lectura',d:'Textos en español por nivel',ok:false},
+  {n:'Expresión escrita y oral',d:'Producción por nivel',ok:false},
+  {n:'Prueba de nivel',d:'Te dice por dónde empezar',ok:false},
+  {n:'Simulacros A1–C2',d:'Examen completo con nota y nivel',ok:false},
+  {n:'Juegos de aprendizaje',d:'Los 8 juegos y errores curados',ok:false},
+  {n:'Repaso de tarjetas',d:'Repetición espaciada del curso',ok:false},
+  {n:'Noticias por nivel',d:'Noticias en español adaptadas',ok:false}
+];
+window.cursoAct=function(){ var id=(typeof DB!=='undefined'&&DB.curso)||'en'; return CURSOS.find(function(c){return c.id===id;})||CURSOS[0]; };
+window.instalarCursos=function(){
+  var eh=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var prev=window.irInicio;
+  window.irInicio=function(){
+    var c=cursoAct();
+    if(c.listo) return prev();
+    var n=CHECK_ES.filter(function(x){return x.ok;}).length;
+    var v=document.querySelector('#vista'); window.scrollTo(0,0);
+    v.innerHTML='<span id="bIndice" hidden></span><div class="card curso-pend"><h2>'+c.flag+' '+eh(c.nombre)+'</h2>'
+      +'<p><b>Curso en construcción.</b> Se abre módulo a módulo; aquí ves qué hay y qué falta.</p>'
+      +'<p class="cp-n">'+n+' de '+CHECK_ES.length+' módulos listos</p>'
+      +'<ul class="cp-lista">'+CHECK_ES.map(function(x){return '<li class="'+(x.ok?'ok':'')+'"><span class="cp-i" aria-hidden="true">'+(x.ok?'✅':'🔜')+'</span><span><b>'+eh(x.n)+'</b><small>'+eh(x.d)+(x.ok?'':' · Próximamente')+'</small></span></li>';}).join('')+'</ul>'
+      +'<div class="botones"><button type="button" class="pri" id="bVolverEn">🇬🇧 Volver al curso de Inglés</button></div></div>';
+    document.querySelector('#bVolverEn').onclick=function(){ window.cambiarCurso('en'); };
+  };
+  window.cambiarCurso=function(id){
+    if(!CURSOS.some(function(c){return c.id===id;})) return;
+    DB.curso=id; guardar(); pintaCurso(); if(window.cabecera)cabecera();
+    if(window.salirNiveles) salirNiveles(0);
+    irInicio();
+  };
+  var panel=null;
+  function cierra(){ if(panel){panel.remove(); panel=null;} var b=document.querySelector('#bCurso'); if(b)b.setAttribute('aria-expanded','false'); }
+  function pintaCurso(){
+    var c=cursoAct(), el=document.querySelector('header .fcurso'); if(!el) return;
+    el.outerHTML='<button type="button" id="bCurso" class="fcurso" aria-haspopup="true" aria-expanded="false" title="Cambiar de curso">'+c.flag+' '+eh(c.corto)+' ▾</button>';
+    var b=document.querySelector('#bCurso');
+    b.onclick=function(e){
+      e.stopPropagation();
+      if(panel){cierra();return;}
+      panel=document.createElement('div'); panel.className='pcurso'; panel.setAttribute('role','menu');
+      panel.innerHTML=CURSOS.map(function(k){return '<button type="button" role="menuitem" data-c="'+k.id+'"'+(k.id===c.id?' aria-current="true"':'')+'><span class="pc-f">'+k.flag+'</span><span><b>'+eh(k.nombre)+'</b><small>'+(k.listo?'Curso completo':'En construcción')+'</small></span>'+(k.id===c.id?'<span class="pc-v" aria-hidden="true">✓</span>':'')+'</button>';}).join('');
+      document.body.appendChild(panel);
+      var r=b.getBoundingClientRect(); panel.style.top=(r.bottom+6)+'px'; panel.style.left=Math.max(8,Math.min(r.left,innerWidth-panel.offsetWidth-8))+'px';
+      b.setAttribute('aria-expanded','true');
+      panel.querySelectorAll('button').forEach(function(x){ x.onclick=function(ev){ev.stopPropagation(); var id=x.dataset.c; cierra(); if(id!==cursoAct().id) cambiarCurso(id);}; });
+    };
+  }
+  document.addEventListener('click',cierra); document.addEventListener('keydown',function(e){if(e.key==='Escape')cierra();});
+  pintaCurso();
+};

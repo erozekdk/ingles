@@ -118,6 +118,7 @@ function MODULO(m){ MODULOS.push(m); }
 const VOCES={gbF:'Sonia (británica)',gbM:'Ryan (británico)',gbF2:'Libby (británica)',gbM2:'Thomas (británico)',usF:'Jenny (americana)',usM:'Guy (americano)',ieF:'Emily (irlandesa)',ieM:'Connor (irlandés)',auF:'Natasha (australiana)',auM:'William (australiano)',esF:'Elvira (española)',esM:'Álvaro (español)'};
 const DESTREZAS={gramatica:'Gramática y uso',vocab:'Vocabulario',lectura:'Comprensión lectora',escucha:'Comprensión oral',escritura:'Producción escrita',oral:'Producción oral',mediacion:'Mediación',prueba:'Prueba de nivel',muestra:'Muestra de formatos',examen:'Simulacro de examen EOI'};
 </script>
+<script src="cursos.js"></script>
 <script src="efectos.js" defer></script>
 <script src="voz.js" defer></script>
 <script src="fondo.js" defer></script>
@@ -133,7 +134,7 @@ function nuevoPerfil(){ return {creado:Date.now(),prueba:null,stats:{tot:{ok:0,n
 function cargar(){ try{ const s=JSON.parse(localStorage.getItem(LS)); if(s&&s.perfiles) return s; }catch(e){} return {perfiles:{'Antonio':nuevoPerfil()},actual:'Antonio',aj:{tema:'oscuro',zoom:19,vel:1}}; }
 let DB=cargar();
 function guardar(){ try{ localStorage.setItem(LS,JSON.stringify(DB)); }catch(e){} }
-const P=()=>DB.perfiles[DB.actual];
+const P=()=>{ const p=DB.perfiles[DB.actual], c=DB.curso||'en'; if(c==='en') return p; p.cursos=p.cursos||{}; return p.cursos[c]||(p.cursos[c]=nuevoPerfil()); };
 function hoy(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 const pct=o=>o&&o.n?Math.round(100*o.ok/o.n):0;
 function registrar(ok,des){
@@ -761,6 +762,7 @@ function iniciar(){
   if(window.instalarSincro&&!window._sinInst){ window._sinInst=1; instalarSincro(); }
   if(window.instalarMovil&&!window._movInst){ window._movInst=1; instalarMovil(); }
   if(!window._indInst){ window._indInst=1; instalarIndice(); }
+  if(window.instalarCursos&&!window._curInst){ window._curInst=1; instalarCursos(); }
   armarMenuPC(); aplicarAjustes(); llenarPerfiles(); cabecera();
   $('#selPerfil').onchange=e=>{ const v=e.target.value;
     if(v==='__nuevo'){ vista().innerHTML=`<div class="card"><h2>Nuevo perfil</h2><input type="text" id="nNom" placeholder="Nombre"><div class="botones"><button class="pri" id="bCrear">Crear</button><button id="bCanc">Cancelar</button></div></div>`;

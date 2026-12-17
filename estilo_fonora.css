@@ -447,3 +447,16 @@ body.claro .pie-legal,body.claro footer.pie-legal a{color:#2B3555}
 
 @media (min-width:761px){ #bMenu{margin-left:auto} }
 @media (min-width:761px){ header #efic{margin-left:.6rem!important} header #bMenu{margin-left:auto!important} }
+
+/* Selector de curso y curso en construcción */
+button.fcurso{cursor:pointer;font:inherit;font-size:.8rem;font-weight:700;color:var(--tx);white-space:nowrap}
+button.fcurso:hover{border-color:var(--acc2)}
+.pcurso{position:fixed;z-index:90;min-width:15rem;background:var(--panel2);border:1.5px solid var(--bd);border-radius:1rem;padding:.4rem;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:.2rem}
+.pcurso button{display:flex;gap:.6rem;align-items:center;text-align:left;width:100%;padding:.55rem .7rem;border-radius:.7rem;background:transparent;border:1px solid transparent;color:var(--tx)}
+.pcurso button:hover,.pcurso button[aria-current]{background:var(--chip);border-color:var(--bd)}
+.pcurso .pc-f{font-size:1.5rem}.pcurso small{display:block;color:var(--mut);font-size:.8rem}.pcurso .pc-v{margin-left:auto;font-weight:800;color:var(--acc2)}
+.curso-pend .cp-n{font-weight:700;color:var(--mut)}
+.cp-lista{list-style:none;margin:.6rem 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:.5rem}
+.cp-lista li{display:flex;gap:.7rem;align-items:flex-start;background:var(--chip);border:1px solid var(--bd);border-radius:.9rem;padding:.6rem .8rem}
+.cp-lista li.ok{border-color:var(--acc2)}
+.cp-lista .cp-i{font-size:1.3rem}.cp-lista small{display:block;color:var(--mut)}
