@@ -28,6 +28,7 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
     return m[1]+t+m[3];
   }
   window.tr=tr;
+  window.trNS=function(x){ var o=swap; swap=false; try{ return tr(x); }finally{ swap=o; } };
   var NOSKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CODE:1,NOSCRIPT:1};
   var ATTR=['title','aria-label','placeholder','alt'];
   var INLINE={B:1,I:1,EM:1,STRONG:1,SPAN:1,SMALL:1,BR:1,U:1,MARK:1,A:1};
@@ -51,6 +52,7 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
     D=(lang!=='es'&&I18N[lang])||null;
     if(!D&&!swap) return;
     nombre=(typeof DB!=='undefined'&&DB.actual)||'';
+    if(window.repintaCursos) repintaCursos();
     ['alert','confirm','prompt'].forEach(function(f){ var o=window[f]; window[f]=function(m,d){ return o.call(window,tr(String(m)),d); }; });
     mo=new MutationObserver(function(recs){
       mo.disconnect();

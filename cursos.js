@@ -22,6 +22,7 @@ window.CHECK_ES=[
 ];
 window.cursoAct=function(){ var id=(typeof DB!=='undefined'&&DB.curso)||'en'; return CURSOS.find(function(c){return c.id===id;})||CURSOS[0]; };
 window.instalarCursos=function(){
+  var T=function(s){return window.trNS?trNS(s):s;};
   var eh=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
   var prev=window.irInicio;
   window.irInicio=function(){
@@ -45,13 +46,13 @@ window.instalarCursos=function(){
   function cierra(){ if(panel){panel.remove(); panel=null;} var b=document.querySelector('#bCurso'); if(b)b.setAttribute('aria-expanded','false'); }
   function pintaCurso(){
     var c=cursoAct(), el=document.querySelector('header .fcurso'); if(!el) return;
-    el.outerHTML='<button type="button" translate="no" id="bCurso" class="fcurso" aria-haspopup="true" aria-expanded="false" title="'+(window.tr?tr('Cambiar de curso'):'Cambiar de curso')+'">'+c.flag+' '+eh(c.corto)+' ▾</button>';
+    el.outerHTML='<button type="button" translate="no" id="bCurso" class="fcurso" aria-haspopup="true" aria-expanded="false" title="'+(window.tr?tr('Cambiar de curso'):'Cambiar de curso')+'">'+c.flag+' '+eh(T(c.corto))+' ▾</button>';
     var b=document.querySelector('#bCurso');
     b.onclick=function(e){
       e.stopPropagation();
       if(panel){cierra();return;}
       panel=document.createElement('div'); panel.className='pcurso'; panel.setAttribute('translate','no'); panel.setAttribute('role','menu');
-      panel.innerHTML=CURSOS.map(function(k){return '<button type="button" role="menuitem" data-c="'+k.id+'"'+(k.id===c.id?' aria-current="true"':'')+'><span class="pc-f">'+k.flag+'</span><span><b>'+eh(k.nombre)+'</b><small>'+(k.listo?'Curso completo':'En construcción')+'</small></span>'+(k.id===c.id?'<span class="pc-v" aria-hidden="true">✓</span>':'')+'</button>';}).join('');
+      panel.innerHTML=CURSOS.map(function(k){return '<button type="button" role="menuitem" data-c="'+k.id+'"'+(k.id===c.id?' aria-current="true"':'')+'><span class="pc-f">'+k.flag+'</span><span><b>'+eh(T(k.nombre))+'</b><small>'+T(k.listo?'Curso completo':'En construcción')+'</small></span>'+(k.id===c.id?'<span class="pc-v" aria-hidden="true">✓</span>':'')+'</button>';}).join('');
       document.body.appendChild(panel);
       var r=b.getBoundingClientRect(); panel.style.top=(r.bottom+6)+'px'; panel.style.left=Math.max(8,Math.min(r.left,innerWidth-panel.offsetWidth-8))+'px';
       b.setAttribute('aria-expanded','true');
@@ -80,5 +81,6 @@ window.instalarCursos=function(){
   }
   document.addEventListener('click',cierraI); document.addEventListener('keydown',function(e){if(e.key==='Escape')cierraI();});
   document.addEventListener('click',cierra); document.addEventListener('keydown',function(e){if(e.key==='Escape')cierra();});
+  window.repintaCursos=function(){ pintaCurso(); pintaIdioma(); };
   pintaCurso(); pintaIdioma();
 };
