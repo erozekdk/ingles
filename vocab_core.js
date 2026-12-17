@@ -69,5 +69,6 @@ function vxInvertir(){
     t = e.exEn; e.exEn = e.exEs; e.exEs = t;
     e.extra = '';
     e.rol = {en:'es', es:'en', ej:'ejes'};
+    if (window.ES_GEN && ES_GEN[e.id]) e.en = ES_GEN[e.id];
   });
 }
