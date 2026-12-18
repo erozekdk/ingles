@@ -440,10 +440,20 @@ body.claro .pie-legal,body.claro footer.pie-legal a{color:#2B3555}
   .pmenu{display:grid!important;grid-template-columns:1fr 1fr;gap:.4rem;zoom:.8;max-height:88vh}
   .pmenu .pmi{font-size:.95rem;padding:.5rem .6rem;gap:.4rem}
   .pmenu .grp.ajustes{grid-column:1/-1}
-  .pmenu #bMov{display:block;width:100%}
-  .pmenu{padding-bottom:1.4rem}
-  .pmenu .pajustes{padding-bottom:.6rem!important}
-  .pmenu .pajustes,.pmenu .pajustes[hidden]{display:block!important;position:static!important;background:transparent;border:none;box-shadow:none;padding:0;width:100%}
+  .pmenu{padding:.7rem;gap:.5rem}
+  .pmenu .grp.ajustes{padding-top:.5rem;margin-top:0}
+  .pmenu .pmi-fila{grid-column:1/-1;display:flex;gap:.5rem;align-items:center}
+  .pmenu .pmi-fila .pmi{flex:1}
+  .pmenu .grp.ajustes,.pmenu .grp.ajustes .ajustes{display:block!important;width:100%;box-sizing:border-box}
+  .pmenu .pajustes,.pmenu .pajustes[hidden]{display:grid!important;grid-template-columns:1fr 1fr;gap:.5rem;padding:0!important;width:100%}
+  .pmenu .pajustes>*{margin:0;min-width:0}
+  .pmenu .perfil-aj{grid-column:1/-1;display:flex;align-items:center;gap:.5rem}
+  .pmenu .perfil-aj select{flex:1;min-width:0}
+  .pmenu #bMov{grid-column:1/-1;display:block;width:100%}
+  .pmenu .ui-aj,.pmenu .tema-aj{display:contents}
+  .pmenu .ui-aj button,.pmenu .tema-aj button{width:100%;margin:0}
+  .pmenu .zoom{grid-column:1/-1;width:100%;align-self:stretch;margin:0;box-sizing:border-box}
+  .pmenu .pajustes,.pmenu .pajustes[hidden]{position:static!important;background:transparent;border:none;box-shadow:none}
 }
 #bRenom{min-width:2.6rem;padding:.3rem .5rem}
 @media (min-width:761px){

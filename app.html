@@ -772,6 +772,10 @@ function armarMenuPC(){
   const bm=document.createElement('button'); bm.id='bMenu'; bm.type='button'; bm.setAttribute('aria-haspopup','true'); bm.setAttribute('aria-expanded','false'); bm.innerHTML='<span class="ic" aria-hidden="true">☰</span><span class="tx">Menú</span>';
   const ef=document.getElementById('efic'); if(ef) ef.before(bm); else ini.after(bm);
   ['bVx','bVocab','bProg','bSincro'].forEach(id=>{ const o=document.getElementById(id); if(!o) return; const b=document.createElement('button'); b.type='button'; b.className='pmi'; b.innerHTML=o.innerHTML; b.onclick=()=>{ cerrar(); o.click(); }; panel.appendChild(b); o.classList.add('oculto-pc'); });
+  const od=document.getElementById('bDesc'); if(od){ const L=(DB.aj&&DB.aj.lang)||'es'; const TX={es:['Sin conexión','Descarga el material para trabajar sin internet: en el avión, en el campo o en zonas sin cobertura.'],en:['Offline','Download the material to work without internet: on a plane, in the countryside or anywhere with no signal.'],fr:['Hors connexion','Télécharge le matériel pour travailler sans internet : en avion, à la campagne ou dans les zones sans réseau.']}; const t=TX[L]||TX.en;
+    const w=document.createElement('div'); w.className='pmi-fila'; const b=document.createElement('button'); b.type='button'; b.className='pmi'; b.innerHTML=od.innerHTML; b.onclick=()=>{ cerrar(); od.click(); };
+    const i=document.createElement('button'); i.type='button'; i.className='info'; i.textContent='i'; i.setAttribute('data-info-t',t[0]); i.setAttribute('data-info',t[1]); i.setAttribute('aria-label',t[0]);
+    w.appendChild(b); w.appendChild(i); panel.appendChild(w); od.classList.add('oculto-pc'); }
   const aj=h.querySelector('.grp.ajustes'); if(aj){ aj.classList.add('en-menu'); panel.appendChild(aj); }
   h.appendChild(panel);
   bm.onclick=e=>{ e.stopPropagation(); panel.hidden=!panel.hidden; bm.setAttribute('aria-expanded',String(!panel.hidden)); };
