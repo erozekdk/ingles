@@ -437,6 +437,9 @@ body.claro .pie-legal,body.claro footer.pie-legal a{color:#2B3555}
   .pmenu .pmi{display:flex;gap:.6rem;align-items:center;justify-content:flex-start;font-size:1.05rem;padding:.6rem .8rem;width:100%;text-align:left}
   .pmenu .grp.ajustes{display:block!important;border-top:1px solid var(--bd);padding-top:.6rem;margin-top:.2rem}
   .pmenu .ajustes>#bAj{display:none!important}
+  .pmenu{display:grid!important;grid-template-columns:1fr 1fr;gap:.4rem;zoom:.8;max-height:88vh}
+  .pmenu .pmi{font-size:.95rem;padding:.5rem .6rem;gap:.4rem}
+  .pmenu .grp.ajustes{grid-column:1/-1}
   .pmenu .pajustes,.pmenu .pajustes[hidden]{display:block!important;position:static!important;background:transparent;border:none;box-shadow:none;padding:0;width:100%}
 }
 #bRenom{min-width:2.6rem;padding:.3rem .5rem}
