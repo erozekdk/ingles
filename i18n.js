@@ -115,6 +115,7 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
           else if(/_ej$/.test(a.id)&&r[1]){ a.text=r[1]; a.v=voz(a.v); }
         });
       }
+      else if((L==='de'||L==='it')&&window.VX_GX&&VX_GX[L]&&VX_GX[L][e.id]){ e.es=VX_GX[L][e.id]; var xx=window.VX_EX&&VX_EX[L]&&VX_EX[L][e.id]; if(xx&&e.exEs) e.exEs=xx; }
       if(e.extra&&E.hasOwnProperty(e.extra)) e.extra=E[e.extra];
     }
     if(typeof VX!=='undefined') VX.forEach(ve);

@@ -102,7 +102,7 @@ function vxSufijo(lang, ej){ if (lang === 'de' || lang === 'it') return lang + (
 function vxAplicarTabla(learn){
   if (!VX_TABLA) return false;
   var ui = (typeof DB !== 'undefined' && DB.aj && DB.aj.lang) || 'es', gl = vxGlosaPara(learn, ui);
-  var GX = (learn === 'en' && (ui === 'de' || ui === 'it') && window.VX_GX && VX_GX[ui]) || null, glC = gl;
+  var GX = ((learn === 'en' || learn === 'fr') && (ui === 'de' || ui === 'it') && window.VX_GX && VX_GX[ui]) || null, glC = gl;
   if (GX) gl = ui;
   VX_LEARN = learn; VX_GLOSS = gl;
   var F = VX_TABLA.fila;
