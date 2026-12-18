@@ -74,12 +74,14 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);paddi
 label.chk{display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0;cursor:pointer}
 label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
 .big{font-size:1.6rem;font-weight:800}
+header:not(.listo) .grp,header:not(.listo) #bMenu,header:not(.listo) #bCurso,header:not(.listo) #bIdioma,header:not(.listo) #efic,header:not(.listo) .fcurso{visibility:hidden}
 </style>
 <link rel="stylesheet" href="estilo_pro.css">
 <link rel="stylesheet" href="estilo_fonora.css">
 <link rel="stylesheet" href="estilo_hiper.css">
 </head>
 <body class="oscuro">
+<script>setTimeout(function(){var h=document.querySelector('header');if(h)h.classList.add('listo')},9000)</script>
 <header>
  <h1 id="logo"><span class="marca fmarca"><img class="flogo" src="logo_fonora.svg" alt=""><span class="fnom">Fonora</span></span><span class="fcurso">🇬🇧 Inglés EOI</span></h1>
  <div class="grp">
@@ -792,7 +794,7 @@ function iniciar(){
   if(!window._indInst){ window._indInst=1; instalarIndice(); }
   if(window.instalarCursos&&!window._curInst){ window._curInst=1; instalarCursos(); }
   if(window.instalarI18n&&!window._i18Inst){ window._i18Inst=1; setTimeout(instalarI18n,0); }
-  armarMenuPC(); aplicarAjustes(); llenarPerfiles(); cabecera();
+  armarMenuPC(); aplicarAjustes(); llenarPerfiles(); cabecera(); setTimeout(()=>{ const hh=document.querySelector('header'); if(hh) hh.classList.add('listo'); },60);
   $('#selPerfil').onchange=e=>{ const v=e.target.value;
     if(v==='__nuevo'){ vista().innerHTML=`<div class="card"><h2>Nuevo perfil</h2><input type="text" id="nNom" placeholder="Nombre"><div class="botones"><button class="pri" id="bCrear">Crear</button><button id="bCanc">Cancelar</button></div></div>`;
       $('#bCrear').onclick=()=>{ const n=$('#nNom').value.trim(); if(!n) return; if(!DB.perfiles[n]) DB.perfiles[n]=nuevoPerfil(); DB.actual=n; guardar(); llenarPerfiles(); cabecera(); irInicio(); };
