@@ -3,7 +3,7 @@
 window.CURSOS=[
   {id:'en',flag:'🇬🇧',nombre:'Inglés EOI',corto:'Inglés EOI',learn:'en',gloss:'es',listo:true},
   {id:'es',flag:'🇪🇸',nombre:'Español para extranjeros',corto:'Español',learn:'es',gloss:'en',listo:true},
-  {id:'fr',flag:'🇫🇷',nombre:'Francés',corto:'Francés',learn:'fr',gloss:'es',listo:false}
+  {id:'fr',flag:'🇫🇷',nombre:'Francés',corto:'Francés',learn:'fr',gloss:'es',listo:true}
 ];
 /* Lista de comprobación del curso de español: un módulo por cada módulo del curso de inglés. ok:true cuando exista. */
 window.CHECK_ES=[

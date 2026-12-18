@@ -114,8 +114,8 @@ label.chk input{width:1.2rem;height:1.2rem;margin-top:.2rem}
 /* ===================== DATOS: registro de módulos ===================== */
 const MODULOS=[];
 function MODULO(m){ MODULOS.push(m); }
-window.MODS_ES=[]; function MODULO_ES(m){ MODS_ES.push(m); }
-const VOZ_APR=()=>(window.cursoAct&&cursoAct().learn==='es')?'esF':'gbF';
+window.MODS_ES=[]; function MODULO_ES(m){ MODS_ES.push(m); } window.MODS_FR=[]; function MODULO_FR(m){ MODS_FR.push(m); }
+const VOZ_APR=()=>(window.cursoAct&&cursoAct().learn==='es')?'esF':(window.cursoAct&&cursoAct().learn==='fr')?'frF':'gbF'; const FR_CURSO=()=>!!(window.cursoAct&&cursoAct().learn==='fr');
 const ES_CURSO=()=>!!(window.cursoAct&&cursoAct().learn==='es');
 /* Voces (alias → voz neuronal de Microsoft usada por generar_audios.py) */
 const VOCES={gbF:'Sonia (británica)',gbM:'Ryan (británico)',gbF2:'Libby (británica)',gbM2:'Thomas (británico)',usF:'Jenny (americana)',usM:'Guy (americano)',ieF:'Emily (irlandesa)',ieM:'Connor (irlandés)',auF:'Natasha (australiana)',auM:'William (australiano)',esF:'Elvira (española)',esM:'Álvaro (español)'};
@@ -333,11 +333,11 @@ function abrirModulo(id){
 function ejemplosOir(){
   if(!document.getElementById('oyecss')){ const st=document.createElement('style'); st.id='oyecss'; st.textContent='.oye{cursor:pointer;border-bottom:2px dotted var(--acc2,#5CE1E6);padding:0 .15em;border-radius:4px}.oye::before{content:"🔊 ";font-style:normal;font-size:.85em}.oye:hover,.oye:focus{background:rgba(92,225,230,.18);outline:none}'; document.head.appendChild(st); }
   const card=document.querySelector('#bEmp')?.closest('.card'); if(!card) return; let n=0;
-  card.querySelectorAll('i').forEach(el=>{ const t=el.textContent.trim(); if(!t||(!ES_CURSO()&&/[¿¡ñáéíóú]|\b(el|la|los|las|que|una|por|con|para|yo|tú|nunca|igual)\b/i.test(t))) return;
+  card.querySelectorAll('i').forEach(el=>{ const t=el.textContent.trim(); if(!t||(!ES_CURSO()&&!FR_CURSO()&&/[¿¡ñáéíóú]|\b(el|la|los|las|que|una|por|con|para|yo|tú|nunca|igual)\b/i.test(t))) return;
     n++; el.classList.add('oye'); el.tabIndex=0; el.setAttribute('role','button'); el.title='Toca para escucharlo';
     const dice=()=>{ pararAudio(); hablarNavegador(t.replace(/\s*[·→]\s*/g,'. ').replace(/\//g,ES_CURSO()?' o ':' or '),VOZ_APR(),DB.aj.vel||1); };
     el.onclick=dice; el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); dice(); } }; });
-  if(n){ const nota=document.createElement('div'); nota.className='leyenda'; nota.textContent=ES_CURSO()?'🔊 Toca cualquier ejemplo en español (el que lleva el altavoz) para oírlo.':'🔊 Toca cualquier ejemplo en inglés (el que lleva el altavoz) para oírlo. Escúchalos antes de empezar.'; const meta=card.querySelector('.meta'); if(meta) meta.after(nota); } }
+  if(n){ const nota=document.createElement('div'); nota.className='leyenda'; nota.textContent=FR_CURSO()?'🔊 Toca cualquier ejemplo en francés (el que lleva el altavoz) para oírlo.':ES_CURSO()?'🔊 Toca cualquier ejemplo en español (el que lleva el altavoz) para oírlo.':'🔊 Toca cualquier ejemplo en inglés (el que lleva el altavoz) para oírlo. Escúchalos antes de empezar.'; const meta=card.querySelector('.meta'); if(meta) meta.after(nota); } }
 function marco(cuerpo){
   const m=run.m;
   return `<div class="card"><div class="meta"><span><span class="niv ${m.nivel}">${m.nivel==='TEST'?'PRUEBA':m.nivel}</span> ${esc(m.titulo)}</span><span>${run.i+1} de ${m.items.length}${window.LECCIONES&&LECCIONES[m.id]?' <button id="bLec" type="button">📖 Explicación</button>':''}</span></div>${avisoVoz}${cuerpo}
@@ -409,7 +409,7 @@ const normG=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim
 RENDER.gap={
   html:(it)=>`<div class="q">${esc(it.q).replace('___','<input type="text" class="gap" id="gIn" autocomplete="off" autocapitalize="off" spellcheck="false">')}</div>${it.pista?`<div class="leyenda">Pista: ${esc(it.pista)}</div>`:''}${oirHtml(it,it.a[0])}<div id="fb"></div>`,
   bind:(it,des)=>{ const oir=oirBind(it,it.a[0]); pie(`<button class="pri" id="bComp">Comprobar</button>`); const f=()=>{
-      const nf=ES_CURSO()?(s=>normG(s).replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ')):normG; const v=nf($('#gIn').value); if(!v) return; const ok=it.a.map(nf).includes(v); registrar(ok,des); contar(ok); if(oir) oir();
+      const nf=FR_CURSO()?(s=>normG(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'')):ES_CURSO()?(s=>normG(s).replace(/ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'ñ')):normG; const v=nf($('#gIn').value); if(!v) return; const ok=it.a.map(nf).includes(v); registrar(ok,des); contar(ok); if(oir) oir();
       $('#gIn').disabled=true; marcaCampo($('#gIn'),ok);
       $('#fb').innerHTML=`<div class="fb ${ok?'bien':'malo'}"><b>${ok?'✔ ¡Correcto!':'✖ Fallaste. La respuesta era: «'+esc(it.a[0])+'»'}</b>${it.a.length>1?`<br><span class="leyenda">También vale: ${esc(it.a.slice(1).join(' / '))}</span>`:''}${it.exp?'<br>'+esc(it.exp):''}</div>`; siguienteBtn(); };
     $('#bComp').onclick=f; $('#gIn').onkeydown=e=>{ if(e.key==='Enter') f(); }; $('#gIn').focus(); }
@@ -813,8 +813,8 @@ function iniciar(){
   if('speechSynthesis' in window) speechSynthesis.getVoices();
   irInicio();
 }
-(function(){ const ESC=ES_CURSO(); const FRC=!!(window.cursoAct&&cursoAct().learn==='fr'); const _ul=(DB.aj&&DB.aj.lang)||'es'; const L=((typeof LISTA_DATOS!=='undefined')?LISTA_DATOS:[]).concat(ESC&&typeof LISTA_ES!=='undefined'?LISTA_ES:[]).concat((FRC||(window.CONT_LANGS&&CONT_LANGS.indexOf(_ul)>=0))?['../contenido/'+(FRC?'fr':_ul)+'.js']:[]); let pend=L.length; if(!pend) return iniciar();
-  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ if(FRC&&window.vxInvertirFr) vxInvertirFr(); if(!ESC&&!FRC&&window.aplicarContenidoUI) aplicarContenidoUI('pre'); if(ESC){ MODULOS.length=0; MODS_ES.forEach(m=>MODULOS.push(m)); if(window.vxInvertir&&VX_LEARN!=='es') vxInvertir(); if(window.aplicarContenidoES) aplicarContenidoES(); } else if(window.ampliarGramaticas) ampliarGramaticas(); if(window.crearEscaleras) crearEscaleras(); if(window.crearReconstruir) crearReconstruir(); if(!ESC && window.crearSonidos) crearSonidos(); if(!ESC&&!FRC&&window.aplicarContenidoUI) aplicarContenidoUI('post'); const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
+(function(){ const ESC=ES_CURSO(); const FRC=!!(window.cursoAct&&cursoAct().learn==='fr'); const _ul=(DB.aj&&DB.aj.lang)||'es'; const L=((typeof LISTA_DATOS!=='undefined')?LISTA_DATOS:[]).concat(ESC&&typeof LISTA_ES!=='undefined'?LISTA_ES:[]).concat(FRC&&typeof LISTA_FR!=='undefined'?LISTA_FR:[]).concat((FRC||(window.CONT_LANGS&&CONT_LANGS.indexOf(_ul)>=0))?['../contenido/'+(FRC?'fr':_ul)+'.js']:[]); let pend=L.length; if(!pend) return iniciar();
+  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ if(FRC&&window.vxInvertirFr) vxInvertirFr(); if(!ESC&&!FRC&&window.aplicarContenidoUI) aplicarContenidoUI('pre'); if(ESC){ MODULOS.length=0; MODS_ES.forEach(m=>MODULOS.push(m)); if(window.vxInvertir&&VX_LEARN!=='es') vxInvertir(); if(window.aplicarContenidoES) aplicarContenidoES(); } else if(FRC){ MODULOS.length=0; MODS_FR.forEach(m=>MODULOS.push(m)); } else if(window.ampliarGramaticas) ampliarGramaticas(); if(window.crearEscaleras) crearEscaleras(); if(window.crearReconstruir) crearReconstruir(); if(!ESC&&!FRC&&window.crearSonidos) crearSonidos(); if(!ESC&&!FRC&&window.aplicarContenidoUI) aplicarContenidoUI('post'); const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
 </script>
 </body>
 </html>

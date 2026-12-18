@@ -79,14 +79,29 @@ function vxInvertir(){
 }
 
 /* Curso de francés (solo vocabulario por ahora): el francés ocupa el sitio de «en»; el significado va en español o inglés. */
-var VX_GLOSS = 'es';
+var VX_GLOSS = 'es', BASICO_FR_DATA = null;
+function BASICO_FR(d){ BASICO_FR_DATA = d; }
 function vxInvertirFr(){
   VX_LEARN = 'fr';
   VX_GLOSS = (window.DB && DB.aj && DB.aj.lang === 'en') ? 'en' : 'es';
   var gl = VX_GLOSS, F = (window.CONT && CONT.fr && CONT.fr.v) || {};
   VX = VX.filter(function(e){ return e.nivel !== 'BAS' && F[e.id] && F[e.id][0]; });
   VXB.length = 0;
+  if (BASICO_FR_DATA){
+    BASICO_FR_DATA.forEach(function(sec){ sec.id = 'fr_' + sec.id; });
+    BASICO(BASICO_FR_DATA); BASICO_FR_DATA = null;
+    VXB.forEach(function(sec){ sec.items.forEach(function(e, i){
+      var t = e.en; e.en = e.es; e.es = t; t = e.exEn; e.exEn = e.exEs; e.exEs = t;
+      var v = ['frF','frM'][i % 2], ft = vxTextoAudio(e.en);
+      e.audios = [{id: e.id + '_fr', v: v, text: ft}, {id: e.id + '_es', v: 'esF', text: vxTextoAudio(e.es)}];
+      if (e.exEn) e.audios.push({id: e.id + '_ejfr', v: v, text: e.exEn});
+      if (e.exEs) e.audios.push({id: e.id + '_ejes', v: 'esF', text: e.exEs});
+      e.rol = {en:'fr', es:'es', ej:'ejfr', ejes:'ejes'};
+    }); });
+    VX.filter(function(e){ return e.nivel === 'BAS'; });
+  }
   VX.forEach(function(e, i){
+    if (e.nivel === 'BAS') return;
     var f = F[e.id], v = ['frF','frM'][i % 2];
     var sig = gl === 'en' ? e.en : e.es, exSig = gl === 'en' ? e.exEn : e.exEs;
     e.en = f[0]; e.es = sig; e.exEn = f[1] || ''; e.exEs = f[1] ? exSig : ''; e.extra = '';
