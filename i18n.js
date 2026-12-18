@@ -72,6 +72,7 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
   window.aplicarContenidoUI=function(fase){
     var L=(typeof DB!=='undefined'&&DB.aj&&DB.aj.lang)||'es', C=window.CONT&&CONT[L]; if(!C) return;
     var M=C.m||{}, V=C.v||{};
+    var X=window.CONTX&&CONTX[L]; if(X&&X.m){ M=Object.assign({},M,X.m); }
     function tm(o){
       if(Array.isArray(o)){ for(var i=0;i<o.length;i++){ var x=o[i]; if(typeof x==='string'){ if(M.hasOwnProperty(x)) o[i]=M[x]; } else if(x&&typeof x==='object') tm(x); } }
       else if(o&&typeof o==='object'){ for(var k in o){ var y=o[k]; if(typeof y==='string'){ if(M.hasOwnProperty(y)) o[k]=M[y]; } else if(y&&typeof y==='object') tm(y); } }
@@ -92,12 +93,14 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
     }
     if(typeof MODULOS!=='undefined') tm(MODULOS);
     if(typeof LECCIONES!=='undefined') tm(LECCIONES);
+    if(typeof VXB!=='undefined') VXB.forEach(function(s){ (s.items||[]).forEach(function(e){ ['es','exEs','extra'].forEach(function(k){ if(typeof e[k]==='string'&&M.hasOwnProperty(e[k])) e[k]=M[e[k]]; }); }); });
     if(typeof VXB!=='undefined') VXB.forEach(function(s){ ['titulo','intro','nota'].forEach(function(k){ if(s[k]&&M.hasOwnProperty(s[k])) s[k]=M[s[k]]; }); });
   };
 
   window.aplicarContenidoES=function(){
     var L=(typeof DB!=='undefined'&&DB.aj&&DB.aj.lang)||'es', C=window.CONT&&CONT[L]; if(!C||!C.e) return;
     var E=C.e, V=C.v||{};
+    var X=window.CONTX&&CONTX[L]; if(X&&X.e){ E=Object.assign({},E,X.e); }
     function tmE(o){
       if(Array.isArray(o)){ for(var i=0;i<o.length;i++){ var x=o[i]; if(typeof x==='string'){ if(E.hasOwnProperty(x)) o[i]=E[x]; } else if(x&&typeof x==='object') tmE(x); } }
       else if(o&&typeof o==='object'){ for(var k in o){ var y=o[k]; if(typeof y==='string'){ if(E.hasOwnProperty(y)) o[k]=E[y]; } else if(y&&typeof y==='object') tmE(y); } }
