@@ -485,3 +485,6 @@ html[lang="en"] #bMov::before{content:"Animations: "}
 .pcurso.pidioma button{padding:.28rem .45rem;gap:.4rem;font-size:.82rem;border-radius:.5rem}
 .pcurso.pidioma .pc-f{font-size:1rem}.pcurso.pidioma b{font-weight:700}.pcurso.pidioma .pc-v{font-size:.8rem}
 .pcurso.pidioma{box-sizing:border-box;max-width:calc(100vw - 16px)}
+
+/* la «i» de ayuda siempre es un círculo perfecto */
+button.info,.info{box-sizing:border-box!important;width:1.45rem!important;height:1.45rem!important;min-width:1.45rem!important;max-width:1.45rem!important;min-height:1.45rem!important;max-height:1.45rem!important;aspect-ratio:1/1;flex:none!important;padding:0!important;border-radius:50%!important;line-height:1!important}
