@@ -128,4 +128,4 @@ var LISTA_DATOS = [
 /* Archivos que solo carga el curso de español */
 var LISTA_ES = ['es_a1_gramatica.js','es_a2_gramatica.js','es_b1_gramatica.js','es_b2_gramatica.js','es_c1_gramatica.js','es_c2_gramatica.js','es_prueba.js','es_simulacros.js','es_destrezas.js','es_noticias.js'];
 
-var LISTA_FR = ['basico_fr.js','fr_a1_gramatica.js'];
+var LISTA_FR = ['basico_fr.js','fr_a1_gramatica.js','fr_a2_gramatica.js','fr_b1_gramatica.js','fr_b2_gramatica.js','fr_c1_gramatica.js','fr_c2_gramatica.js','fr_destrezas_a.js','fr_destrezas_b.js'];
