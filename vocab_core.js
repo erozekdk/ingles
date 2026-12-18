@@ -78,37 +78,74 @@ function vxInvertir(){
   });
 }
 
-/* Curso de francés (solo vocabulario por ahora): el francés ocupa el sitio de «en»; el significado va en español o inglés. */
-var VX_GLOSS = 'es', BASICO_FR_DATA = null;
+/* ---------- Tabla única de vocabulario ----------
+   Cada palabra vive una sola vez en datos/tabla_vocab.js, con una columna por idioma.
+   Un curso = idioma que se aprende (learn) + idioma de los significados (gloss), que sigue al idioma de la interfaz.
+   Dentro de la app «en» es siempre la lengua que se aprende y «es» el significado (así los módulos no cambian). */
+var VX_GLOSS = 'es', BASICO_FR_DATA = null, VX_TABLA = null;
+var VX_LANGS = {en:{f:'🇬🇧', n:'Inglés', p:'en inglés'}, es:{f:'🇪🇸', n:'Español', p:'en español'}, fr:{f:'🇫🇷', n:'Francés', p:'en francés'}};
+function TABLA_VOCAB(t){ VX_TABLA = {langs: t.langs, fila: {}}; t.filas.forEach(function(r){ VX_TABLA.fila[r.id] = r; }); }
 function BASICO_FR(d){ BASICO_FR_DATA = d; }
-function vxInvertirFr(){
-  VX_LEARN = 'fr';
-  VX_GLOSS = (window.DB && DB.aj && DB.aj.lang === 'en') ? 'en' : 'es';
-  var gl = VX_GLOSS, F = (window.CONT && CONT.fr && CONT.fr.v) || {};
-  VX = VX.filter(function(e){ return e.nivel !== 'BAS' && F[e.id] && F[e.id][0]; });
-  VXB.length = 0;
-  if (BASICO_FR_DATA){
-    BASICO_FR_DATA.forEach(function(sec){ sec.id = 'fr_' + sec.id; });
-    BASICO(BASICO_FR_DATA); BASICO_FR_DATA = null;
-    VXB.forEach(function(sec){ sec.items.forEach(function(e, i){
-      var t = e.en; e.en = e.es; e.es = t; t = e.exEn; e.exEn = e.exEs; e.exEs = t;
-      var v = ['frF','frM'][i % 2], ft = vxTextoAudio(e.en);
-      e.audios = [{id: e.id + '_fr', v: v, text: ft}, {id: e.id + '_es', v: 'esF', text: vxTextoAudio(e.es)}];
-      if (e.exEn) e.audios.push({id: e.id + '_ejfr', v: v, text: e.exEn});
-      if (e.exEs) e.audios.push({id: e.id + '_ejes', v: 'esF', text: e.exEs});
-      e.rol = {en:'fr', es:'es', ej:'ejfr', ejes:'ejes'};
-    }); });
-    VX.filter(function(e){ return e.nivel === 'BAS'; });
-  }
-  VX.forEach(function(e, i){
-    if (e.nivel === 'BAS') return;
-    var f = F[e.id], v = ['frF','frM'][i % 2];
-    var sig = gl === 'en' ? e.en : e.es, exSig = gl === 'en' ? e.exEn : e.exEs;
-    e.en = f[0]; e.es = sig; e.exEn = f[1] || ''; e.exEs = f[1] ? exSig : ''; e.extra = '';
-    e.vFr = v;
-    e.audios = [{id: e.id + '_fr', v: v, text: vxTextoAudio(f[0])}, {id: e.id + '_' + (gl === 'en' ? 'en' : 'es'), v: gl === 'en' ? e.vEn : e.vEs, text: vxTextoAudio(sig)}];
-    if (e.exEn) e.audios.push({id: e.id + '_ejfr', v: v, text: e.exEn});
-    if (e.exEs) e.audios.push({id: e.id + (gl === 'en' ? '_ej' : '_ejes'), v: gl === 'en' ? e.vEn : e.vEs, text: e.exEs});
-    e.rol = {en:'fr', es: gl, ej:'ejfr', ejes: gl === 'en' ? 'ej' : 'ejes'};
-  });
+/* Idioma de los significados: el de la interfaz si hay columna para él; si no, inglés (o español si se aprende inglés). */
+function vxGlosaPara(learn, ui){
+  var cols = (VX_TABLA && VX_TABLA.langs) || ['en','es'];
+  if (ui && ui !== learn && cols.indexOf(ui) >= 0) return ui;
+  return learn !== 'en' ? 'en' : 'es';
 }
+function vxVozDe(lang, i, e){
+  if (lang === 'fr') return ['frF','frM'][i % 2];
+  if (lang === 'es') return e.vEs || VX_VOCES_ES[i % 2];
+  return e.vEn || VX_VOCES_EN[i % VX_VOCES_EN.length];
+}
+function vxSufijo(lang, ej){ return lang === 'en' ? (ej ? 'ej' : 'en') : lang === 'es' ? (ej ? 'ejes' : 'es') : (ej ? 'ejfr' : 'fr'); }
+/* Rellena VX y VXB con las palabras de la tabla para (learn, gloss). */
+function vxAplicarTabla(learn){
+  if (!VX_TABLA) return false;
+  var ui = (typeof DB !== 'undefined' && DB.aj && DB.aj.lang) || 'es', gl = vxGlosaPara(learn, ui);
+  VX_LEARN = learn; VX_GLOSS = gl;
+  var F = VX_TABLA.fila;
+  if (learn === 'fr'){
+    VX = VX.filter(function(e){ return e.nivel !== 'BAS' && F[e.id] && F[e.id].fr && F[e.id].fr.w; });
+    VXB.length = 0;
+    if (BASICO_FR_DATA){
+      BASICO_FR_DATA.forEach(function(sec){ sec.id = 'fr_' + sec.id; });
+      BASICO(BASICO_FR_DATA); BASICO_FR_DATA = null;
+      VXB.forEach(function(sec){ sec.items.forEach(function(e, i){
+        var t = e.en; e.en = e.es; e.es = t; t = e.exEn; e.exEn = e.exEs; e.exEs = t;
+        var v = ['frF','frM'][i % 2];
+        e.audios = [{id: e.id + '_fr', v: v, text: vxTextoAudio(e.en)}, {id: e.id + '_es', v: 'esF', text: vxTextoAudio(e.es)}];
+        if (e.exEn) e.audios.push({id: e.id + '_ejfr', v: v, text: e.exEn});
+        if (e.exEs) e.audios.push({id: e.id + '_ejes', v: 'esF', text: e.exEs});
+        e.rol = {en:'fr', es:'es', ej:'ejfr', ejes:'ejes'};
+      }); });
+    }
+  }
+  var todos = VX.slice();
+  if (learn === 'en') VXB.forEach(function(sec){ sec.items.forEach(function(e){ if (todos.indexOf(e) < 0) todos.push(e); }); });
+  todos.forEach(function(e, i){
+    var r = F[e.id]; if (!r || e.nivel === 'BAS' && learn === 'fr') return;
+    var L = r[learn] || {}, G = r[gl] || {};
+    if (!L.w) return;
+    var orig = {es:e.es, exEs:e.exEs, extra:e.extra};
+    e.en = L.w; e.exEn = L.ex || ''; e.es = G.w || orig.es; e.exEs = e.exEn ? (G.ex || '') : '';
+    if (e.nivel !== 'BAS') e.extra = learn === 'fr' ? '' : (G.n || (gl === 'es' ? orig.extra : '') || '');
+    var vl = learn === 'fr' ? vxVozDe('fr', i, e) : vxVozDe(learn, i, e), vg = vxVozDe(gl, i, e);
+    if (learn === 'fr') e.vFr = vl;
+    var propios = e.audios || [], pEn = propios.filter(function(a){ return /_en$/.test(a.id); })[0], pEj = propios.filter(function(a){ return /_ej$/.test(a.id); })[0];
+    e.audios = [{id: e.id + '_' + vxSufijo(learn), v: vl, text: (learn === 'en' && e.audEn) || vxTextoAudio(L.w)}];
+    if (e.audEs !== '-') e.audios.push({id: e.id + '_' + vxSufijo(gl), v: vg, text: (gl === 'es' && e.audEs) || vxTextoAudio(e.es)});
+    if (e.exEn) e.audios.push({id: e.id + '_' + vxSufijo(learn, 1), v: vl, text: e.exEn});
+    if (e.exEs) e.audios.push({id: e.id + '_' + vxSufijo(gl, 1), v: vg, text: e.exEs});
+    e.rol = {en: vxSufijo(learn), es: vxSufijo(gl), ej: vxSufijo(learn, 1), ejes: vxSufijo(gl, 1)};
+  });
+  return true;
+}
+function vxInvertirFr(){ return vxAplicarTabla('fr'); }
+/* Idioma de los significados que se está usando y textos/banderas de cada lado. */
+function vxG(){ return VX_LEARN === 'es' ? (((typeof DB !== 'undefined' && DB.aj && DB.aj.lang) === 'fr') ? 'fr' : 'en') : VX_GLOSS; }
+function vxLF(){ return VX_LANGS[VX_LEARN].f; }   function vxGF(){ return VX_LANGS[vxG()].f; }
+var VX_NOM = {"es": {"en": ["Inglés", "en inglés"], "es": ["Español", "en español"], "fr": ["Francés", "en francés"], "q": "¿Cómo se dice {p}?", "w": "Escríbela {p}…"}, "en": {"en": ["English", "in English"], "es": ["Spanish", "in Spanish"], "fr": ["French", "in French"], "q": "How do you say it {p}?", "w": "Type it {p}…"}, "fr": {"en": ["Anglais", "en anglais"], "es": ["Espagnol", "en espagnol"], "fr": ["Français", "en français"], "q": "Comment le dit-on {p} ?", "w": "Écris-le {p}…"}, "de": {"en": ["Englisch", "auf Englisch"], "es": ["Spanisch", "auf Spanisch"], "fr": ["Französisch", "auf Französisch"], "q": "Wie sagt man das {p}?", "w": "Tippe es {p}…"}, "it": {"en": ["Inglese", "in inglese"], "es": ["Spagnolo", "in spagnolo"], "fr": ["Francese", "in francese"], "q": "Come si dice {p}?", "w": "Scrivilo {p}…"}, "pt": {"en": ["Inglês", "em inglês"], "es": ["Espanhol", "em espanhol"], "fr": ["Francês", "em francês"], "q": "Como se diz {p}?", "w": "Escreve {p}…"}, "nl": {"en": ["Engels", "in het Engels"], "es": ["Spaans", "in het Spaans"], "fr": ["Frans", "in het Frans"], "q": "Hoe zeg je dat {p}?", "w": "Typ het {p}…"}, "pl": {"en": ["Angielski", "po angielsku"], "es": ["Hiszpański", "po hiszpańsku"], "fr": ["Francuski", "po francusku"], "q": "Jak to powiedzieć {p}?", "w": "Wpisz to {p}…"}, "ru": {"en": ["Английский", "по-английски"], "es": ["Испанский", "по-испански"], "fr": ["Французский", "по-французски"], "q": "Как это сказать {p}?", "w": "Напиши это {p}…"}, "zh": {"en": ["英语", "用英语"], "es": ["西班牙语", "用西班牙语"], "fr": ["法语", "用法语"], "q": "{p}怎么说？", "w": "{p}写出来…"}, "ja": {"en": ["英語", "英語で"], "es": ["スペイン語", "スペイン語で"], "fr": ["フランス語", "フランス語で"], "q": "{p}なんと言いますか？", "w": "{p}入力…"}};
+function vxUI(){ var u = (typeof DB !== 'undefined' && DB.aj && DB.aj.lang) || 'es'; return VX_NOM[u] || VX_NOM.es; }
+function vxLN(){ return vxUI()[VX_LEARN][0]; }  function vxGN(){ return vxUI()[vxG()][0]; }
+function vxLP(){ return vxUI()[VX_LEARN][1]; }  function vxGP(){ return vxUI()[vxG()][1]; }
+

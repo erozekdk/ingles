@@ -79,6 +79,7 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
     if(fase==='pre'){
       var vis={};
       function ve(e){
+        if(window.VX_TABLA) return;
         if(!e||vis[e.id]) return; vis[e.id]=1; var r=V[e.id]; if(!r) return;
         if(r[0]) e.es=r[0]; if(r[1]&&e.exEs) e.exEs=r[1]; if(r[2]) e.extra=r[2];
         if(e.audios) e.audios.forEach(function(a){

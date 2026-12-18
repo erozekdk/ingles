@@ -34,7 +34,7 @@ function vxAlternativas(txt, lengua){
   return String(txt).split(/\s*[\/;,]\s*/).map(x => vxNorm(x, lengua)).filter(Boolean);
 }
 function vxComprobar(resp, e, haciaEn){
-  const objetivo = haciaEn ? e.en : e.es, lengua = haciaEn ? VX_LEARN : (VX_LEARN === 'fr' ? VX_GLOSS : VX_LEARN === 'en' ? 'es' : 'en');
+  const objetivo = haciaEn ? e.en : e.es, lengua = haciaEn ? VX_LEARN : vxG();
   const alts = vxAlternativas(objetivo, lengua).concat([vxNorm(objetivo, lengua)]);
   const r = vxNorm(resp, lengua);
   if (!r) return {ok:false};
@@ -122,7 +122,7 @@ function verVocabulario0(){
    </div>`;
   let h = `<div class="card"><h2>📚 Vocabulario ${ayudaI('Cómo funciona','Elige nivel y qué palabras practicar. Lo que falles vuelve a salir.')}</h2>
    <div class="botones tarj-row"><button class="pri" id="vxTarj" style="font-size:1.1em;padding:.7rem 1.2rem;font-weight:800">🃏 Tarjetas</button><button type="button" id="vxTarjI" aria-expanded="false" aria-label="Opciones de las tarjetas" title="Opciones">ⓘ</button></div>
-   <div id="vxTarjOp" hidden><span class="leyenda">10 palabras, escribes la respuesta. Las que falles vuelven a salir.</span><div class="seg">${[['en-es','🇬🇧 → 🇪🇸'],['es-en','🇪🇸 → 🇬🇧'],['mix','🔀 Mezcla']].map(([k,t]) => `<button data-tdir="${k}" class="${cfg.tdir===k?'act':''}">${t}</button>`).join('')}</div></div>${tabs}`;
+   <div id="vxTarjOp" hidden><span class="leyenda">10 palabras, escribes la respuesta. Las que falles vuelven a salir.</span><div class="seg">${[['en-es',vxLF()+' → '+vxGF()],['es-en',vxGF()+' → '+vxLF()],['mix','🔀 Mezcla']].map(([k,t]) => `<button data-tdir="${k}" class="${cfg.tdir===k?'act':''}">${t}</button>`).join('')}</div></div>${tabs}`;
   if (cfg.tab === 'BAS') h += vxHtmlBasico();
   else h += vxHtmlNivel(cfg);
   h += `</div>`;
@@ -160,7 +160,7 @@ function vxHtmlNivel(cfg){
   <div class="botones" style="margin:.4rem 0 .8rem"><button type="button" id="vxPers" aria-expanded="${cfg.fil?'true':'false'}" aria-controls="vxFil" style="font-size:1.15em;padding:.8rem 1.4rem;font-weight:800">⚙️ Personalizar <span aria-hidden="true">${cfg.fil?'▴':'▾'}</span></button><span class="leyenda">Elige dirección, forma de responder, letra o tema.</span></div>
   <div id="vxFil" ${cfg.fil?'':'hidden'}>
   <div class="opciones">
-   <div><h3>Dirección ${ayudaI('Dirección','✓ Inglés → Español · ✓ Español → Inglés (más difícil) · ✓ Mixto')}</h3>${seg('dir',[['en-es','🇬🇧 → 🇪🇸'],['es-en','🇪🇸 → 🇬🇧'],['mix','🔀 Mezcla']])}</div>
+   <div><h3>Dirección ${ayudaI('Dirección','Elige en qué dirección practicas. «Mezcla» las alterna. Escribir en el idioma que aprendes es lo más difícil.')}</h3>${seg('dir',[['en-es',vxLF()+' → '+vxGF()],['es-en',vxGF()+' → '+vxLF()],['mix','🔀 Mezcla']])}</div>
    <div><h3>Forma de responder ${ayudaI('Forma de responder','✓ Elegir: 4 opciones · ✓ Escribir: la tecleas tú (cuesta más y se recuerda mejor).')}</h3>${seg('modo',[['elegir','☑️ Elegir'],['escribir','⌨️ Escribir'],['mix','🔀 Mezcla']])}</div>
    <div><h3>Cuántas preguntas</h3>${seg('cant',[[10,'10'],[20,'20'],[50,'50'],[9999,'Todas']])}</div>
    <div><h3>Cuáles ${ayudaI('Qué palabras','Todas · Nuevas · Para repasar hoy · Falladas.')}</h3>${seg('est',[['todas','Todas'],['nuevas','🌑 Nuevas'],['repasar','⏰ Repasar'],['falladas','✖ Falladas'],['dominadas','🌕 Dominadas']])}</div>
@@ -202,8 +202,8 @@ function vxVerLista(lista, titulo){
   pararAudio();
   const orden = lista.slice().sort((a,b) => vxQuitaTildes(a.en).localeCompare(vxQuitaTildes(b.en)));
   vista().innerHTML = `<div class="card"><div class="meta"><span>📋 ${esc(titulo)}</span><span>${orden.length} entradas</span></div>
-   <p class="leyenda">Pulsa 🔊 para oír cada palabra en inglés, en español o la frase de ejemplo. ${selVel()}</p>
-   <table class="lista-vx"><tr><th></th><th>Inglés</th><th>Español</th><th>Ejemplo</th></tr>
+   <p class="leyenda">Pulsa 🔊 para oír cada palabra o la frase de ejemplo. ${selVel()}</p>
+   <table class="lista-vx"><tr><th></th><th>${vxLN()}</th><th>${vxGN()}</th><th>Ejemplo</th></tr>
    ${orden.map(e => `<tr><td title="${VX_EST[vxTipoEstado(e)].txt}">${VX_EST[vxTipoEstado(e)].ico}</td>
      <td><b>${esc(e.en)}</b> ${vxBotonAudio(e,'en')}<br><span class="tipo">${esc(VX_TIPOS[e.tipo]||e.tipo||'')}</span>${e.extra?`<div class="leyenda">${esc(e.extra)}</div>`:''}</td>
      <td>${esc(e.es)} ${vxBotonAudio(e,'es')}</td>
@@ -244,20 +244,20 @@ function vxPregunta(){
   const q = S.cola[S.i], e = q.e, cfg = S.cfg;
   q.haciaEn = cfg.dir === 'es-en' ? true : cfg.dir === 'en-es' ? false : (q.haciaEn !== undefined ? q.haciaEn : Math.random() < .5);
   q.modo = cfg.modo === 'mix' ? (q.modo || (Math.random() < .5 ? 'elegir' : 'escribir')) : cfg.modo;
-  const pregunta = q.haciaEn ? e.es : e.en, bandera = q.haciaEn ? '🇪🇸' : '🇬🇧', pide = q.haciaEn ? 'en inglés' : 'en español';
+  const pregunta = q.haciaEn ? e.es : e.en, bandera = q.haciaEn ? vxGF() : vxLF(), pide = q.haciaEn ? vxLP() : vxGP();
   const hechas = Object.keys(S.primeras).length;
   let cuerpo;
   if (q.modo === 'elegir'){
     q.ops = shuffle([q.haciaEn ? e.en : e.es].concat(vxDistractores(e, q.haciaEn)));
     cuerpo = `<div class="ops dos">${q.ops.map((o,k) => `<button data-op="${k}"><span class="kbd">${k+1}</span> ${esc(o)}</button>`).join('')}</div>`;
   } else {
-    cuerpo = `<input type="text" class="escribe" id="vxIn" placeholder="Escríbela ${pide}…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    cuerpo = `<input type="text" class="escribe" id="vxIn" placeholder="${esc(vxUI().w.replace('{p}', pide))}" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="botones"><button class="pri" id="vxComp">Comprobar</button><button id="vxNoSe">No lo sé</button></div>`;
   }
   vista().innerHTML = `<div class="card">
     <div class="meta"><span>📚 ${esc(S.titulo)}${q.intento>1?' · 🔁 repaso de un fallo':''}</span><span>${Math.min(hechas+1,S.total)} de ${S.total} · ✅ ${S.aciertos}</span></div>
     <div class="progreso-ses"><i style="width:${S.total?Math.round(100*hechas/S.total):0}%"></i></div>${avisoVoz}
-    <div class="leyenda">${bandera} ¿Cómo se dice ${pide}?</div>
+    <div class="leyenda">${bandera} ${vxUI().q.replace('{p}', pide)}</div>
     <div class="palabra">${esc(pregunta)}</div>
     <div class="botones"><span class="tipo">${esc(VX_TIPOS[e.tipo]||'')}</span>${e.nivel==='BAS'&&e.extra?`<span class="tipo">${esc(e.extra)}</span>`:''}
       <button class="audio-btn" id="vxOir">🔊 Escuchar</button>${selVel()}</div>
@@ -308,8 +308,8 @@ function vxResponder(ok, el, tilde, escrito){
   const titulo = ok ? (tilde ? '✔ ¡Bien! Ojo con las tildes.' : '✔ ¡Correcto!') : (escrito === '' ? '📖 Esta es:' : '✖ Fallaste.');
   $('#vxFb').innerHTML = `<div class="fb ${ok?'bien':'malo'}"><b>${titulo}</b>
     <div class="resp">
-      <span class="lab">🇬🇧 Inglés</span><span><b style="font-size:1.2rem">${esc(e.en)}</b> ${vxBotonAudio(e,'en')} ${e.extra&&e.nivel!=='BAS'?`<span class="leyenda">${esc(e.extra)}</span>`:''}</span>
-      <span class="lab">🇪🇸 Español</span><span><b style="font-size:1.2rem">${esc(e.es)}</b> ${vxBotonAudio(e,'es')}</span>
+      <span class="lab">${vxLF()} ${vxLN()}</span><span><b style="font-size:1.2rem">${esc(e.en)}</b> ${vxBotonAudio(e,'en')} ${e.extra&&e.nivel!=='BAS'?`<span class="leyenda">${esc(e.extra)}</span>`:''}</span>
+      <span class="lab">${vxGF()} ${vxGN()}</span><span><b style="font-size:1.2rem">${esc(e.es)}</b> ${vxBotonAudio(e,'es')}</span>
       ${e.exEn?`<span class="lab">Ejemplo</span><span style="font-size:1.15rem">${esc(e.exEn)} ${vxBotonAudio(e,'ej')}<br><span class="leyenda">${esc(e.exEs||'')}</span></span>`:''}
     </div>${!ok&&q.intento<3?'<p class="leyenda">🔁 Te la volveré a preguntar dentro de unas preguntas.</p>':''}</div>`;
   vxEnlazarAudios($('#vxFb'));
@@ -347,7 +347,7 @@ function vxFinSesion(){
 /* ---------- Lo básico ---------- */
 function vxHtmlBasico(){
   if (!VXB.length) return '<p>Cargando…</p>';
-  return `<p>Lo imprescindible para arrancar: cómo suena cada letra, números, fechas, horas, dinero… Toca cualquier tarjeta para oírla en inglés y en español. ${ayudaI('Lo básico','Toca una tarjeta para oírla. «Practicar» te pregunta esas palabras.')}</p>
+  return `<p>Lo imprescindible para arrancar: cómo suena cada letra, números, fechas, horas, dinero… Toca cualquier tarjeta para oírla. ${ayudaI('Lo básico','Toca una tarjeta para oírla. «Practicar» te pregunta esas palabras.')}</p>
    <div class="heroes">${VXB.map(s => `<div class="hero" data-sec="${esc(s.id)}"><div class="gran">${s.icono||'🧱'}</div><b>${esc(s.titulo)}</b><small>${s.items.length} ${s.juego==='deletreo'?'palabras para deletrear':'tarjetas'}</small></div>`).join('')}</div>`;
 }
 function vxEnlazarBasico(){ document.querySelectorAll('[data-sec]').forEach(d => d.onclick = () => vxVerSeccion(d.dataset.sec)); }
