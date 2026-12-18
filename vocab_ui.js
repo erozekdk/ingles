@@ -74,10 +74,12 @@ document.addEventListener('click', ev => {
   ev.stopPropagation();
   const g = document.createElement('div'); g.className = 'globo';
   g.innerHTML = `<b>${esc(b.dataset.infoT)}</b>${esc(b.dataset.info)}`;
+  const VW = Math.min(document.documentElement.clientWidth || innerWidth, innerWidth), VH = Math.min(document.documentElement.clientHeight || innerHeight, innerHeight);
+  g.style.maxWidth = Math.min(416, VW - 16) + 'px'; g.style.boxSizing = 'border-box'; g.style.left = '0px'; g.style.top = '0px';
   document.body.appendChild(g);
   const r = b.getBoundingClientRect(), w = g.offsetWidth, h = g.offsetHeight;
-  let x = Math.min(Math.max(8, r.left - w/2 + r.width/2), innerWidth - w - 8), y = r.bottom + 8;
-  if (y + h > innerHeight - 8) y = r.top - h - 8;
+  let x = Math.max(8, Math.min(r.left - w/2 + r.width/2, VW - w - 8)), y = r.bottom + 8;
+  if (y + h > VH - 8) y = r.top - h - 8;
   g.style.left = x + 'px'; g.style.top = Math.max(8, y) + 'px';
 });
 
