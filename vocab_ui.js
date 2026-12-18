@@ -27,14 +27,14 @@ function vxInicial(txt){ const t = vxQuitaTildes(String(txt).replace(/^(to |the 
 function vxNorm(s, lengua){
   let t = String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\(.*?\)/g,' ').replace(/[.,;:!?¡¿"]/g,' ').replace(/\s+/g,' ').trim();
   if (lengua === 'en') t = t.replace(/^(to|the|a|an) /,'');
-  else t = t.replace(/^(el|la|los|las|un|una|unos|unas) /,'');
+  else t = t.replace(/^(el|la|los|las|un|una|unos|unas|le|les|l'|des|une) ?(?=\S)/,'');
   return t;
 }
 function vxAlternativas(txt, lengua){
   return String(txt).split(/\s*[\/;,]\s*/).map(x => vxNorm(x, lengua)).filter(Boolean);
 }
 function vxComprobar(resp, e, haciaEn){
-  const objetivo = haciaEn ? e.en : e.es, lengua = haciaEn ? VX_LEARN : (VX_LEARN === 'en' ? 'es' : 'en');
+  const objetivo = haciaEn ? e.en : e.es, lengua = haciaEn ? VX_LEARN : (VX_LEARN === 'fr' ? VX_GLOSS : VX_LEARN === 'en' ? 'es' : 'en');
   const alts = vxAlternativas(objetivo, lengua).concat([vxNorm(objetivo, lengua)]);
   const r = vxNorm(resp, lengua);
   if (!r) return {ok:false};
