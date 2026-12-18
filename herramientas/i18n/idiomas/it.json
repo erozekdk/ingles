@@ -1,0 +1,3523 @@
+{
+"u":{
+"u_07a37497":[
+"▶ Ascolta tutto in ordine",
+"07a37497"
+],
+"u_fc49c5b3":[
+"⏹ Ferma",
+"fc49c5b3"
+],
+"u_0c424c82":[
+"🎯 Esercitati su questa sezione",
+"0c424c82"
+],
+"u_723595bd":[
+"(# risposte)",
+"723595bd"
+],
+"u_8432ef02":[
+"# in apprendimento",
+"8432ef02"
+],
+"u_dfc129bd":[
+"# padroneggiate",
+"dfc129bd"
+],
+"u_2f9429da":[
+"# parole in ripasso · # da ripassare oggi.",
+"2f9429da"
+],
+"u_efd76845":[
+"# da ripassare dai moduli",
+"efd76845"
+],
+"u_a53caac3":[
+"# modulo · # completati (#%)",
+"a53caac3"
+],
+"u_866dfe4e":[
+"# parole, scrivi la risposta. Quelle che sbagli tornano.",
+"866dfe4e"
+],
+"u_838862f4":[
+"# schede",
+"838862f4"
+],
+"u_7e18fc07":[
+"# moduli · # completati (#%)",
+"7e18fc07"
+],
+"u_01dbb8fd":[
+"# moduli · # completati",
+"01dbb8fd"
+],
+"u_c17ae69f":[
+"# parole · # padroneggiate · # per oggi",
+"c17ae69f"
+],
+"u_3631ddb4":[
+"# nuove",
+"3631ddb4"
+],
+"u_7c000956":[
+"# parole da sillabare",
+"7c000956"
+],
+"u_32a09dac":[
+"# · Esporta",
+"32a09dac"
+],
+"u_177bc0a9":[
+"# · Importa",
+"177bc0a9"
+],
+"u_a7619bce":[
+": misura ogni abilità separatamente e ti dice da dove iniziare.",
+"a7619bce"
+],
+"u_b5642887":[
+"Alfabeto, numeri, date, orari, denaro…",
+"b5642887"
+],
+"u_0d91cee8":[
+"Apri un file dei progressi esportato qui o su un altro dispositivo. Vedrai cosa contiene prima che cambi qualcosa.",
+"0d91cee8"
+],
+"u_6d0cecb0":[
+"Attiva o disattiva le animazioni",
+"6d0cecb0"
+],
+"u_b158e8d0":[
+"Impostazioni: dimensione del testo e animazioni",
+"b158e8d0"
+],
+"u_d56313f8":[
+"Testo più grande",
+"d56313f8"
+],
+"u_f3b915af":[
+"Testo più piccolo",
+"f3b915af"
+],
+"u_980a92c1":[
+"Avanzate",
+"980a92c1"
+],
+"u_20e22c4f":[
+"Note legali",
+"20e22c4f"
+],
+"u_0157d89e":[
+"Aiuto: Come funziona",
+"0157d89e"
+],
+"u_d9085627":[
+"Aiuto: Direzione",
+"d9085627"
+],
+"u_1e00069c":[
+"Aiuto: Percentuale di successo",
+"1e00069c"
+],
+"u_328cddcb":[
+"Aiuto: Errori corretti",
+"328cddcb"
+],
+"u_a7a69bab":[
+"Aiuto: Stati delle parole",
+"a7a69bab"
+],
+"u_62fc51f5":[
+"Aiuto: Esporta",
+"62fc51f5"
+],
+"u_10c61dac":[
+"Aiuto: Modalità di risposta",
+"10c61dac"
+],
+"u_7964adc6":[
+"Aiuto: Importa",
+"7964adc6"
+],
+"u_7431a90d":[
+"Aiuto: Giochi",
+"7431a90d"
+],
+"u_26af5286":[
+"Aiuto: Le basi",
+"26af5286"
+],
+"u_eaf8b5a2":[
+"Aiuto: A cosa serve",
+"eaf8b5a2"
+],
+"u_b0dedd4d":[
+"Aiuto: Passo dopo passo",
+"b0dedd4d"
+],
+"u_4118ecad":[
+"Aiuto: Quali parole",
+"4118ecad"
+],
+"u_25974a67":[
+"Aiuto: Sessione consigliata",
+"25974a67"
+],
+"u_400a86fa":[
+"Aiuto: Indice",
+"400a86fa"
+],
+"u_1c72b3fb":[
+"Anni e numeri di telefono",
+"1c72b3fb"
+],
+"u_8a98a08b":[
+"Nessun giorno registrato finora.",
+"8a98a08b"
+],
+"u_1c472ca4":[
+"Nessuna per ora. Quando sbagli una parola e poi la azzecchi # volte di fila nel ripasso, comparirà qui.",
+"1c472ca4"
+],
+"u_fcf3ce6e":[
+"Cambia corso",
+"fcf3ce6e"
+],
+"u_5d2353fc":[
+"Cambia il mio soprannome",
+"5d2353fc"
+],
+"u_9ff7bc86":[
+"Unisci",
+"9ff7bc86"
+],
+"u_9a5b7964":[
+"Condizioni",
+"9a5b7964"
+],
+"u_524cf50b":[
+"Cookie",
+"524cf50b"
+],
+"u_b5ef5d40":[
+"Backup",
+"b5ef5d40"
+],
+"u_aad7136e":[
+"Backup",
+"aad7136e"
+],
+"u_bc4482ae":[
+"Backup e sincronizzazione",
+"bc4482ae"
+],
+"u_cca6d324":[
+"Backup e sincronizzazione dei progressi",
+"cca6d324"
+],
+"u_fbf545ad":[
+"Corso completo",
+"fbf545ad"
+],
+"u_edb7ef6f":[
+"Quali",
+"edb7ef6f"
+],
+"u_185b11b8":[
+"Quante domande",
+"185b11b8"
+],
+"u_73a9d3ff":[
+"Come si dicono le date",
+"73a9d3ff"
+],
+"u_80d29db9":[
+"Decine e numeri grandi",
+"80d29db9"
+],
+"u_d7ac19c5":[
+"Abilità",
+"d7ac19c5"
+],
+"u_04f478b2":[
+"Direzione",
+"04f478b2"
+],
+"u_8b3cbf20":[
+"Padronanza",
+"8b3cbf20"
+],
+"u_ae31ffa2":[
+"ESAME",
+"ae31ffa2"
+],
+"u_854a02ba":[
+"Percentuale di successo",
+"854a02ba"
+],
+"u_2e7d72ca":[
+"Percentuale di successo complessiva",
+"2e7d72ca"
+],
+"u_f4ad3d25":[
+"Percentuale di successo complessiva su # risposte",
+"f4ad3d25"
+],
+"u_b1ab93b6":[
+"Successo: #%",
+"b1ab93b6"
+],
+"u_84ce9ded":[
+"L'alfabeto",
+"84ce9ded"
+],
+"u_6aab5203":[
+"Denaro e prezzi",
+"6aab5203"
+],
+"u_5871bb36":[
+"Elementare",
+"5871bb36"
+],
+"u_d9ff8ffc":[
+"Scegli direzione, modalità di risposta, lettera o argomento.",
+"d9ff8ffc"
+],
+"u_dd45b84c":[
+"Scegli un gioco",
+"dd45b84c"
+],
+"u_f64e0c6d":[
+"Inizia da qui",
+"f64e0c6d"
+],
+"u_9e26049d":[
+"Inizia con il",
+"9e26049d"
+],
+"u_5e25a02b":[
+"In costruzione",
+"5e25a02b"
+],
+"u_34de25be":[
+"Sull'altro dispositivo premi",
+"34de25be"
+],
+"u_5aa93ead":[
+"Su questo dispositivo premi",
+"5aa93ead"
+],
+"u_118eb8b2":[
+"Ascoltare e leggere",
+"118eb8b2"
+],
+"u_30d912ab":[
+"Spagnolo per stranieri",
+"30d912ab"
+],
+"u_8a24bd18":[
+"Statistiche: la tua percentuale di successo",
+"8a24bd18"
+],
+"u_c946a3a5":[
+"Progressi giorno per giorno",
+"c946a3a5"
+],
+"u_9a8523fe":[
+"Esporta",
+"9a8523fe"
+],
+"u_9a28bdda":[
+"Esami completi nel formato ufficiale",
+"9a28bdda"
+],
+"u_f73ae6b5":[
+"Modalità di risposta",
+"f73ae6b5"
+],
+"u_7fa3a2e8":[
+"Grammatica",
+"7fa3a2e8"
+],
+"u_032b6392":[
+"Salva tutti i tuoi progressi in un file. Fallo ogni tanto come backup e sempre prima di cambiare dispositivo.",
+"032b6392"
+],
+"u_b3fc0672":[
+"Parlare e scrivere",
+"b3fc0672"
+],
+"u_ff5b7be5":[
+"Ciao, @ 👋",
+"ff5b7be5"
+],
+"u_3099d373":[
+"Immagine di sfondo:",
+"3099d373"
+],
+"u_b28a544b":[
+"Importa",
+"b28a544b"
+],
+"u_9235399b":[
+"EOI inglese",
+"9235399b"
+],
+"u_4f70d8c3":[
+"Home",
+"4f70d8c3"
+],
+"u_9ce295cb":[
+"Interfaccia",
+"9ce295cb"
+],
+"u_66ca7ed4":[
+"Intermedio",
+"66ca7ed4"
+],
+"u_0566b538":[
+"Intermedio superiore",
+"0566b538"
+],
+"u_ded8357b":[
+"Gioco di ortografia",
+"ded8357b"
+],
+"u_81e206f8":[
+"Giochi",
+"81e206f8"
+],
+"u_04422264":[
+"Giochi di apprendimento facoltativi",
+"04422264"
+],
+"u_113e99ab":[
+"Giochi di apprendimento facoltativi · # errori corretti",
+"113e99ab"
+],
+"u_95d1d370":[
+"Dire l'ora",
+"95d1d370"
+],
+"u_250e4e1a":[
+"Parole interrogative",
+"250e4e1a"
+],
+"u_cfd225f0":[
+"Le basi",
+"cfd225f0"
+],
+"u_f3d5b110":[
+"L'essenziale per iniziare: come suona ogni lettera, numeri, date, orari, denaro… Tocca una scheda per ascoltarla in inglese e in spagnolo.",
+"f3d5b110"
+],
+"u_3df1ee1f":[
+"Le impostazioni di visualizzazione (tema, dimensione del testo, velocità) non viaggiano nel file: ogni dispositivo mantiene le proprie.",
+"3df1ee1f"
+],
+"u_44a8d822":[
+"Colori",
+"44a8d822"
+],
+"u_632f074c":[
+"Giorni e momenti della giornata",
+"632f074c"
+],
+"u_60c42f9f":[
+"Mesi e stagioni",
+"60c42f9f"
+],
+"u_17ea0a18":[
+"Menu",
+"17ea0a18"
+],
+"u_33530972":[
+"Misura ogni abilità e ti dice da dove iniziare",
+"33530972"
+],
+"u_e4f75d52":[
+"Altro",
+"e4f75d52"
+],
+"u_1fefdb95":[
+"Altre opzioni: backup, download, tema, dimensione del testo",
+"1fefdb95"
+],
+"u_99df0dc2":[
+"Livello A#",
+"99df0dc2"
+],
+"u_1d831e6d":[
+"Livello A#: # parole solo di questo livello",
+"1d831e6d"
+],
+"u_bdc3bb32":[
+"Livello B#",
+"bdc3bb32"
+],
+"u_15694c65":[
+"Livello C#",
+"15694c65"
+],
+"u_67dcbba0":[
+"Nessuna scheda da ripassare oggi. 🎉 Le parole nuove si aggiungono man mano che fai i moduli di vocabolario.",
+"67dcbba0"
+],
+"u_28525f70":[
+"Numeri da # a #",
+"28525f70"
+],
+"u_6355a1da":[
+"Numeri ordinali",
+"6355a1da"
+],
+"u_64fd3e58":[
+"Opzioni",
+"64fd3e58"
+],
+"u_c32b389b":[
+"Opzioni delle schede",
+"c32b389b"
+],
+"u_4d9b957f":[
+"Senti una frase e inserisci la parola mancante.",
+"4d9b957f"
+],
+"u_b1c4a316":[
+"Senti una parola e scegli quale di due parole quasi identiche era: ship / sheep.",
+"b1c4a316"
+],
+"u_c49868c5":[
+"TEST",
+"c49868c5"
+],
+"u_45e94d4c":[
+"Parole nuove e quelle che ti riescono più difficili.",
+"45e94d4c"
+],
+"u_5b2fb7b6":[
+"Coppie rapide: la traduzione è giusta o è una trappola?",
+"5b2fb7b6"
+],
+"u_51c02ad7":[
+"Invia il file all'altro dispositivo (WhatsApp, e-mail, cavo…).",
+"51c02ad7"
+],
+"u_4b329ba4":[
+"Paesi, nazionalità e lingue",
+"4b329ba4"
+],
+"u_d197d567":[
+"Profilo",
+"d197d567"
+],
+"u_ed128752":[
+"Per abilità",
+"ed128752"
+],
+"u_f384cf3e":[
+"Esercitati sulle frasi",
+"f384cf3e"
+],
+"u_0daca1d0":[
+"Principiante",
+"0daca1d0"
+],
+"u_f9099d77":[
+"Privacy",
+"f9099d77"
+],
+"u_5ac06179":[
+"Progressi",
+"5ac06179"
+],
+"u_066ca68c":[
+"Test di livello",
+"066ca68c"
+],
+"u_69cb2d6b":[
+"Test di livello per abilità",
+"69cb2d6b"
+],
+"u_01489d8f":[
+"Test di livello · # esercizi",
+"01489d8f"
+],
+"u_41424963":[
+"Ripasso",
+"41424963"
+],
+"u_e0dea5e1":[
+"Ripasso delle schede",
+"e0dea5e1"
+],
+"u_0159dfc9":[
+"Risposte",
+"0159dfc9"
+],
+"u_15c00ca1":[
+"Saluti e cortesia",
+"15c00ca1"
+],
+"u_e21f4b92":[
+"Simulazioni d'esame EOI",
+"e21f4b92"
+],
+"u_302fdb9e":[
+"Simboli, e-mail e misure",
+"302fdb9e"
+],
+"u_658c948d":[
+"Dimensione del testo",
+"658c948d"
+],
+"u_6ae1bcaf":[
+"Tema",
+"6ae1bcaf"
+],
+"u_5af99911":[
+"Tema chiaro / scuro",
+"5af99911"
+],
+"u_5ea9aec9":[
+"Hai # parole in ripasso.",
+"5ea9aec9"
+],
+"u_8a3c3440":[
+"Tutte",
+"8a3c3440"
+],
+"u_2dca8e37":[
+"Tutte (#)",
+"2dca8e37"
+],
+"u_33ff20c7":[
+"Tre parole condividono un argomento e una no. Toccala.",
+"33ff20c7"
+],
+"u_1e08cb7b":[
+"Tre vite. Ogni # risposte giuste di fila sali di un piano (A# → C#).",
+"1e08cb7b"
+],
+"u_96427629":[
+"I tuoi progressi sono salvati solo su questo dispositivo. Salvali in un file o trasferiscili su un altro dispositivo dalla schermata di backup.",
+"96427629"
+],
+"u_c58109e0":[
+"Una frase contiene un errore tipico. Tocca la parola colpevole.",
+"c58109e0"
+],
+"u_2e7c3973":[
+"Abbina # coppie in # round: lettura, ascolto e misto. Vince il tempo più veloce.",
+"2e7c3973"
+],
+"u_5413c723":[
+"Una parola cade e la metti nella sua scatola: in/on/at, make/do, for/since…",
+"5413c723"
+],
+"u_bf8a7393":[
+"Vedi altro ▾",
+"bf8a7393"
+],
+"u_450ae1dc":[
+"Vocabolario",
+"450ae1dc"
+],
+"u_7c04049f":[
+"Vocabolario per livello",
+"7c04049f"
+],
+"u_aa9e7d3c":[
+"corretti · # ancora da correggere",
+"aa9e7d3c"
+],
+"u_3ab48f6f":[
+"percentuale di successo complessiva su # risposte",
+"3ab48f6f"
+],
+"u_1d6d7b3a":[
+"test di livello",
+"1d6d7b3a"
+],
+"u_0c776f77":[
+"e scegli",
+"0c776f77"
+],
+"u_d80add67":[
+"Come trasferisco i miei progressi dal PC al telefono?",
+"d80add67"
+],
+"u_a1715b01":[
+"Ultimi #:",
+"a1715b01"
+],
+"u_e76afee8":[
+"⌨️ Scrivi",
+"e76afee8"
+],
+"u_f6c59b04":[
+"⏰ # da ripassare oggi",
+"f6c59b04"
+],
+"u_bbcb0bb3":[
+"⏰ Ripassa",
+"bbcb0bb3"
+],
+"u_87a74f0b":[
+"⏳ Tempo e frequenza (#)",
+"87a74f0b"
+],
+"u_5532db86":[
+"▶ Inizia (# di #)",
+"5532db86"
+],
+"u_1db859cf":[
+"◀ Home",
+"1db859cf"
+],
+"u_d6cf8360":[
+"◀ Indice",
+"d6cf8360"
+],
+"u_e8e44533":[
+"☀️ Chiaro",
+"e8e44533"
+],
+"u_3c2ede89":[
+"☑️ Scegli",
+"3c2ede89"
+],
+"u_34f0f31c":[
+"⚙️ Impostazioni",
+"34f0f31c"
+],
+"u_e706d425":[
+"⚙️ Personalizza",
+"e706d425"
+],
+"u_b794ca1c":[
+"⚠ Non hai ancora fatto il backup dei tuoi progressi.",
+"b794ca1c"
+],
+"u_c407eb54":[
+"⚡ Raffica",
+"c407eb54"
+],
+"u_30a88271":[
+"⚡ Sessione consigliata · # domande",
+"30a88271"
+],
+"u_4a2caabb":[
+"⚽ Tempo libero e sport (#)",
+"4a2caabb"
+],
+"u_f7553d67":[
+"✖ Sbagliate",
+"f7553d67"
+],
+"u_72cbad32":[
+"✨ Sì",
+"72cbad32"
+],
+"u_0e4f6d78":[
+"✨ No",
+"0e4f6d78"
+],
+"u_f29dca29":[
+"➕ Nuovo profilo…",
+"f29dca29"
+],
+"u_e00072d9":[
+"⬆ Importa un file",
+"e00072d9"
+],
+"u_3ed99722":[
+"⬇ Esporta i miei progressi",
+"3ed99722"
+],
+"u_268f1a33":[
+"🃏 Schede",
+"268f1a33"
+],
+"u_1c7eabc8":[
+"🌌 Classica",
+"1c7eabc8"
+],
+"u_bcd69fda":[
+"🌑 Nuova",
+"bcd69fda"
+],
+"u_4ccc7962":[
+"🌕 Padroneggiata",
+"4ccc7962"
+],
+"u_27a6408f":[
+"🌙 Scuro",
+"27a6408f"
+],
+"u_30d1dda2":[
+"🌳 Natura, animali e meteo (#)",
+"30d1dda2"
+],
+"u_0a6b9bbc":[
+"🍽️ Cibo e bevande (#)",
+"0a6b9bbc"
+],
+"u_cd07fcae":[
+"🎨 Aggettivi essenziali (#)",
+"cd07fcae"
+],
+"u_3a009158":[
+"🎮 Giochi",
+"3a009158"
+],
+"u_65c8893e":[
+"🎯 Orecchio da cecchino",
+"65c8893e"
+],
+"u_2647a5da":[
+"🏃 Verbi essenziali (#)",
+"2647a5da"
+],
+"u_9f7e8ea1":[
+"🏆 Errori corretti",
+"9f7e8ea1"
+],
+"u_50f6d170":[
+"🏔️ Scala la torre",
+"50f6d170"
+],
+"u_9621aacc":[
+"🏙️ La città (#)",
+"9621aacc"
+],
+"u_c624e899":[
+"🏠 La casa (#)",
+"c624e899"
+],
+"u_1b4afc45":[
+"🏠 Home",
+"1b4afc45"
+],
+"u_e04efdfc":[
+"🏠 Torna alla home",
+"e04efdfc"
+],
+"u_0b2557d3":[
+"🏷️ Per argomento",
+"0b2557d3"
+],
+"u_a5b0cdf9":[
+"👕 Abbigliamento (#)",
+"a5b0cdf9"
+],
+"u_a1bb7b09":[
+"👤 Profilo",
+"a1bb7b09"
+],
+"u_a6fdb472":[
+"👪 Persone e famiglia (#)",
+"a6fdb472"
+],
+"u_24eee8e1":[
+"👽 L'intruso",
+"24eee8e1"
+],
+"u_5f007bf2":[
+"💬 Espressioni utili (#)",
+"5f007bf2"
+],
+"u_38a0d46e":[
+"💼 Lavoro e studio (#)",
+"38a0d46e"
+],
+"u_d7f4c7f9":[
+"💾 Backup",
+"d7f4c7f9"
+],
+"u_b902517b":[
+"💾 Backup e sincronizzazione",
+"b902517b"
+],
+"u_35fb25df":[
+"📊 Progressi di @",
+"35fb25df"
+],
+"u_a02876e5":[
+"📋 Vedi l'elenco",
+"a02876e5"
+],
+"u_b7e0b0b9":[
+"📚 Vocabolario",
+"b7e0b0b9"
+],
+"u_d70570a1":[
+"📦 Scatole di smistamento",
+"d70570a1"
+],
+"u_7a60a96d":[
+"📱 Oggetti e tecnologia (#)",
+"7a60a96d"
+],
+"u_c7d94934":[
+"📲 Installa l'app",
+"c7d94934"
+],
+"u_e972de6b":[
+"🔀 Misto",
+"e972de6b"
+],
+"u_20b163c0":[
+"🔁 Ripassa il vocabolario (# da fare)",
+"20b163c0"
+],
+"u_964c0762":[
+"🔁 Ripasso del vocabolario",
+"964c0762"
+],
+"u_c45df90c":[
+"🔊 Ascolta la frase d'esempio quando rispondi",
+"c45df90c"
+],
+"u_5be24c76":[
+"🔊 Ascolta la parola quando compare",
+"5be24c76"
+],
+"u_e1d57734":[
+"🔗 Tabellone lampo",
+"e1d57734"
+],
+"u_43e825f4":[
+"🔤 Per lettera",
+"43e825f4"
+],
+"u_9019e05a":[
+"🕵️ Il chirurgo",
+"9019e05a"
+],
+"u_5b59c83d":[
+"🗑 Elimina i progressi di @",
+"5b59c83d"
+],
+"u_79e1959e":[
+"🗺️ Scegli da dove iniziare",
+"79e1959e"
+],
+"u_559746f7":[
+"🚀 Futuristica",
+"559746f7"
+],
+"u_afabcc98":[
+"🚆 Trasporti e viaggi (#)",
+"afabcc98"
+],
+"u_4cc14626":[
+"🛒 Acquisti e denaro (#)",
+"4cc14626"
+],
+"u_a77e8f04":[
+"🧩 Buco al volo",
+"a77e8f04"
+],
+"u_62495ffa":[
+"🧩 Parole grammaticali (#)",
+"62495ffa"
+],
+"u_e85021b3":[
+"🧱 Le basi",
+"e85021b3"
+],
+"u_7c814c9f":[
+"🫀 Corpo e salute (#)",
+"7c814c9f"
+],
+"u_a474e249":[
+"🇬🇧 EOI inglese ▾",
+"a474e249"
+],
+"u_00943388":[
+"Lingua",
+"00943388"
+],
+"u_add12ca7":[
+"Lingua dell'interfaccia",
+"add12ca7"
+],
+"u_8fcd9e54":[
+"Grammatica e uso",
+"8fcd9e54"
+],
+"u_79022388":[
+"Comprensione scritta",
+"79022388"
+],
+"u_df399a36":[
+"Comprensione orale",
+"df399a36"
+],
+"u_e01dc9ea":[
+"Produzione scritta",
+"e01dc9ea"
+],
+"u_f2871413":[
+"Produzione orale",
+"f2871413"
+],
+"u_4e76f080":[
+"Mediazione",
+"4e76f080"
+],
+"u_50e47a28":[
+"Esempi di formato",
+"50e47a28"
+],
+"u_d4eb3a5c":[
+"Simulazione d'esame EOI",
+"d4eb3a5c"
+],
+"u_d07ddc11":[
+"⏹ Interrompi la registrazione",
+"d07ddc11"
+],
+"u_1c67b95c":[
+"Il microfono è bloccato.\nClicca sul lucchetto 🔒 accanto all'indirizzo web, consenti il microfono e ricarica la pagina.",
+"1c67b95c"
+],
+"u_6cc0638f":[
+"Nessun microfono rilevato. Collegane uno e riprova.",
+"6cc0638f"
+],
+"u_c1af3de8":[
+"Un altro programma sta usando il microfono. Chiudilo e riprova.",
+"c1af3de8"
+],
+"u_cfc2abc4":[
+"Il microfono non può essere usato in questo browser. Prova Chrome o Edge.",
+"cfc2abc4"
+],
+"u_d66eb93e":[
+"Vuoi uscire da Fonora?",
+"d66eb93e"
+],
+"u_f6deeae5":[
+"Tocca per ascoltare",
+"f6deeae5"
+],
+"u_84cf1803":[
+"🔊 Tocca un esempio in inglese (quello con l'altoparlante) per ascoltarlo. Ascoltali prima di iniziare.",
+"84cf1803"
+],
+"u_10ed6488":[
+"💡 Spiegazione ▾",
+"10ed6488"
+],
+"u_ae2901f1":[
+"💡 Spiegazione ▴",
+"ae2901f1"
+],
+"u_0fff014a":[
+"Ben fatto!",
+"0fff014a"
+],
+"u_7c58b497":[
+"Corretto!",
+"7c58b497"
+],
+"u_6822ef92":[
+"Uscire dal modulo? I tuoi progressi sono salvati e potrai riprendere da dove eri rimasto.",
+"6822ef92"
+],
+"u_ac4b8d63":[
+"🔊 Ascolta la frase intera",
+"ac4b8d63"
+],
+"u_3005a4e9":[
+"Frase intera:",
+"3005a4e9"
+],
+"u_1012f449":[
+"Com'è andata?",
+"1012f449"
+],
+"u_e02fa525":[
+"🔁 Devo ripeterla di più",
+"e02fa525"
+],
+"u_76e43f40":[
+"Trascrizione",
+"76e43f40"
+],
+"u_de66f8e5":[
+"Salva e continua ▶",
+"de66f8e5"
+],
+"u_4cbb8982":[
+"Il tuo livello stimato per abilità",
+"4cbb8982"
+],
+"u_ada9db57":[
+"Livello",
+"ada9db57"
+],
+"u_be605b5a":[
+"Dettagli",
+"be605b5a"
+],
+"u_ac0c07ec":[
+"↺ Ripeti il modulo",
+"ac0c07ec"
+],
+"u_7f2e4805":[
+"Comprensione scritta",
+"7f2e4805"
+],
+"u_8632931c":[
+"Comprensione orale",
+"8632931c"
+],
+"u_c6ff58b5":[
+"Produzione e interazione scritte",
+"c6ff58b5"
+],
+"u_1d3afee6":[
+"Produzione e interazione orali",
+"1d3afee6"
+],
+"u_89e5007c":[
+"Non saprai se hai ragione fino alla fine, come nell'esame vero.",
+"89e5007c"
+],
+"u_a97f6128":[
+"Inizia l'esame ▶",
+"a97f6128"
+],
+"u_088e0902":[
+"Consegna e continua ▶",
+"088e0902"
+],
+"u_d94b0965":[
+"Gira",
+"d94b0965"
+],
+"u_f2567eb4":[
+"❌ Non me lo ricordavo",
+"f2567eb4"
+],
+"u_37e68ff0":[
+"✅ Lo sapevo",
+"37e68ff0"
+],
+"u_f5719472":[
+"Giorno",
+"f5719472"
+],
+"u_7cb18b18":[
+"Simulazioni d'esame",
+"7cb18b18"
+],
+"u_bcc47609":[
+"Data",
+"bcc47609"
+],
+"u_f0a01001":[
+"Esame",
+"f0a01001"
+],
+"u_c7589dbf":[
+"Risultato",
+"c7589dbf"
+],
+"u_0e0025ac":[
+"Sicuro? Premi di nuovo",
+"0e0025ac"
+],
+"u_b18e73e6":[
+"Il tuo nuovo soprannome:",
+"b18e73e6"
+],
+"u_bdcb072d":[
+"Esiste già un profilo con quel soprannome.",
+"bdcb072d"
+],
+"u_5331e87b":[
+"Terminare la sessione adesso?",
+"5331e87b"
+],
+"u_3ae537fe":[
+"✔ Ben fatto! Attenzione agli accenti.",
+"3ae537fe"
+],
+"u_00bb64f8":[
+"✔ Corretto!",
+"00bb64f8"
+],
+"u_a67ce71e":[
+"◀ Torna a Le basi",
+"a67ce71e"
+],
+"u_3c0aeaf4":[
+"Le basi ·",
+"3c0aeaf4"
+],
+"u_14850702":[
+"Ogni argomento ha # o # scatole.",
+"14850702"
+],
+"u_6fa410b5":[
+"⏱ A tempo · # s",
+"6fa410b5"
+],
+"u_fa00ce67":[
+"📦 In quale scatola va?",
+"fa00ce67"
+],
+"u_0b057a3d":[
+"✔ Ben fatto!",
+"0b057a3d"
+],
+"u_a9931f07":[
+"Tu dici:",
+"a9931f07"
+],
+"u_07e89745":[
+"⚡ È giusta o è una trappola?",
+"07e89745"
+],
+"u_6bb96563":[
+"Era una trappola. In realtà:",
+"6bb96563"
+],
+"u_418d5248":[
+"👽 Qual è l'intruso?",
+"418d5248"
+],
+"u_f929592f":[
+"Tre condividono un argomento. Tocca quello che non c'entra.",
+"f929592f"
+],
+"u_9db3a7a1":[
+"✖ Quello no.",
+"9db3a7a1"
+],
+"u_fe83e535":[
+"L'intruso era",
+"fe83e535"
+],
+"u_f1c7b270":[
+"🧩 Completa la frase",
+"f1c7b270"
+],
+"u_5fae63d3":[
+"🔊 Ascolta la frase",
+"5fae63d3"
+],
+"u_10c2ff0a":[
+"Piano di partenza",
+"10c2ff0a"
+],
+"u_9a636a24":[
+"🎧 Ascolta e scegli il significato",
+"9a636a24"
+],
+"u_d8dedaf7":[
+"🇬🇧 Che cosa significa?",
+"d8dedaf7"
+],
+"u_4945576d":[
+"🕵️ Scova la trappola",
+"4945576d"
+],
+"u_35c23856":[
+"Questa frase contiene un errore di grammatica. Tocca la parola colpevole.",
+"35c23856"
+],
+"u_b3297de7":[
+"✔ Ci sei riuscito!",
+"b3297de7"
+],
+"u_1f54d75b":[
+"✖ L'errore era nella parola segnata con 🎯.",
+"1f54d75b"
+],
+"u_c2ca9f34":[
+"Frase corretta:",
+"c2ca9f34"
+],
+"u_c1627bd5":[
+"Ogni errore aggiunge # secondi. Vince il tempo più basso.",
+"c1627bd5"
+],
+"u_eaf858ec":[
+"Abbina ogni parola inglese al suo significato spagnolo.",
+"eaf858ec"
+],
+"u_1fdf4bed":[
+"Premi 🔊, ascolta la parola e abbinala al suo significato spagnolo.",
+"1fdf4bed"
+],
+"u_183116a5":[
+"Premi 🔊, ascolta la parola e abbinala alla parola inglese scritta.",
+"183116a5"
+],
+"u_39d0fed8":[
+"🔗 Abbina le coppie",
+"39d0fed8"
+],
+"u_14df2f4f":[
+"Tocca un elemento per colonna.",
+"14df2f4f"
+],
+"u_19f8cf1f":[
+"🔗 Tabellone lampo ·",
+"19f8cf1f"
+],
+"u_f02e68aa":[
+"s di gioco +",
+"f02e68aa"
+],
+"u_a5fe5b7d":[
+"s per",
+"a5fe5b7d"
+],
+"u_86b7bef7":[
+"🏆 Nuovo record!",
+"86b7bef7"
+],
+"u_157c853e":[
+"Il tuo miglior tempo:",
+"157c853e"
+],
+"u_ac4f8e9a":[
+"Da ripassare (già nel tuo ripasso)",
+"ac4f8e9a"
+],
+"u_61f3f80d":[
+"Cambia livello",
+"61f3f80d"
+],
+"u_a770d921":[
+"🎯 Quale hai sentito?",
+"a770d921"
+],
+"u_38953454":[
+"✔ Ben sentito!",
+"38953454"
+],
+"u_f54eec01":[
+"). L'altra:",
+"f54eec01"
+],
+"u_3cf2c163":[
+"🔊 Entrambe, lentamente",
+"3cf2c163"
+],
+"u_6f6b7872":[
+"Facoltativi e veloci. Non contano nei tuoi moduli. Ciò che sbagli torna nel tuo ripasso.",
+"6f6b7872"
+],
+"u_73fd5a0f":[
+"Scegli l'argomento che vuoi esercitare.",
+"73fd5a0f"
+],
+"u_7c82ce12":[
+"in questo livello.",
+"7c82ce12"
+],
+"u_fe834ad6":[
+"Il tuo miglior punteggio qui:",
+"fe834ad6"
+],
+"u_64ddb804":[
+"Non hai ancora un punteggio in questo livello",
+"64ddb804"
+],
+"u_3d1682c5":[
+"e modalità",
+"3d1682c5"
+],
+"u_d6363edf":[
+"Non ci sono abbastanza parole in questo livello per giocare.",
+"d6363edf"
+],
+"u_89b96ee1":[
+"⬆ Sali al piano",
+"89b96ee1"
+],
+"u_f5b45d5a":[
+"🔁 L'ho aggiunta al tuo ripasso.",
+"f5b45d5a"
+],
+"u_7c8ca8bb":[
+"· a tempo",
+"7c8ca8bb"
+],
+"u_1816d9eb":[
+"⏱ Tempo scaduto!",
+"1816d9eb"
+],
+"u_5cdbaff2":[
+"Frasi corrette da ripassare",
+"5cdbaff2"
+],
+"u_1a3a8d46":[
+"Telefono Android",
+"1a3a8d46"
+],
+"u_0abe5e1a":[
+"\". Conservalo in un posto sicuro o trasferiscilo all'altro dispositivo.",
+"0abe5e1a"
+],
+"u_3fdb90f1":[
+"Progressi EOI inglese",
+"3fdb90f1"
+],
+"u_0ea3e9c9":[
+"Esportazione annullata.",
+"0ea3e9c9"
+],
+"u_b8c6c79d":[
+"versione precedente",
+"b8c6c79d"
+],
+"u_0b893c68":[
+"non valido",
+"0b893c68"
+],
+"u_2ac60868":[
+"Parole in studio",
+"2ac60868"
+],
+"u_1829754f":[
+"Ultimo giorno",
+"1829754f"
+],
+"u_d259bbe9":[
+"Simulazioni d'esame",
+"d259bbe9"
+],
+"u_4518080a":[
+"✅ Progressi sostituiti con quelli del file.",
+"4518080a"
+],
+"u_c2a75b30":[
+"✅ Progressi uniti: ora questo dispositivo contiene ciò che hai studiato su entrambi.",
+"c2a75b30"
+],
+"u_6b6fec92":[
+"⚠ Sicuro? Premi di nuovo",
+"6b6fec92"
+],
+"u_415f187a":[
+"Importazione annullata. Non è stato modificato nulla.",
+"415f187a"
+],
+"u_17c10ffb":[
+"✔ Ultimo backup: oggi.",
+"17c10ffb"
+],
+"u_aad0fa4c":[
+"✔ Ultimo backup: ieri.",
+"aad0fa4c"
+],
+"u_6a4cf4d4":[
+"⚠ Quel file non è un file dei progressi di questa app.",
+"6a4cf4d4"
+],
+"u_bc988521":[
+"↩ I progressi sono stati ripristinati com'erano prima dell'ultima importazione.",
+"bc988521"
+],
+"u_28f78f25":[
+"⚠ Impossibile annullare.",
+"28f78f25"
+],
+"u_4bf00eae":[
+"segna la frase",
+"4bf00eae"
+],
+"u_2e3a0a88":[
+"scrivi la frase scegliendo tra diverse",
+"2e3a0a88"
+],
+"u_dae8f7cd":[
+"🏆 Frase padroneggiata! Senza alcun aiuto.",
+"dae8f7cd"
+],
+"u_9721316e":[
+"⬆ Passi al metodo",
+"9721316e"
+],
+"u_cd5c48a2":[
+"Resti al metodo",
+"cd5c48a2"
+],
+"u_307e277c":[
+"Questa frase tornerà.",
+"307e277c"
+],
+"u_ae6dbec1":[
+"⬇ Torni al metodo",
+"ae6dbec1"
+],
+"u_5750c879":[
+"): più aiuto, per fissarla.",
+"5750c879"
+],
+"u_b28a728f":[
+"✅ Ben fatto!",
+"b28a728f"
+],
+"u_356cdc08":[
+"❌ Non ancora.",
+"356cdc08"
+],
+"u_111ac908":[
+"Frase:",
+"111ac908"
+],
+"u_cbfcd0e4":[
+"Ascolta quante volte vuoi.",
+"cbfcd0e4"
+],
+"u_83dc62ca":[
+"Segna la frase che hai sentito:",
+"83dc62ca"
+],
+"u_b95eada4":[
+"Quella giusta ha un ✔.",
+"b95eada4"
+],
+"u_12326b1a":[
+"Una di queste frasi è quella che senti. Scrivila:",
+"12326b1a"
+],
+"u_fe195b9c":[
+"Scrivi ciò che senti:",
+"fe195b9c"
+],
+"u_7fa99163":[
+"Hai azzeccato",
+"7fa99163"
+],
+"u_27459fe5":[
+"% delle parole.",
+"27459fe5"
+],
+"u_b5b100a1":[
+"Ascolta il frammento e segna la parola che senti:",
+"b5b100a1"
+],
+"u_190b5301":[
+"🔁 Riascolta il frammento",
+"190b5301"
+],
+"u_9c13fafd":[
+"Nessun errore.",
+"9c13fafd"
+],
+"u_192488a0":[
+"❌ Non quella. Riascolta il frammento e riprova.",
+"192488a0"
+],
+"u_44caefee":[
+"Ascolta ogni frammento e scrivilo (non vedi la frase):",
+"44caefee"
+],
+"u_cc246c25":[
+"Frammenti con errori:",
+"cc246c25"
+],
+"u_8c576104":[
+"Tutti i frammenti giusti.",
+"8c576104"
+],
+"u_14bc06d7":[
+"Scala di frasi",
+"14bc06d7"
+],
+"u_fe67add7":[
+"🪜 Scala di frasi ·",
+"fe67add7"
+],
+"u_49ddd875":[
+"Metodo",
+"49ddd875"
+],
+"u_97612c67":[
+"· 🏆 l'hai padroneggiata",
+"97612c67"
+],
+"u_848e6d1e":[
+"La stessa frase, esercitata con",
+"848e6d1e"
+],
+"u_0e6f1c44":[
+"cinque metodi",
+"0e6f1c44"
+],
+"u_ddfff476":[
+", dal più assistito al meno assistito. Il tuo sistema di ripetizione: più la ripeti, meno aiuto ti serve.",
+"ddfff476"
+],
+"u_5b7e37f6":[
+"Metodo #",
+"5b7e37f6"
+],
+"u_f9225dca":[
+": senti la frase e segni quella giusta tra diverse.",
+"f9225dca"
+],
+"u_ba27c347":[
+": senti la frase, ne vedi diverse e scrivi quella giusta.",
+"ba27c347"
+],
+"u_7e057db8":[
+": senti un frammento e lo scrivi senza vedere nulla.",
+"7e057db8"
+],
+"u_4b1ad675":[
+": senti solo la frase intera e la scrivi.",
+"4b1ad675"
+],
+"u_db64f8d3":[
+"Scala di grammatica",
+"db64f8d3"
+],
+"u_c064b38d":[
+"🏆 Frase padroneggiata!",
+"c064b38d"
+],
+"u_75e19063":[
+"⬆ Sali al passo",
+"75e19063"
+],
+"u_c1860106":[
+"(più trappole",
+"c1860106"
+],
+"u_bf35bbca":[
+"e ora al contrario",
+"bf35bbca"
+],
+"u_b092b587":[
+"Resti al passo #. Questa frase tornerà.",
+"b092b587"
+],
+"u_12bcfac7":[
+"⬇ Scendi al passo",
+"12bcfac7"
+],
+"u_810e0c91":[
+"per fissarla.",
+"810e0c91"
+],
+"u_f308e3ab":[
+"Traduci in",
+"f308e3ab"
+],
+"u_3b50e11d":[
+"Tocca per rimuoverlo",
+"3b50e11d"
+],
+"u_3b971fbf":[
+"Tocca le tessere qui sotto per costruire la frase…",
+"3b971fbf"
+],
+"u_b66daeae":[
+"↺ Ricomincia",
+"b66daeae"
+],
+"u_f751dfc0":[
+"La tua frase:",
+"f751dfc0"
+],
+"u_00d7edfa":[
+"Vedi una frase e",
+"00d7edfa"
+],
+"u_5a25ed6c":[
+"la ricostruisci",
+"5a25ed6c"
+],
+"u_2da0c98f":[
+"nell'altra lingua toccando le tessere.",
+"2da0c98f"
+],
+"u_db38e4d3":[
+"anche",
+"db38e4d3"
+],
+"u_da33d83f":[
+"un po'",
+"da33d83f"
+],
+"u_4d9dbb12":[
+"Ascolta e ricostruisci",
+"4d9dbb12"
+],
+"u_4436a637":[
+"🎧 Ascolta e ricostruisci",
+"4436a637"
+],
+"u_9fafeef0":[
+"Non vedrai l'inglese. Ascolta ogni frammento e segna il suo significato in spagnolo. Alla fine, rimetti in ordine la frase che hai sentito.",
+"9fafeef0"
+],
+"u_14e8b388":[
+"❌ La risposta era «",
+"14e8b388"
+],
+"u_785b3f6c":[
+"Ultimo passo: rimetti in ordine la frase che hai sentito",
+"785b3f6c"
+],
+"u_2cc56deb":[
+"Tocca le tessere nell'ordine in cui hanno suonato…",
+"2cc56deb"
+],
+"u_0b5d78e4":[
+"In inglese suonava:",
+"0b5d78e4"
+],
+"u_5830baba":[
+"Qui",
+"5830baba"
+],
+"u_a6d221c5":[
+"non leggi l'inglese",
+"a6d221c5"
+],
+"u_0e907b28":[
+"I frammenti vengono letti con la voce del tuo browser. Se sbagli più di un frammento su cinque, la frase torna.",
+"0e907b28"
+],
+"u_5aff887a":[
+"🎧 Ascolta e segna la frase corretta",
+"5aff887a"
+],
+"u_8364f81d":[
+"✖ Sbagliato. Quella che è stata letta ha un ✔.",
+"8364f81d"
+],
+"u_a92fc87f":[
+"🧩 Ascolta e ordina la frase",
+"a92fc87f"
+],
+"u_112c8661":[
+"Tocca le parole nell'ordine in cui le senti…",
+"112c8661"
+],
+"u_96081672":[
+"🔎 Trova l'errore: tocca la parola sbagliata",
+"96081672"
+],
+"u_ecbe99d2":[
+"La frase contiene un errore di grammatica. Toccala.",
+"ecbe99d2"
+],
+"u_20b12dd3":[
+"✅ L'hai trovato!",
+"20b12dd3"
+],
+"u_1d254f91":[
+"❌ L'errore era nella parola segnata.",
+"1d254f91"
+],
+"u_3cd269ab":[
+"✍️ Dettato: ascolta e scrivi la frase",
+"3cd269ab"
+],
+"u_0c9914ae":[
+"✅ Perfetto!",
+"0c9914ae"
+],
+"u_e1689928":[
+"❌ Hai azzeccato",
+"e1689928"
+],
+"u_248420d3":[
+"Vocabolario per livello A#–C#",
+"248420d3"
+],
+"u_28972975":[
+"Le stesse #,# parole, invertite",
+"28972975"
+],
+"u_5ffbaded":[
+"Alfabeto con ñ, numeri, date, orari, denaro",
+"5ffbaded"
+],
+"u_a401b700":[
+"Grammatica A#–C#",
+"a401b700"
+],
+"u_23c48413":[
+"Lezioni ed esercizi di grammatica spagnola",
+"23c48413"
+],
+"u_c6570e7a":[
+"Suoni e pronuncia",
+"c6570e7a"
+],
+"u_85b7db51":[
+"Vocali, ñ, rr, j, z/c, b/v, h muta, accento",
+"85b7db51"
+],
+"u_fc5348d7":[
+"Scala di frasi e Ricostruisci",
+"fc5348d7"
+],
+"u_6c345f7b":[
+"Con le frasi d'esempio",
+"6c345f7b"
+],
+"u_2c4e5caa":[
+"Ascolto",
+"2c4e5caa"
+],
+"u_1314d508":[
+"Audio in spagnolo per livello",
+"1314d508"
+],
+"u_b7df428c":[
+"Lettura",
+"b7df428c"
+],
+"u_d55634d2":[
+"Testi in spagnolo per livello",
+"d55634d2"
+],
+"u_e3df96be":[
+"Scrivere e parlare",
+"e3df96be"
+],
+"u_4f9ba8ff":[
+"Produzione per livello",
+"4f9ba8ff"
+],
+"u_8ef42bc9":[
+"Ti dice da dove iniziare",
+"8ef42bc9"
+],
+"u_1112231b":[
+"Simulazioni d'esame A#–C#",
+"1112231b"
+],
+"u_6214ecf2":[
+"Esame completo con punteggio e livello",
+"6214ecf2"
+],
+"u_214be0d4":[
+"Giochi di apprendimento",
+"214be0d4"
+],
+"u_4573bf11":[
+"I # giochi e gli errori corretti",
+"4573bf11"
+],
+"u_ea140749":[
+"Ripetizione distanziata per il corso",
+"ea140749"
+],
+"u_3139abbb":[
+"Notizie per livello",
+"3139abbb"
+],
+"u_d9090036":[
+"Notizie in spagnolo adattate",
+"d9090036"
+],
+"u_cf8c2142":[
+"Corso in costruzione.",
+"cf8c2142"
+],
+"u_386b74b9":[
+"moduli pronti",
+"386b74b9"
+],
+"u_71bf9040":[
+"· Prossimamente",
+"71bf9040"
+],
+"u_5f6b0a23":[
+"🇬🇧 Torna al corso di inglese",
+"5f6b0a23"
+],
+"u_fb09c0b6":[
+"Si apre modulo per modulo; qui vedi cosa c'è e cosa manca.",
+"fb09c0b6"
+],
+"u_68b52040":[
+"Misura ogni abilità separatamente: grammatica, vocabolario, lettura, ascolto e, con un'autovalutazione, espressione orale.",
+"68b52040"
+],
+"u_65bbf18d":[
+"Le domande vanno dalla più facile (A#) alla più difficile (C#). È normale non conoscerne molte alla fine: non tirare a indovinare, falsa il risultato.",
+"65bbf18d"
+],
+"u_5369119b":[
+"Nell'ascolto e nel dettato puoi riascoltare l'audio, ma cerca di limitarti a # volte, come all'esame.",
+"5369119b"
+],
+"u_83e5abc7":[
+"Alla fine vedrai il tuo livello stimato in ogni abilità. Puoi ripetere il test quando vuoi per misurare i tuoi progressi.",
+"83e5abc7"
+],
+"u_6e3f4ab9":[
+"# di # · ✅ #",
+"6e3f4ab9"
+],
+"u_10208476":[
+"✖ Esci dal modulo",
+"10208476"
+],
+"u_ea4ac335":[
+"🇬🇧 Come si dice in spagnolo?",
+"ea4ac335"
+],
+"u_1c08a383":[
+"📚 Livello A#",
+"1c08a383"
+],
+"u_b590eaee":[
+"Tocca una scheda per ascoltarla. «Esercitati» ti interroga su quelle parole.",
+"b590eaee"
+],
+"u_0bc8973b":[
+"Ogni scheda apre un livello. Se non sei sicuro, inizia dal test di livello.",
+"0bc8973b"
+],
+"u_bbd6aff2":[
+"Indice",
+"bbd6aff2"
+],
+"u_f656aa22":[
+"Tutte · Nuove · Da ripassare oggi · Sbagliate.",
+"f656aa22"
+],
+"u_b9ed9a24":[
+"Quali parole",
+"b9ed9a24"
+],
+"u_fd5b2ae2":[
+"#) Esporta su un dispositivo · #) Trasferisci il file · #) Importa → Unisci sull'altro.",
+"fd5b2ae2"
+],
+"u_9c4b7f61":[
+"Parole che sbagliavi e che ora hai azzeccato # volte di fila.",
+"9c4b7f61"
+],
+"u_ccfc2934":[
+"✔ ⏱ A tempo · # s",
+"ccfc2934"
+],
+"u_a77ff6c7":[
+"Aiuto: Raffica",
+"a77ff6c7"
+],
+"u_e679247d":[
+"# di #",
+"e679247d"
+],
+"u_00a4c283":[
+"Simulazioni d'esame EOI",
+"00a4c283"
+],
+"u_f7345ff7":[
+"Simulazione d'esame A#",
+"f7345ff7"
+],
+"u_12de7b38":[
+"Simulazione d'esame B#",
+"12de7b38"
+],
+"u_71c39244":[
+"Simulazione d'esame C#",
+"71c39244"
+],
+"u_73b97fda":[
+"Simulazione d'esame EOI · # esercizi",
+"73b97fda"
+],
+"u_97cfa8af":[
+"📝 Simulazione d'esame A#",
+"97cfa8af"
+],
+"u_06a6ef4b":[
+"# modulo · # completati",
+"06a6ef4b"
+],
+"u_ce37b969":[
+"Parte # di #: Comprensione scritta",
+"ce37b969"
+],
+"u_1690ae80":[
+", ritagliata e scurita. Bandiere:",
+"1690ae80"
+],
+"u_3c57a4b3":[
+"# parole in questo livello. Non hai ancora un punteggio in questo livello e modalità.",
+"3c57a4b3"
+],
+"u_335ae60a":[
+"Durerà circa",
+"335ae60a"
+],
+"u_8ef759d7":[
+"Ogni audio può essere riprodotto solo",
+"8ef759d7"
+],
+"u_706c6355":[
+"Per superare l'esame (APTO) servono almeno",
+"706c6355"
+],
+"u_27526998":[
+"# % in ogni parte",
+"27526998"
+],
+"u_7753a32a":[
+"Scrittura, orale e mediazione vengono valutati alla fine: puoi autovalutarti con la griglia.",
+"7753a32a"
+],
+"u_fde6f38a":[
+"Esame completo di livello A2 con le cinque parti EOI. Calcola circa # ore in totale. Fallo tutto d'un fiato o parte per parte in giorni diversi.",
+"fde6f38a"
+],
+"u_2441b788":[
+"Esame completo di livello B1 con le cinque parti EOI. Calcola circa # ore in totale. Fallo tutto d'un fiato o parte per parte in giorni diversi.",
+"2441b788"
+],
+"u_3cd35684":[
+"Esame completo di livello B2 con le cinque parti EOI. Calcola circa # ore in totale. Fallo tutto d'un fiato o parte per parte in giorni diversi.",
+"3cd35684"
+],
+"u_a5c93e3c":[
+"Esame completo di livello C1 con le cinque parti EOI. Calcola circa # ore in totale. Fallo tutto d'un fiato o parte per parte in giorni diversi.",
+"a5c93e3c"
+],
+"u_bede5ebf":[
+"Esame completo di livello C2 con le cinque parti EOI. Calcola circa # ore in totale. Fallo tutto d'un fiato o parte per parte in giorni diversi.",
+"bede5ebf"
+],
+"u_3d9be9c5":[
+"Inglese",
+"3d9be9c5"
+],
+"u_2001ca08":[
+"Spagnolo",
+"2001ca08"
+],
+"u_2a49d2cf":[
+"in inglese",
+"2a49d2cf"
+],
+"u_59662b45":[
+"in spagnolo",
+"59662b45"
+],
+"u_fc1590c8":[
+"🇬🇧 Inglese",
+"fc1590c8"
+],
+"u_99a29c11":[
+"🇪🇸 Spagnolo",
+"99a29c11"
+],
+"u_feace20d":[
+"Inglese → Spagnolo",
+"feace20d"
+],
+"u_e0094ba0":[
+"Spagnolo → Inglese",
+"e0094ba0"
+],
+"u_af15e6fd":[
+"Misto",
+"af15e6fd"
+],
+"u_b6d15067":[
+"✓ Inglese → Spagnolo · ✓ Spagnolo → Inglese (più difficile) · ✓ Misto",
+"b6d15067"
+],
+"u_501df0fc":[
+"Premi 🔊 per ascoltare ogni parola in inglese, in spagnolo o la frase d'esempio.",
+"501df0fc"
+],
+"u_26ddead8":[
+"Esempio",
+"26ddead8"
+],
+"u_b0617aec":[
+"sostantivo",
+"b0617aec"
+],
+"u_61d5c2b9":[
+"verbo",
+"61d5c2b9"
+],
+"u_6cdfe637":[
+"aggettivo",
+"6cdfe637"
+],
+"u_52f43b88":[
+"avverbio",
+"52f43b88"
+],
+"u_f1038f65":[
+"preposizione",
+"f1038f65"
+],
+"u_a0e0af81":[
+"pronome",
+"a0e0af81"
+],
+"u_ed9592f1":[
+"congiunzione",
+"ed9592f1"
+],
+"u_c41d8507":[
+"determinante",
+"c41d8507"
+],
+"u_413b54cf":[
+"numero",
+"413b54cf"
+],
+"u_c288502e":[
+"interiezione",
+"c288502e"
+],
+"u_249a26cf":[
+"phrasal verb",
+"249a26cf"
+],
+"u_086720f7":[
+"espressione",
+"086720f7"
+],
+"u_687f626d":[
+"👪 Persone e famiglia",
+"687f626d"
+],
+"u_042a2b2e":[
+"🫀 Corpo e salute",
+"042a2b2e"
+],
+"u_33ed06e2":[
+"🏠 La casa",
+"33ed06e2"
+],
+"u_bf044d42":[
+"📱 Oggetti e tecnologia",
+"bf044d42"
+],
+"u_9a0b64c3":[
+"🍽️ Cibo e bevande",
+"9a0b64c3"
+],
+"u_3fa03360":[
+"👕 Abbigliamento",
+"3fa03360"
+],
+"u_fb3765dd":[
+"🛒 Acquisti e denaro",
+"fb3765dd"
+],
+"u_58ad3f9c":[
+"🏙️ La città",
+"58ad3f9c"
+],
+"u_d357185b":[
+"🚆 Trasporti e viaggi",
+"d357185b"
+],
+"u_808b8d3e":[
+"💼 Lavoro e studio",
+"808b8d3e"
+],
+"u_17e5c15b":[
+"⚽ Tempo libero e sport",
+"17e5c15b"
+],
+"u_91ffa615":[
+"🌳 Natura, animali e meteo",
+"91ffa615"
+],
+"u_56b13718":[
+"⏳ Tempo e frequenza",
+"56b13718"
+],
+"u_5dae2c68":[
+"💭 Idee e concetti",
+"5dae2c68"
+],
+"u_14558f5d":[
+"🏃 Verbi essenziali",
+"14558f5d"
+],
+"u_455cd653":[
+"🎨 Aggettivi essenziali",
+"455cd653"
+],
+"u_56f18bab":[
+"🧩 Parole grammaticali",
+"56f18bab"
+],
+"u_eb715676":[
+"💬 Espressioni utili",
+"eb715676"
+],
+"u_5bcb8648":[
+"Quelle che hai sbagliato",
+"5bcb8648"
+],
+"u_47a1ddc9":[
+"Nuove",
+"47a1ddc9"
+],
+"u_d0a3eaee":[
+"In apprendimento",
+"d0a3eaee"
+],
+"u_c2b7bead":[
+"Padroneggiate",
+"c2b7bead"
+],
+"u_9b5a1d3f":[
+"🔊 Ascolta",
+"9b5a1d3f"
+],
+"u_dd30c5e6":[
+"Ascolta",
+"dd30c5e6"
+],
+"u_d77b65c9":[
+"Termina",
+"d77b65c9"
+],
+"u_733094c8":[
+"✖ Termina",
+"733094c8"
+],
+"u_c4d83a3b":[
+"Avanti",
+"c4d83a3b"
+],
+"u_d96b9fd1":[
+"Avanti ▶",
+"d96b9fd1"
+],
+"u_d2f0c59e":[
+"Verifica",
+"d2f0c59e"
+],
+"u_462c0739":[
+"✅ Verifica",
+"462c0739"
+],
+"u_328e110e":[
+"Sonia (britannica)",
+"328e110e"
+],
+"u_03b69f8b":[
+"Ryan (britannico)",
+"03b69f8b"
+],
+"u_736b7f72":[
+"Libby (britannica)",
+"736b7f72"
+],
+"u_44a6d6a0":[
+"Thomas (britannico)",
+"44a6d6a0"
+],
+"u_8b19f5de":[
+"Connor (irlandese)",
+"8b19f5de"
+],
+"u_5789b5e0":[
+"Elvira (spagnola)",
+"5789b5e0"
+],
+"u_feb49841":[
+"Álvaro (spagnolo)",
+"feb49841"
+],
+"u_29c4996a":[
+"NON SUPERATO",
+"29c4996a"
+],
+"u_105a70c1":[
+"🔊 Tocca un esempio in inglese (quello con l'altoparlante) per ascoltarlo.",
+"105a70c1"
+],
+"u_607c25df":[
+"🎉 Round # di # completato",
+"607c25df"
+],
+"u_f7dbcb9a":[
+"#% corrette",
+"f7dbcb9a"
+],
+"u_990a887c":[
+"Hai fatto # esercizi su #. I tuoi progressi sono salvati.",
+"990a887c"
+],
+"u_11d1f96b":[
+"⏸ Fermati qui",
+"11d1f96b"
+],
+"u_608ae487":[
+"✖ Sbagliato. La risposta era: «",
+"608ae487"
+],
+"u_e05a7710":[
+"Valida anche: #",
+"e05a7710"
+],
+"u_0735d46d":[
+"Scrivi qui ciò che senti…",
+"0735d46d"
+],
+"u_fb1beeb9":[
+"Il confronto vocale non si è caricato. Ricarica la pagina.",
+"fb1beeb9"
+],
+"u_694eb529":[
+"Alcune domande sono senza risposta: premi di nuovo per verificare comunque",
+"694eb529"
+],
+"u_c238c736":[
+"Leggi prima le domande, ascolta (puoi ripetere) e rispondi. La trascrizione compare quando verifichi.",
+"c238c736"
+],
+"u_a88b97d3":[
+"Parola nuova · aggiunta al tuo ripasso del vocabolario",
+"a88b97d3"
+],
+"u_24e2f1f3":[
+"Lunghezza: # parole.",
+"24e2f1f3"
+],
+"u_86ff32dd":[
+"Idee ed espressioni utili",
+"86ff32dd"
+],
+"u_e0919c92":[
+"nessun dato",
+"e0919c92"
+],
+"u_cb67f491":[
+"🏁 Modulo terminato",
+"cb67f491"
+],
+"u_03b67a57":[
+"Un livello si considera raggiunto con almeno il #% in quel livello e in tutti i precedenti. La parte orale è un'autovalutazione: il tuo vero livello orale si vedrà quando parleremo. È una stima approssimativa, non un esame ufficiale.",
+"03b67a57"
+],
+"u_a4744336":[
+"👉 Inizia a lavorare al livello",
+"a4744336"
+],
+"u_e7f153c8":[
+"che hai ottenuto in ogni abilità, soprattutto ascolto e orale.",
+"e7f153c8"
+],
+"u_b9aa1ecf":[
+"Parte # di #: #",
+"b9aa1ecf"
+],
+"u_7ff07e3a":[
+"Inizia questa parte ▶",
+"7ff07e3a"
+],
+"u_b37117b6":[
+"# · compito # di #",
+"b37117b6"
+],
+"u_e784eeb6":[
+"Leggi prima le domande. Puoi ascoltare l'audio solo due volte.",
+"e784eeb6"
+],
+"u_28a2e477":[
+"(nessuna risposta)",
+"28a2e477"
+],
+"u_acae3561":[
+"⏰ Tempo scaduto!",
+"acae3561"
+],
+"u_a0172e4c":[
+"Svolgimento del compito · Organizzazione e coerenza · Ricchezza (lessico e strutture) · Correttezza",
+"a0172e4c"
+],
+"u_39e8021b":[
+"✍️ Valuta le parti produttive",
+"39e8021b"
+],
+"u_e592ed2f":[
+"Per ogni compito, premi",
+"e592ed2f"
+],
+"u_abe78c3a":[
+"«Copia per Claude»",
+"abe78c3a"
+],
+"u_f23279c6":[
+", incollalo nella chat con me e scrivi qui il voto che ti do. Se preferisci autovalutarti, usa i # criteri:",
+"f23279c6"
+],
+"u_56f744e2":[
+", da # a #,# ciascuno.",
+"56f744e2"
+],
+"u_6a1c1754":[
+"📋 Copia per Claude",
+"6a1c1754"
+],
+"u_b3163879":[
+"Mancano alcuni voti: i compiti senza voto varranno #. Premi di nuovo per continuare.",
+"b3163879"
+],
+"u_9dfdd6ee":[
+"🏁 Risultato della simulazione d'esame",
+"9dfdd6ee"
+],
+"u_0d5b2dfe":[
+"❌ (sotto il # %)",
+"0d5b2dfe"
+],
+"u_4571f48a":[
+"Criterio usato: almeno # % in ogni parte. Alcune regioni richiedono anche una media complessiva minima (per esempio # %): consulta la guida del tuo esame. Questa è una simulazione indicativa, non un voto ufficiale.",
+"4571f48a"
+],
+"u_0b3be64b":[
+"Rivedi i tuoi errori (#)",
+"0b3be64b"
+],
+"u_1dae66d6":[
+"La tua risposta:",
+"1dae66d6"
+],
+"u_2f8c0b38":[
+"📄 Vedi le trascrizioni audio",
+"2f8c0b38"
+],
+"u_1059b636":[
+"# da fare · scatola # di #",
+"1059b636"
+],
+"u_a45954aa":[
+"Prova a ricordare il significato prima di girare la scheda.",
+"a45954aa"
+],
+"u_72dd6018":[
+"📊 Progressi di #",
+"72dd6018"
+],
+"u_f7509f1f":[
+"Livello stimato (test di #)",
+"f7509f1f"
+],
+"u_debc4cf7":[
+"🗑 Elimina i progressi di #",
+"debc4cf7"
+],
+"u_ce288116":[
+"🗺️ Scegli da dove iniziare #",
+"ce288116"
+],
+"u_6479d497":[
+"Nuovo profilo",
+"6479d497"
+],
+"u_243715cb":[
+"Inizia ▶",
+"243715cb"
+],
+"u_bd7f82d1":[
+"0% corrette",
+"bd7f82d1"
+],
+"u_8801c971":[
+"100% corrette",
+"8801c971"
+],
+"u_dcd6f498":[
+"Passo 1 di 4",
+"dcd6f498"
+],
+"u_ca6cbe83":[
+"— segna la frase",
+"ca6cbe83"
+],
+"u_368bd353":[
+"🔁 Ascoltami",
+"368bd353"
+],
+"u_d9e7b21d":[
+"Prima di consegnare, controlla:",
+"d9e7b21d"
+],
+"u_927256b8":[
+"Scrivi qui il tuo testo…",
+"927256b8"
+],
+"u_62da6811":[
+"Lunghezza: 25-40 parole.",
+"62da6811"
+],
+"u_f72f6d17":[
+"Lunghezza: 30-50 parole.",
+"f72f6d17"
+],
+"u_a3d5a9dd":[
+"Lunghezza: 20-30 parole.",
+"a3d5a9dd"
+],
+"u_d2291f1b":[
+"📋 Copia per farlo correggere da Claude",
+"d2291f1b"
+],
+"u_7b6b2708":[
+"📋 Copia il compito per esercitarlo con Claude",
+"7b6b2708"
+],
+"u_98c4ff74":[
+"Meglio ancora: esercita questo compito con me a voce. Copia il compito, incollalo nella chat e farò da esaminatore o da interlocutore; alla fine ti dirò i tuoi errori.",
+"98c4ff74"
+],
+"u_812fe67f":[
+"Resti al metodo 1. Questa frase tornerà.",
+"812fe67f"
+],
+"u_4bf4387a":[
+"✖ Non ancora.",
+"4bf4387a"
+],
+"u_3fea113a":[
+"Prossimamente",
+"3fea113a"
+],
+"u_cbbb0a76":[
+"Come funziona",
+"cbbb0a76"
+],
+"u_9831948d":[
+"Scegli un livello e quali parole esercitare. Ciò che sbagli torna.",
+"9831948d"
+],
+"u_ea2253b1":[
+"Stato di ogni parola",
+"ea2253b1"
+],
+"u_d2c291a5":[
+"🌑 Nuova · 🌓 In apprendimento · 🌕 Padroneggiata (risposta corretta più volte in giorni diversi).",
+"d2c291a5"
+],
+"u_b5be6207":[
+"da ripassare oggi, e il resto sono parole nuove.",
+"b5be6207"
+],
+"u_787200b4":[
+"Sessione consigliata",
+"787200b4"
+],
+"u_81e19d89":[
+"# domande già scelte: prima ripasso ed errori, poi le nuove.",
+"81e19d89"
+],
+"u_11e2ede7":[
+"✓ Scegli: # opzioni · ✓ Scrivi: lo scrivi tu (più difficile, ma si ricorda meglio).",
+"11e2ede7"
+],
+"u_2cbd5957":[
+"Scrivilo #…",
+"2cbd5957"
+],
+"u_d40fec46":[
+"· 🔁 ripasso di un errore",
+"d40fec46"
+],
+"u_c4815234":[
+"🔁 Te lo richiederò tra qualche domanda.",
+"c4815234"
+],
+"u_b91ea1bc":[
+"Eccellente! Ci sei quasi.",
+"b91ea1bc"
+],
+"u_b033cccf":[
+"Molto bene. Ripeti quelle che hai sbagliato e resteranno.",
+"b033cccf"
+],
+"u_3e9d1356":[
+"Normale all'inizio: ripeti la sessione degli errori e vedrai salire il punteggio.",
+"3e9d1356"
+],
+"u_371ff0b1":[
+"🔁 Ripeti solo le sbagliate",
+"371ff0b1"
+],
+"u_890adae5":[
+"Scrivi la parola che è stata sillabata…",
+"890adae5"
+],
+"u_73902dce":[
+"✅ Corretto!",
+"73902dce"
+],
+"u_4b3349fb":[
+"% corrette in totale e sulle tue ultime # risposte.",
+"4b3349fb"
+],
+"u_3143202a":[
+"Scatole di smistamento",
+"3143202a"
+],
+"u_f34857a6":[
+"Raffica",
+"f34857a6"
+],
+"u_905b1299":[
+"L'intruso",
+"905b1299"
+],
+"u_4471b194":[
+"Buco al volo",
+"4471b194"
+],
+"u_2b05e7f6":[
+"Scala la torre",
+"2b05e7f6"
+],
+"u_47402664":[
+"Il chirurgo",
+"47402664"
+],
+"u_759a0dc9":[
+"Tabellone lampo",
+"759a0dc9"
+],
+"u_f78716af":[
+"Orecchio da cecchino",
+"f78716af"
+],
+"u_25bf2506":[
+"Ogni argomento ha # o # scatole. Compare una parola o espressione e tocchi la scatola a cui appartiene. Quando rispondi senti l'espressione intera, così alle tue orecchie suona «giusta» o «sbagliata» senza studiare la regola. Puoi usare i tasti #, #, #.",
+"25bf2506"
+],
+"u_21384856":[
+"🧘 Senza timer · # round",
+"21384856"
+],
+"u_7ca8ab15":[
+"Compare una parola inglese con una traduzione. Metà delle volte è giusta e metà è una trappola (la traduzione di un'altra parola). Premi ✔ se è giusta o ✖ se è una trappola. Puoi usare le frecce della tastiera (destra = giusta, sinistra = trappola). Col tempo ne azzeccherai di più al minuto.",
+"7ca8ab15"
+],
+"u_e5efbc7f":[
+"Compaiono # parole inglesi. Tre condividono un argomento (per esempio il cibo) e una no. Tocca quella che non c'entra. Puoi ascoltare ogni parola con l'altoparlante. Che tu abbia ragione o torto, vedrai il significato di tutte e quattro.",
+"e5efbc7f"
+],
+"u_203afb74":[
+"Una frase intera viene letta con voce naturale e la vedi scritta con un buco. Tocca la parola mancante. Così incontri la parola in una situazione reale, con la sua intonazione. Quando rispondi vedi la frase intera e la sua traduzione.",
+"203afb74"
+],
+"u_54bc82f3":[
+"✔ Era questa",
+"54bc82f3"
+],
+"u_5f2002b8":[
+"Parti dal piano che scegli e hai # vite. Ogni volta che ne azzecchi # di fila sali al piano successivo (A#, A#, B#, B#, C#, C#). Ogni errore costa una vita. A volte vedi la parola inglese e a volte la senti soltanto. Scegli il suo significato in spagnolo. Il tuo punteggio è il numero di risposte corrette e il piano che raggiungi.",
+"5f2002b8"
+],
+"u_a1da5451":[
+"❤️ ❤️ ❤️ · # giuste di fila = sali di un piano · ogni errore costa una vita.",
+"a1da5451"
+],
+"u_6e46d36c":[
+"Compare una frase inglese con un solo errore di grammatica (del tipo che quasi tutti gli studenti fanno). Tocca la parola sbagliata. Quando rispondi senti la frase corretta.",
+"6e46d36c"
+],
+"u_aa0c97bc":[
+"Cinque parole, tre round. Round #: abbina ogni parola inglese al suo significato. Round #: premi 🔊, ascolta la parola inglese e abbinala al suo significato in spagnolo. Round #: senti la parola e la abbini all'inglese scritto. Ogni errore aggiunge # secondi. Vince il tempo più basso.",
+"aa0c97bc"
+],
+"u_54b42295":[
+"🔊 Ascolta",
+"54b42295"
+],
+"u_1f490cc3":[
+"🌟 Nessun errore.",
+"1f490cc3"
+],
+"u_0ecabd60":[
+"🌟 Nessun errore stavolta.",
+"0ecabd60"
+],
+"u_9c8cebbb":[
+"Viene letta una parola inglese e vedi due parole che suonano quasi uguali (per esempio ship e sheep). Tocca quella che hai sentito. Puoi riascoltare quante volte vuoi. Quando rispondi senti entrambe di seguito per notare la differenza e vedi che cosa significa ciascuna. Con la voce del browser alcune coppie suonano molto simili: è normale, è allenamento dell'orecchio. Puoi usare i tasti # e #.",
+"9c8cebbb"
+],
+"u_bc64b219":[
+"🎯 Era questa",
+"bc64b219"
+],
+"u_3477a5e8":[
+"da correggere",
+"3477a5e8"
+],
+"u_ba9af2b4":[
+"✖ Hai scelto questa",
+"ba9af2b4"
+],
+"u_5153ff4c":[
+"· senza timer",
+"5153ff4c"
+],
+"u_1ee79145":[
+"Giochi di apprendimento facoltativi ·",
+"1ee79145"
+],
+"u_63262b2e":[
+"Scegli l'argomento che vuoi esercitare. Non hai ancora un punteggio in questo livello e modalità.",
+"63262b2e"
+],
+"u_acb162a2":[
+"# parole in questo livello. Non hai ancora un punteggio in questo livello.",
+"acb162a2"
+],
+"u_8ae2afe8":[
+"# frasi in questo livello. Non hai ancora un punteggio in questo livello e modalità.",
+"8ae2afe8"
+],
+"u_78e4e485":[
+"# coppie in questo livello. Non hai ancora un punteggio in questo livello e modalità.",
+"78e4e485"
+],
+"u_412c9829":[
+"Abbina ogni parola inglese al suo significato spagnolo. Tocca un elemento per colonna.",
+"412c9829"
+],
+"u_efd5ba8b":[
+"Aiuto: Scatole di smistamento",
+"efd5ba8b"
+],
+"u_e1270bf6":[
+"Aiuto: Il chirurgo",
+"e1270bf6"
+],
+"u_6cd92f7a":[
+"Aiuto: L'intruso",
+"6cd92f7a"
+],
+"u_1c8ba0be":[
+"Aiuto: Buco al volo",
+"1c8ba0be"
+],
+"u_38438205":[
+"Aiuto: Orecchio da cecchino",
+"38438205"
+],
+"u_fe034a05":[
+"Aiuto: Scala la torre",
+"fe034a05"
+],
+"u_1708d2bf":[
+"Aiuto: Tabellone lampo",
+"1708d2bf"
+],
+"u_3ba9b988":[
+"Questa frase contiene un errore di grammatica. Tocca la parola colpevole.",
+"3ba9b988"
+],
+"u_d491142d":[
+"scrivi senza vedere nulla",
+"d491142d"
+],
+"u_3eb5523f":[
+". Questa frase tornerà.",
+"3eb5523f"
+],
+"u_42d06227":[
+"Il tuo browser non ha una voce per leggere i frammenti, quindi questo metodo non si può fare qui. Prova Chrome o Edge.",
+"42d06227"
+],
+"u_3576f8de":[
+"tu: «",
+"3576f8de"
+],
+"u_1ef7894e":[
+": vedi la frase; senti un frammento e segni la parola tra quelle mescolate.",
+"1ef7894e"
+],
+"u_e7995213":[
+"Se rispondi bene, la frase passa al metodo successivo; se sbagli, torna indietro di uno. Le frasi iniziano in un metodo o nell'altro a seconda del livello. I frammenti vengono letti con la voce del tuo browser.",
+"e7995213"
+],
+"u_ccddb358":[
+"toccando le tessere in ordine. Alcune tessere sono in più. Se rispondi bene sali di un passo; se sbagli scendi.",
+"ccddb358"
+],
+"u_83fd9f02":[
+"Altre traduzioni possono essere valide; qui viene accettata quella dell'elenco.",
+"83fd9f02"
+],
+"u_aba4512d":[
+"nell'altra lingua toccando le tessere. Per esempio: «How are you» → tessere «tú», «él», «estás», «tener», «Cómo», «comer»… e costruisci «Cómo estás».",
+"aba4512d"
+],
+"u_7a11a9c9":[
+"Quattro passi per frase: prima dall'inglese allo spagnolo con poche tessere in più; poi al contrario (dallo spagnolo all'inglese) e con molte più trappole. Se rispondi bene, la frase sale di un passo; altrimenti scende.",
+"7a11a9c9"
+],
+"u_d227929d":[
+"Il tuo browser non ha una voce per leggere i frammenti, quindi questo esercizio non si può fare qui. Prova Chrome o Edge.",
+"d227929d"
+],
+"u_e5a433af":[
+": solo ascolto. Senti «How» e segni «Cómo» tra diverse parole spagnole; senti «are» e segni «estás»; senti «you» e segni «tú». Alla fine rimetti in ordine tutta la frase che hai sentito.",
+"e5a433af"
+],
+"u_6561bada":[
+"Leggila con calma o saltala: decidi tu. Tocca una frase con 🔊 per ascoltarla.",
+"6561bada"
+],
+"u_128c2735":[
+"Trappola tipica per chi parla spagnolo:",
+"128c2735"
+],
+"u_75622901":[
+"↩ Torna all'esercizio",
+"75622901"
+],
+"u_274ad30d":[
+"#,# parole con articolo e audio",
+"274ad30d"
+],
+"u_c7bffdbd":[
+"# moduli, circa # esercizi",
+"c7bffdbd"
+],
+"u_b37046fc":[
+"Le basi e il test di livello",
+"b37046fc"
+],
+"u_ace3a365":[
+"📥 Audio offline",
+"ace3a365"
+],
+"u_9736b48f":[
+"Questa opzione è per la",
+"9736b48f"
+],
+"u_3d099f1f":[
+"versione mobile",
+"3d099f1f"
+],
+"u_3908b2b3":[
+"(quella aperta da Internet).",
+"3908b2b3"
+],
+"u_3a7d75aa":[
+"Qui, sul computer, l'audio è già sul tuo disco e funziona sempre, con o senza Internet.",
+"3a7d75aa"
+],
+"u_f378f2b2":[
+"📥 Audio offline #",
+"f378f2b2"
+],
+"u_cfd24823":[
+"L'audio viene salvato automaticamente mentre ascolti. Per avere un livello completo senza Internet, scaricalo qui (meglio con",
+"cfd24823"
+],
+"u_2f12f574":[
+"⚠ Non è stato possibile leggere l'elenco degli audio. Controlla la connessione e riprova.",
+"2f12f574"
+],
+"u_87e08ff2":[
+"Spazio usato dall'app su questo telefono: # MB.",
+"87e08ff2"
+],
+"u_9654de1a":[
+"# di # audio (# %)",
+"9654de1a"
+],
+"u_8510fb30":[
+"Non scaricato",
+"8510fb30"
+],
+"u_db542ecd":[
+"· # audio · circa #",
+"db542ecd"
+],
+"u_1524be42":[
+"Il tuo profilo",
+"1524be42"
+],
+"u_bf44e2e2":[
+"Il tuo nome identifica i tuoi progressi. Se più persone studiano su questo dispositivo, ognuna può avere un profilo (cambialo in alto, nel menu a tendina).",
+"bf44e2e2"
+],
+"u_f07e1b89":[
+"Il tuo nome",
+"f07e1b89"
+],
+"u_33b7e702":[
+"Offline",
+"33b7e702"
+],
+"u_f1b31a89":[
+"la sua parte",
+"f1b31a89"
+],
+"u_ae62637c":[
+"Creato il",
+"ae62637c"
+],
+"u_42c06476":[
+"💻 Cosa c'è ora su questo dispositivo",
+"42c06476"
+],
+"u_98add2c4":[
+"combina ciò che hai studiato su entrambi i dispositivi: non si perde nulla da nessuno dei due. Per ogni parola viene mantenuto lo stato più recente.",
+"98add2c4"
+],
+"u_8576a2f5":[
+"cancella ciò che c'è su questo dispositivo e lascia esattamente ciò che c'è nel file. Usalo solo se sai che il file è più completo.",
+"8576a2f5"
+],
+"u_2d4b904a":[
+"In entrambi i casi viene salvata prima una copia così puoi",
+"2d4b904a"
+],
+"u_34f0c60b":[
+"Ultimo backup: # giorni fa.",
+"34f0c60b"
+],
+"u_187522f7":[
+"💾 Backup e sincronizzazione #",
+"187522f7"
+],
+"u_e3bec220":[
+"Come trasferisco i miei progressi dal PC al telefono? #",
+"e3bec220"
+],
+"u_2253f7fe":[
+"Non è stato possibile leggere l'audio (",
+"2253f7fe"
+],
+"u_5c246b83":[
+"La registrazione è molto debole: avvicinati al microfono o parla più forte.",
+"5c246b83"
+],
+"u_5bb3a90b":[
+"La registrazione è saturata (suona «rotta»): allontanati un po' dal microfono o parla più piano.",
+"5bb3a90b"
+],
+"u_15f46875":[
+"C'è parecchio rumore di fondo (differenza di",
+"15f46875"
+],
+"u_9c18cd53":[
+"dB tra la tua voce e il rumore). Le misurazioni, soprattutto per le vocali, potrebbero risultare peggiori di quanto meriti.",
+"9c18cd53"
+],
+"u_807e0eda":[
+"Molto simile",
+"807e0eda"
+],
+"u_78f6a379":[
+"Voce insufficiente per misurarlo",
+"78f6a379"
+],
+"u_e9252d35":[
+"Ci hai messo",
+"e9252d35"
+],
+"u_446260b8":[
+"% in più dell'originale.",
+"446260b8"
+],
+"u_920e33f6":[
+"Sei stato",
+"920e33f6"
+],
+"u_d9f54332":[
+"% più veloce dell'originale.",
+"d9f54332"
+],
+"u_cecc61ca":[
+"La durata è molto simile all'originale.",
+"cecc61ca"
+],
+"u_d313663c":[
+"La tua voce è più piatta: l'originale sale e scende di più.",
+"d313663c"
+],
+"u_44d7f8b5":[
+"Alzi e abbassi il tono più dell'originale.",
+"44d7f8b5"
+],
+"u_b928c907":[
+"resta piatto",
+"b928c907"
+],
+"u_4fd6bf7e":[
+"Alla fine della frase l'originale",
+"4fd6bf7e"
+],
+"u_8c884dc4":[
+"il tono e il tuo",
+"8c884dc4"
+],
+"u_7fc0ad8a":[
+"Le tue vocali si discostano dall'originale, soprattutto intorno al secondo",
+"7fc0ad8a"
+],
+"u_bbf3f4c1":[
+"(vedi sezione #). Riascolta quel passaggio e ripetilo.",
+"bbf3f4c1"
+],
+"u_ff198907":[
+"Le tue vocali sono simili a quelle dell'originale.",
+"ff198907"
+],
+"u_91b757da":[
+"(linea continua spessa, cerchi)",
+"91b757da"
+],
+"u_8aec2a11":[
+"(linea tratteggiata, quadrati)",
+"8aec2a11"
+],
+"u_5351cd0e":[
+"⚠ La qualità della registrazione influisce molto su queste misurazioni.",
+"5351cd0e"
+],
+"u_ca46227d":[
+"Perché siano affidabili, registra in un posto silenzioso, senza eco, musica o TV, vicino al microfono e senza cuffie Bluetooth. Se registri con rumore, i risultati possono essere peggiori di quanto meriti.",
+"ca46227d"
+],
+"u_c3bbe0f9":[
+"In questa registrazione:",
+"c3bbe0f9"
+],
+"u_da36a6f7":[
+"Intonazione",
+"da36a6f7"
+],
+"u_8bd7cd7d":[
+"ⓘ Come si legge?",
+"8bd7cd7d"
+],
+"u_89462b62":[
+": se le pause e la lunghezza delle parti della frase cadono dove cadono quelle dell'originale.",
+"89462b62"
+],
+"u_b9eb8b2c":[
+": se la voce sale e scende negli stessi punti (ogni voce viene confrontata con il proprio tono medio, quindi non importa se è maschile o femminile).",
+"b9eb8b2c"
+],
+"u_610951a0":[
+": se la forma della bocca nel dire le vocali è come quella dell'originale (la tua voce viene adattata alla dimensione della bocca dell'originale prima del confronto).",
+"610951a0"
+],
+"u_0969c9f2":[
+"Sono misurazioni di frequenza, senza intelligenza artificiale: ti aiutano a vedere",
+"0969c9f2"
+],
+"u_df95f5c1":[
+"dove",
+"df95f5c1"
+],
+"u_180155fb":[
+"differisci dall'originale, non a darti un voto. Funzionano meglio con frasi brevi, senza rumore e parlando vicino al microfono. La tua registrazione non lascia mai questo dispositivo.",
+"180155fb"
+],
+"u_e555e521":[
+"# · Ritmo e pause (forma d'onda)",
+"e555e521"
+],
+"u_29ab86c7":[
+"# · Intonazione (quando la voce sale e scende)",
+"29ab86c7"
+],
+"u_fea4007c":[
+"Non è stata rilevata abbastanza voce tonale per disegnare l'intonazione. Parla un po' più forte o più vicino al microfono.",
+"fea4007c"
+],
+"u_dec420c8":[
+"la tua voce",
+"dec420c8"
+],
+"u_5d92c460":[
+"più alto ▲",
+"5d92c460"
+],
+"u_7b75a9f1":[
+"più basso ▼",
+"7b75a9f1"
+],
+"u_7eede55c":[
+"# · Spettrogramma (l'«immagine» dei suoni: toni bassi in basso, alti in alto)",
+"7eede55c"
+],
+"u_6efb7404":[
+"# · Vocali (quanto ognuna delle tue vocali somiglia a quella dell'originale)",
+"6efb7404"
+],
+"u_ae69edc7":[
+"Non è stato possibile misurare abbastanza vocali chiare (",
+"ae69edc7"
+],
+"u_0e3113a3":[
+"nell'originale,",
+"0e3113a3"
+],
+"u_d51de18c":[
+"nella tua registrazione). Funziona meglio parlando chiaramente, vicino al microfono e senza rumore.",
+"d51de18c"
+],
+"u_ece45bd2":[
+"più diverso ▲",
+"ece45bd2"
+],
+"u_f8a9a8d5":[
+"più simile ▼",
+"f8a9a8d5"
+],
+"u_ac04aa9d":[
+"⚠ molto diverso",
+"ac04aa9d"
+],
+"u_5c604162":[
+"Ogni punto è un momento in cui una vocale viene tenuta. Più è in basso, più somiglia a quella dell'originale (la tua voce viene adattata alla dimensione della bocca dell'originale prima del confronto). I ▲ segnano i momenti più diversi: riascoltali.",
+"5c604162"
+],
+"u_28802d7e":[
+"⏳ Analisi della tua voce su questo dispositivo…",
+"28802d7e"
+],
+"u_e3145205":[
+"Non è stato possibile analizzare l'audio originale.",
+"e3145205"
+],
+"u_7608c3ce":[
+"Nella tua registrazione non si sente nessuna voce. Avvicinati al microfono e registra di nuovo.",
+"7608c3ce"
+],
+"u_9b6ad792":[
+"Impossibile confrontare:",
+"9b6ad792"
+],
+"u_d963aaf7":[
+"Continua ▶",
+"d963aaf7"
+],
+"u_0d6fcbd6":[
+"Verifica le risposte",
+"0d6fcbd6"
+],
+"u_53ba4024":[
+"▶ Ascolta",
+"53ba4024"
+],
+"u_249804a6":[
+"Mostra il significato",
+"249804a6"
+],
+"u_14ea8725":[
+"Parte",
+"14ea8725"
+],
+"u_f9b4bda4":[
+"Tempo consigliato",
+"f9b4bda4"
+],
+"u_9f3dad00":[
+"due volte",
+"9f3dad00"
+],
+"u_84a715a7":[
+"Indietro",
+"84a715a7"
+],
+"u_a153f52b":[
+"# compito/i. Tempo consigliato:",
+"a153f52b"
+],
+"u_af5f638c":[
+"⏰ Tempo scaduto: termina il prima possibile",
+"af5f638c"
+],
+"u_ded2a4ad":[
+"✖ Abbandona la simulazione",
+"ded2a4ad"
+],
+"u_be774d64":[
+"▶ Ascolta (rimaste:",
+"be774d64"
+],
+"u_05887e11":[
+"Fatto, continua ▶",
+"05887e11"
+],
+"u_fcfb45b1":[
+"Voto (#-#):",
+"fcfb45b1"
+],
+"u_5875fd6f":[
+"Vedi il risultato finale ▶",
+"5875fd6f"
+],
+"u_1a6b7be7":[
+"Voto",
+"1a6b7be7"
+],
+"u_fb392c36":[
+"↺ Ripeti la simulazione",
+"fb392c36"
+],
+"u_addfa495":[
+"Altri",
+"addfa495"
+],
+"u_48a0686f":[
+"Crea",
+"48a0686f"
+],
+"u_c111e0ab":[
+"Annulla",
+"c111e0ab"
+],
+"u_d896e16f":[
+"Idioma / Language",
+"d896e16f"
+],
+"u_4ad7d376":[
+"Scatola giusta",
+"4ad7d376"
+],
+"u_74941208":[
+"✖ Trappola",
+"74941208"
+],
+"u_4f5eb81c":[
+"Risposta corretta",
+"4f5eb81c"
+],
+"u_8a38ee6e":[
+"🔊 Riascolta",
+"8a38ee6e"
+],
+"u_8e3af3bc":[
+"✖ Esci",
+"8e3af3bc"
+],
+"u_a2e36cae":[
+"Prima:",
+"a2e36cae"
+],
+"u_7c508f2a":[
+"Gioca ancora ▶",
+"7c508f2a"
+],
+"u_f58fa4ac":[
+"· miglior punteggio:",
+"f58fa4ac"
+],
+"u_8855bed6":[
+"🏔️ Piano",
+"8855bed6"
+],
+"u_b528c461":[
+"Vedi il risultato ▶",
+"b528c461"
+],
+"u_92842bb1":[
+"Cambia impostazioni",
+"92842bb1"
+],
+"u_82457dfb":[
+"segna frammento per frammento",
+"82457dfb"
+],
+"u_0f5de58a":[
+"scrivi frammento per frammento",
+"0f5de58a"
+],
+"u_73395210":[
+"Frammento successivo ▶",
+"73395210"
+],
+"u_04f974fc":[
+"Frammento",
+"04f974fc"
+],
+"u_e0724fa7":[
+"Passo",
+"e0724fa7"
+],
+"u_8e39e4b2":[
+"): meno aiuto.",
+"8e39e4b2"
+],
+"u_cd8fe491":[
+"Calcolo dello spazio…",
+"cd8fe491"
+],
+"u_0c7f3c01":[
+"✔ Scaricato per intero",
+"0c7f3c01"
+],
+"u_e91ee178":[
+"🗑 Elimina",
+"e91ee178"
+],
+"u_91395652":[
+"un altro dispositivo",
+"91395652"
+],
+"u_d7ee41e1":[
+"✅ Backup salvato: «",
+"d7ee41e1"
+],
+"u_78aff4e6":[
+"data sconosciuta",
+"78aff4e6"
+],
+"u_260432af":[
+"📄 File ricevuto #",
+"260432af"
+],
+"u_c7e25bf1":[
+"🔀 Unisci (consigliato)",
+"c7e25bf1"
+],
+"u_2c5dee4b":[
+"♻ Sostituisci tutto",
+"2c5dee4b"
+],
+"u_a32722f1":[
+"✖ Annulla",
+"a32722f1"
+],
+"u_60a8fbc5":[
+"Sostituisci",
+"60a8fbc5"
+],
+"u_8e668163":[
+"💾 Backup",
+"8e668163"
+],
+"u_1ee6e3cd":[
+"Fai un backup",
+"1ee6e3cd"
+],
+"u_b29577c3":[
+"# · Esporta #",
+"b29577c3"
+],
+"u_1c925f1e":[
+"# · Importa #",
+"1c925f1e"
+],
+"u_df3186eb":[
+"Simile",
+"df3186eb"
+],
+"u_7cc947ea":[
+"Diverso",
+"7cc947ea"
+],
+"u_c0a8060f":[
+"Originale",
+"c0a8060f"
+],
+"u_2b3a4f83":[
+"Ritmo",
+"2b3a4f83"
+],
+"u_c71fde6d":[
+"Inizia gli esercizi ▶",
+"c71fde6d"
+],
+"u_19438949":[
+"Corrette:",
+"19438949"
+],
+"u_5a0d9913":[
+"Corrette: #",
+"5a0d9913"
+],
+"u_0efb19cb":[
+"Modalità",
+"0efb19cb"
+],
+"u_39cfdbe1":[
+"Riascolta",
+"39cfdbe1"
+],
+"u_b8e47633":[
+"Ricostruisci frasi",
+"b8e47633"
+],
+"u_c84fb185":[
+"◀ Giochi",
+"c84fb185"
+],
+"u_ab296eae":[
+"Ricostruisci",
+"ab296eae"
+],
+"u_e089c649":[
+"Esci",
+"e089c649"
+],
+"u_8b1222fc":[
+"Inizia",
+"8b1222fc"
+],
+"u_2aee6152":[
+"Miglior punteggio",
+"2aee6152"
+],
+"u_673c4285":[
+"Il tuo punteggio",
+"673c4285"
+],
+"u_6c8264ca":[
+"Serie",
+"6c8264ca"
+],
+"u_8f140b2d":[
+"Vite",
+"8f140b2d"
+],
+"u_0d3a8a99":[
+"Round",
+"0d3a8a99"
+],
+"u_97696456":[
+"Round # di #",
+"97696456"
+],
+"u_ddbbe44e":[
+"Errori: #",
+"ddbbe44e"
+],
+"u_7a697918":[
+"Errori:",
+"7a697918"
+],
+"u_65fa724e":[
+"Piano",
+"65fa724e"
+],
+"u_e9b24d93":[
+"Corrette",
+"e9b24d93"
+],
+"u_db7a094e":[
+"Quale hai sentito?",
+"db7a094e"
+],
+"u_3b489d82":[
+"In quale scatola va?",
+"3b489d82"
+],
+"u_cd3d5790":[
+"Qual è l'intruso?",
+"cd3d5790"
+],
+"u_718e0060":[
+"🔊 Ascolta la frase",
+"718e0060"
+],
+"u_ccd90306":[
+"🇪🇸 Che cosa significa?",
+"ccd90306"
+],
+"u_7f41e7d7":[
+"✔ Corretto",
+"7f41e7d7"
+],
+"u_5902c566":[
+"🧩 Ricostruisci ·",
+"5902c566"
+]
+},
+"m":{},
+"e":{},
+"v":{},
+"x":{
+"__pre":[
+[
+"✖ Fallaste. La correcta lleva ✔: ",
+"✖ Sbagliato. Quella giusta ha un ✔: "
+],
+[
+"✖ Fallaste. La respuesta era: ",
+"✖ Sbagliato. La risposta era: "
+],
+[
+"También vale: ",
+"Valida anche: "
+],
+[
+"Escuchar ",
+"Ascolta: "
+],
+[
+"Tu respuesta: ",
+"La tua risposta: "
+],
+[
+"Frase correcta: ",
+"Frase corretta: "
+]
+],
+"__re":[
+[
+"^Paso (\\d+) de (\\d+) (●.*?) — si aciertas, subes un paso \\(menos ayudas\\); si fallas, bajas uno\\.$",
+"Passo $1 di $2 $3 — se rispondi bene, sali di un passo (meno aiuto); se sbagli, scendi di uno."
+],
+[
+"^Paso (\\d+) de (\\d+)$",
+"Passo $1 di $2"
+],
+[
+"^Traduce al español tocando las fichas en orden\\. Hay fichas que sobran\\. Si aciertas, subes un paso; si fallas, bajas\\.$",
+"Traduci in spagnolo toccando le tessere in ordine. Alcune tessere sono in più. Se rispondi bene sali di un passo; se sbagli scendi."
+],
+[
+"^Traduce al inglés tocando las fichas en orden\\. Hay fichas que sobran\\. Si aciertas, subes un paso; si fallas, bajas\\.$",
+"Traduci in inglese toccando le tessere in ordine. Alcune tessere sono in più. Se rispondi bene sali di un passo; se sbagli scendi."
+],
+[
+"^(\\d+)% de aciertos$",
+"$1% corrette"
+],
+[
+"^🧩 Reconstruir · Paso (\\d+) de (\\d+)(.*)$",
+"🧩 Ricostruisci · Passo $1 di $2$3"
+],
+[
+"^🪜 Escalera de frases · Método (\\d+) — (.*)$",
+"🪜 Scala di frasi · Metodo $1 — $2"
+]
+],
+"__sw":[
+[
+"inglese",
+"spagnolo"
+],
+[
+"Inglese",
+"Spagnolo"
+]
+]
+}
+}
