@@ -19,7 +19,7 @@ window.I18N.fr={
 "# palabras para deletrear": "# mots à épeler",
 "# · Exportar": "# · Exporter",
 "# · Importar": "# · Importer",
-": mide cada destreza por separado y te dice por dónde empezar.": ": elle mesure chaque compétence séparément et te dit par où commencer.",
+": mide cada destreza por separado y te dice por dónde empezar.": " : il mesure chaque compétence séparément et te dit par où commencer.",
 "Abecedario, números, fechas, horas, dinero…": "Alphabet, nombres, dates, heures, argent…",
 "Abre un archivo de progreso exportado aquí o en otro aparato. Antes de cambiar nada verás qué trae.": "Ouvre un fichier de progression exporté ici ou sur un autre appareil. Tu verras ce qu'il contient avant que quoi que ce soit change.",
 "Activar o desactivar animaciones": "Activer ou désactiver les animations",

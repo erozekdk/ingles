@@ -93,5 +93,31 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
     if(typeof LECCIONES!=='undefined') tm(LECCIONES);
     if(typeof VXB!=='undefined') VXB.forEach(function(s){ ['titulo','intro','nota'].forEach(function(k){ if(s[k]&&M.hasOwnProperty(s[k])) s[k]=M[s[k]]; }); });
   };
+
+  window.aplicarContenidoES=function(){
+    var L=(typeof DB!=='undefined'&&DB.aj&&DB.aj.lang)||'es', C=window.CONT&&CONT[L]; if(!C||!C.e) return;
+    var E=C.e, V=C.v||{};
+    function tmE(o){
+      if(Array.isArray(o)){ for(var i=0;i<o.length;i++){ var x=o[i]; if(typeof x==='string'){ if(E.hasOwnProperty(x)) o[i]=E[x]; } else if(x&&typeof x==='object') tmE(x); } }
+      else if(o&&typeof o==='object'){ for(var k in o){ var y=o[k]; if(typeof y==='string'){ if(E.hasOwnProperty(y)) o[k]=E[y]; } else if(y&&typeof y==='object') tmE(y); } }
+    }
+    function voz(v){ return /M/.test(v||'')?'frM':'frF'; }
+    function ve(e){
+      if(!e||e.__fr) return; e.__fr=1; var r=V[e.id];
+      if(r){
+        if(r[0]) e.es=r[0]; if(r[1]&&e.exEs) e.exEs=r[1];
+        if(e.audios) e.audios.forEach(function(a){
+          if(/_en$/.test(a.id)&&r[0]){ a.text=r[0].replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim(); a.v=voz(a.v); }
+          else if(/_ej$/.test(a.id)&&r[1]){ a.text=r[1]; a.v=voz(a.v); }
+        });
+      }
+      if(e.extra&&E.hasOwnProperty(e.extra)) e.extra=E[e.extra];
+    }
+    if(typeof VX!=='undefined') VX.forEach(ve);
+    if(typeof VXB!=='undefined') VXB.forEach(function(s){ (s.items||[]).forEach(ve); });
+    if(typeof MODULOS!=='undefined') tmE(MODULOS);
+    if(typeof VXB!=='undefined') tmE(VXB);
+    if(typeof LECCIONES!=='undefined') tmE(LECCIONES);
+  };
   window.cambiarIdiomaUI=function(id){ DB.aj.lang=id; guardar(); location.reload(); };
 })();
