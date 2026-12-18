@@ -697,7 +697,10 @@ window.I18N.fr={
 "Tu navegador no tiene voz para leer los trozos, así que este ejercicio no se puede hacer aquí. Prueba con Chrome o Edge.": "Ton navigateur n'a pas de voix pour lire les morceaux ; cet exercice est donc impossible ici. Essaie Chrome ou Edge.",
 ": solo escuchas. Oyes «How» y marcas «Cómo» entre varias palabras en español; oyes «are» y marcas «estás»; oyes «you» y marcas «tú». Al terminar, ordenas la frase completa que has oído.": ": écoute seule. Tu entends « How » et tu marques « Cómo » parmi plusieurs mots espagnols ; tu entends « are » et tu marques « estás » ; tu entends « you » et tu marques « tú ». À la fin, tu remets dans l'ordre toute la phrase que tu as entendue.",
 "Léela con calma o sáltala: tú decides. Toca cualquier frase con 🔊 para oírla.": "Lis-la tranquillement ou passe-la : c'est toi qui décides. Touche une phrase avec 🔊 pour l'entendre.",
-"Trampa típica del hispanohablante:": "Piège typique pour les hispanophones :",
+"🗣️ Shadowing: escucha, repite imitando el ritmo y la entonación, y compárate.": "🗣️ Shadowing : écoute, répète en imitant le rythme et l'intonation, puis compare-toi.",
+"🎙️ Para que la comparación sea fiable, graba en un sitio silencioso y cerca del micrófono: el ruido y el eco empeoran el resultado.": "🎙️ Pour que la comparaison soit fiable, enregistre-toi dans un endroit silencieux et près du micro : le bruit et l'écho dégradent le résultat.",
+"Ocultar el texto (más difícil)": "Masquer le texte (plus difficile)",
+"Trampa típica del hispanohablante:": "Piège typique du francophone :",
 "↩ Volver al ejercicio": "↩ Retour à l'exercice",
 "#.# palabras con artículo y audio": "#,# mots avec article et audio",
 "# módulos, unos # ejercicios": "# modules, environ # exercices",
@@ -863,7 +866,7 @@ window.I18N.fr={
 "🇪🇸 ¿Qué significa?": "🇪🇸 Que signifie-t-il ?",
 "✔ Correcta": "✔ Correct",
 "🧩 Reconstruir ·": "🧩 Reconstruire ·",
-"__pre": [["✖ Fallaste. La correcta lleva ✔: ", "✖ Raté. La bonne a un ✔ : "], ["✖ Fallaste. La respuesta era: ", "✖ Raté. La réponse était : "], ["También vale: ", "Également accepté : "], ["Escuchar ", "Écouter "], ["Tu respuesta: ", "Ta réponse : "], ["Frase correcta: ", "Phrase correcte : "]],
+"__pre": [["✖ Fallaste. La correcta lleva ✔: ", "✖ Raté. La bonne a un ✔ : "], ["✖ Fallaste. La respuesta era: ", "✖ Raté. La réponse était : "], ["También vale: ", "Également accepté : "], ["Escuchar ", "Écouter "], ["Tu respuesta: ", "Ta réponse : "], ["Frase correcta: ", "Phrase correcte : "], ["Sesión recomendada · ", "Séance recommandée · "], ["Tarjetas · ", "Cartes · "], ["Lo básico · ", "L'essentiel · "], ["Nivel ", "Niveau "]],
 "__re": [["^Paso (\\d+) de (\\d+) (●.*?) — si aciertas, subes un paso \\(menos ayudas\\); si fallas, bajas uno\\.$", "Étape $1 sur $2 $3 — si tu réussis, tu montes d'une étape (moins d'aide) ; si tu rates, tu redescends d'une."], ["^Paso (\\d+) de (\\d+)$", "Étape $1 sur $2"], ["^Traduce al español tocando las fichas en orden\\. Hay fichas que sobran\\. Si aciertas, subes un paso; si fallas, bajas\\.$", "Traduis en espagnol en touchant les tuiles dans l'ordre. Certaines tuiles sont en trop. Si tu réussis, tu montes d'une étape ; sinon, tu redescends."], ["^Traduce al inglés tocando las fichas en orden\\. Hay fichas que sobran\\. Si aciertas, subes un paso; si fallas, bajas\\.$", "Traduis en anglais en touchant les tuiles dans l'ordre. Certaines tuiles sont en trop. Si tu réussis, tu montes d'une étape ; sinon, tu redescends."], ["^(\\d+)% de aciertos$", "$1% de réussite"], ["^🧩 Reconstruir · Paso (\\d+) de (\\d+)(.*)$", "🧩 Reconstruire · Étape $1 sur $2$3"], ["^🪜 Escalera de frases · Método (\\d+) — (.*)$", "🪜 Échelle de phrases · Méthode $1 — $2"]],
 "__sw": [["anglais", "espagnol"], ["Anglais", "Espagnol"]]
 };

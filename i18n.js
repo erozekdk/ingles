@@ -64,5 +64,34 @@ window.IDIOMAS_UI=[{id:'es',flag:'🇪🇸',n:'Español'},{id:'en',flag:'🇬�
     });
     todo();
   };
+
+  /* Contenido del curso (significados, explicaciones, enunciados) en el idioma de la interfaz.
+     contenido/<id>.js define CONT[id] = {m:{texto español → traducción}, v:{id de palabra → [significado, ejemplo, extra]}}.
+     Si algo no está traducido se queda en español (nunca se rompe nada). */
+  window.CONT=window.CONT||{}; window.CONT_LANGS=['fr'];
+  window.aplicarContenidoUI=function(fase){
+    var L=(typeof DB!=='undefined'&&DB.aj&&DB.aj.lang)||'es', C=window.CONT&&CONT[L]; if(!C) return;
+    var M=C.m||{}, V=C.v||{};
+    function tm(o){
+      if(Array.isArray(o)){ for(var i=0;i<o.length;i++){ var x=o[i]; if(typeof x==='string'){ if(M.hasOwnProperty(x)) o[i]=M[x]; } else if(x&&typeof x==='object') tm(x); } }
+      else if(o&&typeof o==='object'){ for(var k in o){ var y=o[k]; if(typeof y==='string'){ if(M.hasOwnProperty(y)) o[k]=M[y]; } else if(y&&typeof y==='object') tm(y); } }
+    }
+    if(fase==='pre'){
+      var vis={};
+      function ve(e){
+        if(!e||vis[e.id]) return; vis[e.id]=1; var r=V[e.id]; if(!r) return;
+        if(r[0]) e.es=r[0]; if(r[1]&&e.exEs) e.exEs=r[1]; if(r[2]) e.extra=r[2];
+        if(e.audios) e.audios.forEach(function(a){
+          if(/_es$/.test(a.id)&&r[0]&&e.audEs!=='-'){ a.text=r[0].replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim(); a.v=(a.v==='esM')?'frM':'frF'; }
+          else if(/_ejes$/.test(a.id)&&r[1]){ a.text=r[1]; a.v=(a.v==='esM')?'frM':'frF'; }
+        });
+      }
+      if(typeof VX!=='undefined') VX.forEach(ve);
+      if(typeof VXB!=='undefined') VXB.forEach(function(s){ (s.items||[]).forEach(ve); });
+    }
+    if(typeof MODULOS!=='undefined') tm(MODULOS);
+    if(typeof LECCIONES!=='undefined') tm(LECCIONES);
+    if(typeof VXB!=='undefined') VXB.forEach(function(s){ ['titulo','intro','nota'].forEach(function(k){ if(s[k]&&M.hasOwnProperty(s[k])) s[k]=M[s[k]]; }); });
+  };
   window.cambiarIdiomaUI=function(id){ DB.aj.lang=id; guardar(); location.reload(); };
 })();

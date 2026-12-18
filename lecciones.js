@@ -30,7 +30,7 @@ window.htmlLeccion=function(id){
   d.forEach(function(b){
     if(b.k==='h') h+='<h3>'+e(b.t)+'</h3>';
     else if(b.k==='n') h+='<p class="ln leyenda">'+e(b.t)+'</p>';
-    else if(b.k==='t') h+='<div class="ltr"><b>Trampa típica del hispanohablante:</b> '+e(b.t.replace(/^Trampa( típica)?:\s*/,''))+'</div>';
+    else if(b.k==='t') h+='<div class="ltr"><b>Trampa típica del hispanohablante:</b> '+e(b.t.replace(/^(Trampa( típica)?|Piège( typique)?)\s?:\s*/,''))+'</div>';
     else { var izq=hablaIzq(b.f), lab=b.f.charAt(0)==='~'?b.f.slice(1):b.f;
       h+='<div class="lrow"><div>'+(izq?'<button class="lbtn lf" type="button" data-t="'+e(izq)+'" title="Toca para oírlo">🔊 '+e(lab)+'</button>':'<span class="lf">'+e(lab)+'</span>')+'</div><div class="ls">'+e(b.s)+'</div><div>'+
         (b.e?'<button class="lbtn" type="button" data-t="'+e(b.e)+'" title="Toca para oírlo">🔊 '+e(b.e)+'</button><div class="les">'+e(b.x)+'</div>':'')+'</div></div>'; } });
