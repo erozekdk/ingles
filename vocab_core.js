@@ -129,7 +129,7 @@ function vxAplicarTabla(learn){
     var L = r[learn] || {}, G = r[GX ? glC : gl] || {};
     if (!L.w) return;
     var orig = {es:e.es, exEs:e.exEs, extra:e.extra};
-    e.en = L.w; e.exEn = L.ex || ''; e.es = (GX && GX[e.id]) || G.w || orig.es; e.exEs = GX ? '' : (e.exEn ? (G.ex || '') : '');
+    e.en = L.w; e.exEn = L.ex || ''; e.es = (GX && GX[e.id]) || G.w || orig.es; e.exEs = GX ? ((window.VX_EX && VX_EX[ui] && VX_EX[ui][e.id]) || '') : (e.exEn ? (G.ex || '') : '');
     if (e.nivel !== 'BAS') e.extra = learn === 'fr' ? '' : (G.n || (gl === 'es' ? orig.extra : '') || '');
     var vl = learn === 'fr' ? vxVozDe('fr', i, e) : vxVozDe(learn, i, e), vg = vxVozDe(gl, i, e);
     if (learn === 'fr') e.vFr = vl;
