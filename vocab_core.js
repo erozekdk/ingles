@@ -82,10 +82,11 @@ function vxInvertir(){
    Cada palabra vive una sola vez en datos/tabla_vocab.js, con una columna por idioma.
    Un curso = idioma que se aprende (learn) + idioma de los significados (gloss), que sigue al idioma de la interfaz.
    Dentro de la app «en» es siempre la lengua que se aprende y «es» el significado (así los módulos no cambian). */
-var VX_GLOSS = 'es', BASICO_FR_DATA = null, VX_TABLA = null;
+var VX_GLOSS = 'es', BASICO_FR_DATA = null, BASICO_DE_DATA = null, VX_TABLA = null;
 var VX_LANGS = {de:{f:'🇩🇪', n:'Alemán', p:'en alemán'}, it:{f:'🇮🇹', n:'Italiano', p:'en italiano'}, en:{f:'🇬🇧', n:'Inglés', p:'en inglés'}, es:{f:'🇪🇸', n:'Español', p:'en español'}, fr:{f:'🇫🇷', n:'Francés', p:'en francés'}};
 function TABLA_VOCAB(t){ VX_TABLA = {langs: t.langs, fila: {}}; t.filas.forEach(function(r){ VX_TABLA.fila[r.id] = r; }); }
 function BASICO_FR(d){ BASICO_FR_DATA = d; }
+function BASICO_DE(d){ BASICO_DE_DATA = d; }
 /* Idioma de los significados: el de la interfaz si hay columna para él; si no, inglés (o español si se aprende inglés). */
 function vxGlosaPara(learn, ui){
   var cols = (VX_TABLA && VX_TABLA.langs) || ['en','es'];
@@ -127,6 +128,18 @@ function vxAplicarTabla(learn){
     var CD = (window.VX_COL && VX_COL.de) || {};
     VX = VX.filter(function(e){ return e.nivel !== 'BAS' && CD[e.id] && CD[e.id].w; });
     VXB.length = 0;
+    if (BASICO_DE_DATA){
+      BASICO_DE_DATA.forEach(function(sec){ sec.id = 'de_' + sec.id; });
+      BASICO(BASICO_DE_DATA); BASICO_DE_DATA = null;
+      VXB.forEach(function(sec){ sec.items.forEach(function(e, i){
+        var t = e.en; e.en = e.es; e.es = t; t = e.exEn; e.exEn = e.exEs; e.exEs = t;
+        var v = ['deF','deM'][i % 2];
+        e.audios = [{id: e.id + '_de', v: v, text: vxTextoAudio(e.en)}, {id: e.id + '_es', v: 'esF', text: vxTextoAudio(e.es)}];
+        if (e.exEn) e.audios.push({id: e.id + '_ejde', v: v, text: e.exEn});
+        if (e.exEs) e.audios.push({id: e.id + '_ejes', v: 'esF', text: e.exEs});
+        e.rol = {en:'de', es:'es', ej:'ejde', ejes:'ejes'};
+      }); });
+    }
   }
   var todos = VX.slice();
   if (learn === 'en') VXB.forEach(function(sec){ sec.items.forEach(function(e){ if (todos.indexOf(e) < 0) todos.push(e); }); });
