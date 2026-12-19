@@ -127,6 +127,17 @@ function vxAplicarTabla(learn){
   if (learn === 'de'){
     var CD = (window.VX_COL && VX_COL.de) || {};
     VX = VX.filter(function(e){ return e.nivel !== 'BAS' && CD[e.id] && CD[e.id].w; });
+    if (window.DE_PROPIO && !VX.some(function(e){ return /^dp_/.test(e.id); })){
+      DE_PROPIO.forEach(function(x, i){
+        var e = vxAlta('dp_' + x[0].toLowerCase() + '_', x[0], {en:x[1], tipo:x[2], es:x[3], cat:x[4], exEn:x[5], exEs:x[6], extra:x[7]}, i);
+        e.propioDe = 1; VX.push(e);
+        var v = ['deF','deM'][i % 2];
+        e.audios = [{id: e.id + '_de', v: v, text: vxTextoAudio(e.en)}, {id: e.id + '_es', v: 'esF', text: vxTextoAudio(e.es)}];
+        if (e.exEn) e.audios.push({id: e.id + '_ejde', v: v, text: e.exEn});
+        if (e.exEs) e.audios.push({id: e.id + '_ejes', v: 'esF', text: e.exEs});
+        e.rol = {en:'de', es:'es', ej:'ejde', ejes:'ejes'};
+      });
+    }
     VXB.length = 0;
     if (BASICO_DE_DATA){
       BASICO_DE_DATA.forEach(function(sec){ sec.id = 'de_' + sec.id; });
