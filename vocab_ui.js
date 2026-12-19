@@ -22,11 +22,12 @@ const VX_EST = {
 };
 function vxPendiente(e){ const s = vxEstado(e.id); return s && s.c < VX_INTERVALOS.length && s.p <= hoy(); }
 function vxFallada(e){ const s = vxEstado(e.id); return s && s.f > 0 && s.c < 4; }
-function vxQuitaTildes(s){ return String(s).normalize('NFD').replace(/[̀-ͯ]/g,''); }
-function vxInicial(txt){ const t = vxQuitaTildes(String(txt).replace(/^(to |the |a |an |el |la |los |las |un |una )/i,'')).trim().toUpperCase(); return /[A-Z]/.test(t[0]) ? t[0] : '#'; }
+function vxQuitaTildes(s){ return String(s).replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,''); }
+function vxInicial(txt){ const t = vxQuitaTildes(String(txt).replace(VX_LEARN === 'de' ? /^(der |die |das )/i : /^(to |the |a |an |el |la |los |las |un |una )/i,'')).trim().toUpperCase(); return /[A-Z]/.test(t[0]) ? t[0] : '#'; }
 function vxNorm(s, lengua){
   let t = String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\(.*?\)/g,' ').replace(/[.,;:!?¡¿"]/g,' ').replace(/\s+/g,' ').trim();
   if (lengua === 'en') t = t.replace(/^(to|the|a|an) /,'');
+  else if (lengua === 'de') t = t.replace(/^(der|die|das|ein|eine) (?=\S)/,'');
   else t = t.replace(/^(el|la|los|las|un|una|unos|unas|le|les|l'|des|une) ?(?=\S)/,'');
   return t;
 }
@@ -40,6 +41,7 @@ function vxComprobar(resp, e, haciaEn){
   if (!r) return {ok:false};
   if (alts.includes(r)) return {ok:true};
   if (alts.map(vxQuitaTildes).includes(vxQuitaTildes(r))) return {ok:true, tilde:true};
+  if (lengua === 'de'){ const dd = s => String(s).replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss'); if (alts.map(dd).includes(dd(r))) return {ok:true, tilde:true}; }
   return {ok:false};
 }
 function vxAudio(e, cual){

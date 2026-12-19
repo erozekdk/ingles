@@ -3,7 +3,8 @@
 window.CURSOS=[
   {id:'en',flag:'🇬🇧',nombre:'Inglés EOI',corto:'Inglés EOI',learn:'en',gloss:'es',listo:true},
   {id:'es',flag:'🇪🇸',nombre:'Español para extranjeros',corto:'Español',learn:'es',gloss:'en',listo:true},
-  {id:'fr',flag:'🇫🇷',nombre:'Francés',corto:'Francés',learn:'fr',gloss:'es',listo:true}
+  {id:'fr',flag:'🇫🇷',nombre:'Francés',corto:'Francés',learn:'fr',gloss:'es',listo:true},
+  {id:'de',flag:'🇩🇪',nombre:'Alemán',corto:'Alemán',learn:'de',gloss:'es',listo:false}
 ];
 /* Lista de comprobación del curso de español: un módulo por cada módulo del curso de inglés. ok:true cuando exista. */
 window.CHECK_ES=[
@@ -30,6 +31,15 @@ window.CHECK_FR=[
   {n:'Escucha, lectura y expresión',d:'Pendiente',ok:false},
   {n:'Prueba de nivel y simulacros',d:'Pendiente',ok:false}
 ];
+window.CHECK_DE=[
+  {n:'Vocabulario A1',d:'Unas 700 palabras con artículo, plural y frase propia, con voz en alemán',ok:true,go:'vx'},
+  {n:'Vocabulario A2–C2',d:'Pendiente',ok:false},
+  {n:'Lo básico',d:'Alfabeto con ä ö ü ß, números, fechas, horas',ok:false},
+  {n:'Gramática A1–C2',d:'Pendiente',ok:false},
+  {n:'Sonidos y pronunciación',d:'Pendiente',ok:false},
+  {n:'Escucha, lectura y expresión',d:'Pendiente',ok:false},
+  {n:'Prueba de nivel y simulacros',d:'Pendiente',ok:false}
+];
 window.cursoAct=function(){ var id=(typeof DB!=='undefined'&&DB.curso)||'en'; return CURSOS.find(function(c){return c.id===id;})||CURSOS[0]; };
 window.instalarCursos=function(){
   var T=function(s){return window.trNS?trNS(s):s;};
@@ -38,7 +48,7 @@ window.instalarCursos=function(){
   window.irInicio=function(){
     var c=cursoAct();
     if(c.listo) return prev();
-    var CK=(c.id==='fr')?CHECK_FR:CHECK_ES; var n=CK.filter(function(x){return x.ok;}).length;
+    var CK=(c.id==='fr')?CHECK_FR:(c.id==='de')?CHECK_DE:CHECK_ES; var n=CK.filter(function(x){return x.ok;}).length;
     var v=document.querySelector('#vista'); window.scrollTo(0,0);
     v.innerHTML='<span id="bIndice" hidden></span><div class="card curso-pend"><h2>'+c.flag+' '+eh(c.nombre)+'</h2>'
       +'<p><b>Curso en construcción.</b> Se abre módulo a módulo; aquí ves qué hay y qué falta.</p>'

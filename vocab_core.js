@@ -94,6 +94,7 @@ function vxGlosaPara(learn, ui){
 }
 function vxVozDe(lang, i, e){
   if (lang === 'fr') return ['frF','frM'][i % 2];
+  if (lang === 'de') return ['deF','deM'][i % 2];
   if (lang === 'es') return e.vEs || VX_VOCES_ES[i % 2];
   return e.vEn || VX_VOCES_EN[i % VX_VOCES_EN.length];
 }
@@ -102,7 +103,7 @@ function vxSufijo(lang, ej){ if (lang === 'de' || lang === 'it') return lang + (
 function vxAplicarTabla(learn){
   if (!VX_TABLA) return false;
   var ui = (typeof DB !== 'undefined' && DB.aj && DB.aj.lang) || 'es', gl = vxGlosaPara(learn, ui);
-  var GX = ((learn === 'en' || learn === 'fr') && (ui === 'de' || ui === 'it') && window.VX_GX && VX_GX[ui]) || null, glC = gl;
+  var GX = ((learn === 'en' || learn === 'fr' || learn === 'de') && (ui === 'de' || ui === 'it') && ui !== learn && window.VX_GX && VX_GX[ui]) || null, glC = gl;
   if (GX) gl = ui;
   VX_LEARN = learn; VX_GLOSS = gl;
   var F = VX_TABLA.fila;
@@ -122,15 +123,20 @@ function vxAplicarTabla(learn){
       }); });
     }
   }
+  if (learn === 'de'){
+    var CD = (window.VX_COL && VX_COL.de) || {};
+    VX = VX.filter(function(e){ return e.nivel !== 'BAS' && CD[e.id] && CD[e.id].w; });
+    VXB.length = 0;
+  }
   var todos = VX.slice();
   if (learn === 'en') VXB.forEach(function(sec){ sec.items.forEach(function(e){ if (todos.indexOf(e) < 0) todos.push(e); }); });
   todos.forEach(function(e, i){
-    var r = F[e.id]; if (!r || e.nivel === 'BAS' && learn === 'fr') return;
-    var L = r[learn] || {}, G = r[GX ? glC : gl] || {};
+    var r = F[e.id]; if (!r || e.nivel === 'BAS' && (learn === 'fr' || learn === 'de')) return;
+    var L = r[learn] || (window.VX_COL && VX_COL[learn] && VX_COL[learn][e.id]) || {}, G = r[GX ? glC : gl] || {};
     if (!L.w) return;
     var orig = {es:e.es, exEs:e.exEs, extra:e.extra};
-    e.en = L.w; e.exEn = L.ex || ''; e.es = (GX && GX[e.id]) || G.w || orig.es; e.exEs = GX ? ((window.VX_EX && VX_EX[ui] && VX_EX[ui][e.id]) || '') : (e.exEn ? (G.ex || '') : '');
-    if (e.nivel !== 'BAS') e.extra = learn === 'fr' ? '' : (G.n || (gl === 'es' ? orig.extra : '') || '');
+    e.en = L.w; e.exEn = L.ex || ''; e.es = (GX && GX[e.id]) || G.w || orig.es; e.exEs = learn === 'de' ? '' : GX ? ((window.VX_EX && VX_EX[ui] && VX_EX[ui][e.id]) || '') : (e.exEn ? (G.ex || '') : '');
+    if (e.nivel !== 'BAS') e.extra = learn === 'fr' ? '' : learn === 'de' ? (L.n || '') : (G.n || (gl === 'es' ? orig.extra : '') || '');
     var vl = learn === 'fr' ? vxVozDe('fr', i, e) : vxVozDe(learn, i, e), vg = vxVozDe(gl, i, e);
     if (learn === 'fr') e.vFr = vl;
     var propios = e.audios || [], pEn = propios.filter(function(a){ return /_en$/.test(a.id); })[0], pEj = propios.filter(function(a){ return /_ej$/.test(a.id); })[0];
@@ -146,7 +152,7 @@ function vxInvertirFr(){ return vxAplicarTabla('fr'); }
 /* Idioma de los significados que se está usando y textos/banderas de cada lado. */
 function vxG(){ return VX_LEARN === 'es' ? (((typeof DB !== 'undefined' && DB.aj && DB.aj.lang) === 'fr') ? 'fr' : 'en') : VX_GLOSS; }
 function vxLF(){ return VX_LANGS[VX_LEARN].f; }   function vxGF(){ return VX_LANGS[vxG()].f; }
-var VX_NOM = {"es": {"en": ["Inglés", "en inglés"], "es": ["Español", "en español"], "fr": ["Francés", "en francés"], "q": "¿Cómo se dice {p}?", "w": "Escríbela {p}…"}, "en": {"en": ["English", "in English"], "es": ["Spanish", "in Spanish"], "fr": ["French", "in French"], "q": "How do you say it {p}?", "w": "Type it {p}…"}, "fr": {"en": ["Anglais", "en anglais"], "es": ["Espagnol", "en espagnol"], "fr": ["Français", "en français"], "q": "Comment le dit-on {p} ?", "w": "Écris-le {p}…"}, "de": {"en": ["Englisch", "auf Englisch"], "es": ["Spanisch", "auf Spanisch"], "fr": ["Französisch", "auf Französisch"], "q": "Wie sagt man das {p}?", "w": "Tippe es {p}…", "de": ["Deutsch", "auf Deutsch"], "it": ["Italienisch", "auf Italienisch"]}, "it": {"en": ["Inglese", "in inglese"], "es": ["Spagnolo", "in spagnolo"], "fr": ["Francese", "in francese"], "q": "Come si dice {p}?", "w": "Scrivilo {p}…", "it": ["Italiano", "in italiano"], "de": ["Tedesco", "in tedesco"]}, "pt": {"en": ["Inglês", "em inglês"], "es": ["Espanhol", "em espanhol"], "fr": ["Francês", "em francês"], "q": "Como se diz {p}?", "w": "Escreve {p}…"}, "nl": {"en": ["Engels", "in het Engels"], "es": ["Spaans", "in het Spaans"], "fr": ["Frans", "in het Frans"], "q": "Hoe zeg je dat {p}?", "w": "Typ het {p}…"}, "pl": {"en": ["Angielski", "po angielsku"], "es": ["Hiszpański", "po hiszpańsku"], "fr": ["Francuski", "po francusku"], "q": "Jak to powiedzieć {p}?", "w": "Wpisz to {p}…"}, "ru": {"en": ["Английский", "по-английски"], "es": ["Испанский", "по-испански"], "fr": ["Французский", "по-французски"], "q": "Как это сказать {p}?", "w": "Напиши это {p}…"}, "zh": {"en": ["英语", "用英语"], "es": ["西班牙语", "用西班牙语"], "fr": ["法语", "用法语"], "q": "{p}怎么说？", "w": "{p}写出来…"}, "ja": {"en": ["英語", "英語で"], "es": ["スペイン語", "スペイン語で"], "fr": ["フランス語", "フランス語で"], "q": "{p}なんと言いますか？", "w": "{p}入力…"}};
+var VX_NOM = {"es": {"en": ["Inglés", "en inglés"], "es": ["Español", "en español"], "fr": ["Francés", "en francés"], "de": ["Alemán", "en alemán"], "it": ["Italiano", "en italiano"], "q": "¿Cómo se dice {p}?", "w": "Escríbela {p}…"}, "en": {"en": ["English", "in English"], "es": ["Spanish", "in Spanish"], "fr": ["French", "in French"], "de": ["German", "in German"], "it": ["Italian", "in Italian"], "q": "How do you say it {p}?", "w": "Type it {p}…"}, "fr": {"en": ["Anglais", "en anglais"], "es": ["Espagnol", "en espagnol"], "fr": ["Français", "en français"], "de": ["Allemand", "en allemand"], "it": ["Italien", "en italien"], "q": "Comment le dit-on {p} ?", "w": "Écris-le {p}…"}, "de": {"en": ["Englisch", "auf Englisch"], "es": ["Spanisch", "auf Spanisch"], "fr": ["Französisch", "auf Französisch"], "q": "Wie sagt man das {p}?", "w": "Tippe es {p}…", "de": ["Deutsch", "auf Deutsch"], "it": ["Italienisch", "auf Italienisch"]}, "it": {"en": ["Inglese", "in inglese"], "es": ["Spagnolo", "in spagnolo"], "fr": ["Francese", "in francese"], "q": "Come si dice {p}?", "w": "Scrivilo {p}…", "it": ["Italiano", "in italiano"], "de": ["Tedesco", "in tedesco"]}, "pt": {"en": ["Inglês", "em inglês"], "es": ["Espanhol", "em espanhol"], "fr": ["Francês", "em francês"], "q": "Como se diz {p}?", "w": "Escreve {p}…"}, "nl": {"en": ["Engels", "in het Engels"], "es": ["Spaans", "in het Spaans"], "fr": ["Frans", "in het Frans"], "q": "Hoe zeg je dat {p}?", "w": "Typ het {p}…"}, "pl": {"en": ["Angielski", "po angielsku"], "es": ["Hiszpański", "po hiszpańsku"], "fr": ["Francuski", "po francusku"], "q": "Jak to powiedzieć {p}?", "w": "Wpisz to {p}…"}, "ru": {"en": ["Английский", "по-английски"], "es": ["Испанский", "по-испански"], "fr": ["Французский", "по-французски"], "q": "Как это сказать {p}?", "w": "Напиши это {p}…"}, "zh": {"en": ["英语", "用英语"], "es": ["西班牙语", "用西班牙语"], "fr": ["法语", "用法语"], "q": "{p}怎么说？", "w": "{p}写出来…"}, "ja": {"en": ["英語", "英語で"], "es": ["スペイン語", "スペイン語で"], "fr": ["フランス語", "フランス語で"], "q": "{p}なんと言いますか？", "w": "{p}入力…"}};
 function vxUI(){ var u = (typeof DB !== 'undefined' && DB.aj && DB.aj.lang) || 'es'; return VX_NOM[u] || VX_NOM.es; }
 function vxLN(){ return vxUI()[VX_LEARN][0]; }  function vxGN(){ return vxUI()[vxG()][0]; }
 function vxLP(){ return vxUI()[VX_LEARN][1]; }  function vxGP(){ return vxUI()[vxG()][1]; }

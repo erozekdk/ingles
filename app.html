@@ -117,7 +117,7 @@ header:not(.listo) .grp,header:not(.listo) #bMenu,header:not(.listo) #bCurso,hea
 const MODULOS=[];
 function MODULO(m){ MODULOS.push(m); }
 window.MODS_ES=[]; function MODULO_ES(m){ MODS_ES.push(m); } window.MODS_FR=[]; function MODULO_FR(m){ MODS_FR.push(m); }
-const VOZ_APR=()=>(window.cursoAct&&cursoAct().learn==='es')?'esF':(window.cursoAct&&cursoAct().learn==='fr')?'frF':'gbF'; const FR_CURSO=()=>!!(window.cursoAct&&cursoAct().learn==='fr');
+const VOZ_APR=()=>(window.cursoAct&&cursoAct().learn==='es')?'esF':(window.cursoAct&&cursoAct().learn==='fr')?'frF':(window.cursoAct&&cursoAct().learn==='de')?'deF':'gbF'; const FR_CURSO=()=>!!(window.cursoAct&&cursoAct().learn==='fr');
 const ES_CURSO=()=>!!(window.cursoAct&&cursoAct().learn==='es');
 /* Voces (alias → voz neuronal de Microsoft usada por generar_audios.py) */
 const VOCES={gbF:'Sonia (británica)',gbM:'Ryan (británico)',gbF2:'Libby (británica)',gbM2:'Thomas (británico)',usF:'Jenny (americana)',usM:'Guy (americano)',ieF:'Emily (irlandesa)',ieM:'Connor (irlandés)',auF:'Natasha (australiana)',auM:'William (australiano)',esF:'Elvira (española)',esM:'Álvaro (español)'};
@@ -184,20 +184,20 @@ function llenarPerfiles(){
 const faltan=new Set(); let audioActual=null, vozAviso=false;
 function lineaId(base,i){ return base+'_'+String(i+1).padStart(2,'0'); }
 function vozNavegador(alias){
-  const vs=speechSynthesis.getVoices(); const lang=({gb:'en-GB',us:'en-US',ie:'en-IE',au:'en-AU',es:'es-ES',fr:'fr-FR'})[String(alias).slice(0,2)]||'en-GB';
+  const vs=speechSynthesis.getVoices(); const lang=({gb:'en-GB',us:'en-US',ie:'en-IE',au:'en-AU',es:'es-ES',fr:'fr-FR',de:'de-DE',it:'it-IT'})[String(alias).slice(0,2)]||'en-GB';
   const fem=/F/.test(alias);
   const cand=vs.filter(v=>v.lang&&v.lang.replace('_','-').startsWith(lang));
   const pool=cand.length?cand:vs.filter(v=>v.lang&&v.lang.slice(0,2).toLowerCase()===lang.slice(0,2));
   const nat=pool.filter(v=>/natural|online|neural|premium|enhanced/i.test(v.name));
   const p2=nat.length?nat:pool;
-  const g=p2.filter(v=>fem? /female|woman|sonia|libby|jenny|aria|emily|natasha|samantha|susan|hazel|kate|serena|elvira|helena|laura|lucia|monica|paulina|denise|julie|hortense|sylvie|amelie|brigitte|eloise|vivienne/i.test(v.name) : /male|man|ryan|thomas|guy|connor|william|daniel|george|arthur|henri|claude|paul|remy|antoine|fabrice|thierry/i.test(v.name) && !/female/i.test(v.name));
+  const g=p2.filter(v=>fem? /female|woman|sonia|libby|jenny|aria|emily|natasha|samantha|susan|hazel|kate|serena|elvira|helena|laura|lucia|monica|paulina|denise|julie|hortense|sylvie|amelie|brigitte|eloise|vivienne|katja|hedda|vicki|petra|marlene|anna|elsa|isabella|fiamma|cosima/i.test(v.name) : /male|man|ryan|thomas|guy|connor|william|daniel|george|arthur|henri|claude|paul|remy|antoine|fabrice|thierry|conrad|stefan|hans|killian|florian|diego|cosimo|lucas/i.test(v.name) && !/female/i.test(v.name));
   return (g[0]||p2[0]||null);
 }
 function hayVozEn(){ if(!('speechSynthesis' in window)) return false; const vs=speechSynthesis.getVoices(); return !vs.length||vs.some(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith(ES_CURSO()?'es':'en')); }
 function hablarNavegador(text,alias,rate){
   return new Promise(res=>{
-    if(!('speechSynthesis' in window)||(!/^(es|fr)/.test(String(alias))&&!hayVozEn())){ res(); return; }
-    const u=new SpeechSynthesisUtterance(text); const v=vozNavegador(alias); if(v){u.voice=v;u.lang=v.lang;} else u.lang=String(alias).startsWith('es')?'es-ES':String(alias).startsWith('fr')?'fr-FR':'en-GB';
+    if(!('speechSynthesis' in window)||(!/^(es|fr|de|it)/.test(String(alias))&&!hayVozEn())){ res(); return; }
+    const u=new SpeechSynthesisUtterance(text); const v=vozNavegador(alias); if(v){u.voice=v;u.lang=v.lang;} else u.lang=String(alias).startsWith('es')?'es-ES':String(alias).startsWith('fr')?'fr-FR':String(alias).startsWith('de')?'de-DE':String(alias).startsWith('it')?'it-IT':'en-GB';
     u.rate=rate||1; u.onend=res; u.onerror=res; speechSynthesis.speak(u);
     if(!vozAviso){ vozAviso=true; const a=$('#avisoVoz'); if(a) a.classList.remove('oculto'); }
   });
@@ -827,9 +827,11 @@ function avisoMismoIdioma(){
   const T={
     es:{t:'Elige otro idioma de interfaz',p:'Has elegido español como idioma de la interfaz y también como idioma a aprender. Para estudiar español, elige otro idioma de interfaz (por ejemplo inglés o francés), o elige otro curso.',n:{en:'Interfaz en inglés',fr:'Interfaz en francés'}},
     en:{t:'Choose a different interface language',p:'You chose English as the interface language and also as the language to learn. To study English, choose a different interface language (for example Spanish or French), or choose another course.',n:{es:'Interface in Spanish',fr:'Interface in French'}},
-    fr:{t:"Choisis une autre langue d'interface",p:"Tu as choisi le français comme langue de l'interface et aussi comme langue à apprendre. Pour étudier le français, choisis une autre langue d'interface (par exemple l'espagnol ou l'anglais), ou choisis un autre cours.",n:{es:'Interface en espagnol',en:'Interface en anglais'}}}[U];
+    fr:{t:"Choisis une autre langue d'interface",p:"Tu as choisi le français comme langue de l'interface et aussi comme langue à apprendre. Pour étudier le français, choisis une autre langue d'interface (par exemple l'espagnol ou l'anglais), ou choisis un autre cours.",n:{es:'Interface en espagnol',en:'Interface en anglais'}},
+    de:{t:'Wähle eine andere Oberflächensprache',p:'Du hast Deutsch als Sprache der Oberfläche und auch als Lernsprache gewählt. Um Deutsch zu lernen, wähle eine andere Oberflächensprache (zum Beispiel Spanisch oder Englisch) oder einen anderen Kurs.',n:{es:'Oberfläche auf Spanisch',en:'Oberfläche auf Englisch',fr:'Oberfläche auf Französisch'}},
+    it:{t:'Scegli un’altra lingua per l’interfaccia',p:'Hai scelto l’italiano come lingua dell’interfaccia e anche come lingua da imparare. Per studiare l’italiano, scegli un’altra lingua per l’interfaccia (per esempio spagnolo o inglese) o scegli un altro corso.',n:{es:'Interfaccia in spagnolo',en:'Interfaccia in inglese',fr:'Interfaccia in francese'}}}[U];
   if(!T) return;
-  const flags={es:'🇪🇸',en:'🇬🇧',fr:'🇫🇷'}, h=document.querySelector('header'), top=h?Math.ceil(h.getBoundingClientRect().bottom):60;
+  const flags={es:'🇪🇸',en:'🇬🇧',fr:'🇫🇷',de:'🇩🇪',it:'🇮🇹'}, h=document.querySelector('header'), top=h?Math.ceil(h.getBoundingClientRect().bottom):60;
   const d=document.createElement('div'); d.id='avisoIdioma'; d.setAttribute('role','alertdialog');
   d.style.cssText='position:fixed;left:0;right:0;bottom:0;top:'+top+'px;z-index:9000;background:rgba(5,8,25,.97);display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto';
   d.innerHTML='<div class="card" style="max-width:34rem;text-align:center"><h2 style="margin-top:0">⚠️ '+T.t+'</h2><p style="font-size:1.15em;line-height:1.5">'+T.p+'</p><div class="botones" style="justify-content:center">'+Object.keys(T.n).map(k=>'<button class="pri" data-ui-lang="'+k+'">'+flags[k]+' '+T.n[k]+'</button>').join('')+'</div></div>';
@@ -837,8 +839,8 @@ function avisoMismoIdioma(){
   d.querySelectorAll('[data-ui-lang]').forEach(b=>b.onclick=()=>{ DB.aj.langManual=1; if(window.cambiarIdiomaUI) cambiarIdiomaUI(b.dataset.uiLang); });
 }
 
-(function(){ const ESC=ES_CURSO(); const FRC=!!(window.cursoAct&&cursoAct().learn==='fr'); const _ul=(DB.aj&&DB.aj.lang)||'es'; const L=((typeof LISTA_DATOS!=='undefined')?LISTA_DATOS:[]).concat(ESC&&typeof LISTA_ES!=='undefined'?LISTA_ES:[]).concat(FRC&&typeof LISTA_FR!=='undefined'?LISTA_FR:[]).concat(!ESC&&typeof LISTA_TABLA!=='undefined'?LISTA_TABLA:[]).concat((FRC||(window.CONT_LANGS&&CONT_LANGS.indexOf(_ul)>=0))?['../contenido/'+(FRC?'fr':_ul)+'.js']:[]).concat(FRC?['../contenido/fren.js']:[]).concat(_ul==='fr'?['../contenido/frx.js']:[]).concat((_ul==='de'||_ul==='it')?['../contenido/x_'+_ul+'.js','../contenido/g_'+_ul+'.js','../contenido/e_'+_ul+'.js'].concat(ESC?['../contenido/ex_'+_ul+'.js']:[]).concat(FRC?['../contenido/fx_'+_ul+'.js']:[]):[]); let pend=L.length; if(!pend) return iniciar();
-  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ if(FRC&&window.vxInvertirFr) vxInvertirFr(); if(!ESC&&!FRC&&window.vxAplicarTabla) vxAplicarTabla('en'); if(!ESC&&!FRC&&window.aplicarContenidoUI) aplicarContenidoUI('pre'); if(ESC){ MODULOS.length=0; MODS_ES.forEach(m=>MODULOS.push(m)); if(window.vxInvertir&&VX_LEARN!=='es') vxInvertir(); if(window.aplicarContenidoES) aplicarContenidoES(); } else if(FRC){ MODULOS.length=0; MODS_FR.forEach(m=>MODULOS.push(m)); if(window.aplicarFrEn) aplicarFrEn(); } else if(window.ampliarGramaticas) ampliarGramaticas(); if(window.crearEscaleras) crearEscaleras(); if(window.crearReconstruir) crearReconstruir(); if(FRC&&window.aplicarFrEn) aplicarFrEn(); if(!ESC&&!FRC&&window.crearSonidos) crearSonidos(); if(!ESC&&!FRC&&window.aplicarContenidoUI) aplicarContenidoUI('post'); const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
+(function(){ const ESC=ES_CURSO(); const FRC=!!(window.cursoAct&&cursoAct().learn==='fr'); const DEC=!!(window.cursoAct&&cursoAct().learn==='de'); const _ul=(DB.aj&&DB.aj.lang)||'es'; const L=((typeof LISTA_DATOS!=='undefined')?LISTA_DATOS:[]).concat(ESC&&typeof LISTA_ES!=='undefined'?LISTA_ES:[]).concat(FRC&&typeof LISTA_FR!=='undefined'?LISTA_FR:[]).concat(!ESC&&typeof LISTA_TABLA!=='undefined'?LISTA_TABLA:[]).concat((FRC||(window.CONT_LANGS&&CONT_LANGS.indexOf(_ul)>=0))?['../contenido/'+(FRC?'fr':_ul)+'.js']:[]).concat(FRC?['../contenido/fren.js']:[]).concat(_ul==='fr'?['../contenido/frx.js']:[]).concat((_ul==='de'||_ul==='it')?['../contenido/x_'+_ul+'.js','../contenido/g_'+_ul+'.js','../contenido/e_'+_ul+'.js'].concat(ESC?['../contenido/ex_'+_ul+'.js']:[]).concat(FRC?['../contenido/fx_'+_ul+'.js']:[]):[]).concat(DEC?['../contenido/de_vocab.js']:[]); let pend=L.length; if(!pend) return iniciar();
+  L.forEach(f=>{ const s=document.createElement('script'); s.src='datos/'+f; s.onload=s.onerror=()=>{ if(--pend===0){ if(FRC&&window.vxInvertirFr) vxInvertirFr(); if(DEC&&window.vxAplicarTabla) vxAplicarTabla('de'); if(!ESC&&!FRC&&!DEC&&window.vxAplicarTabla) vxAplicarTabla('en'); if(!ESC&&!FRC&&!DEC&&window.aplicarContenidoUI) aplicarContenidoUI('pre'); if(ESC){ MODULOS.length=0; MODS_ES.forEach(m=>MODULOS.push(m)); if(window.vxInvertir&&VX_LEARN!=='es') vxInvertir(); if(window.aplicarContenidoES) aplicarContenidoES(); } else if(FRC){ MODULOS.length=0; MODS_FR.forEach(m=>MODULOS.push(m)); if(window.aplicarFrEn) aplicarFrEn(); } else if(DEC){ MODULOS.length=0; } else if(window.ampliarGramaticas) ampliarGramaticas(); if(window.crearEscaleras) crearEscaleras(); if(window.crearReconstruir) crearReconstruir(); if(FRC&&window.aplicarFrEn) aplicarFrEn(); if(!ESC&&!FRC&&!DEC&&window.crearSonidos) crearSonidos(); if(!ESC&&!FRC&&!DEC&&window.aplicarContenidoUI) aplicarContenidoUI('post'); const ord=['TEST','A1','A2','B1','B2','C1','C2']; MODULOS.sort((a,b)=>ord.indexOf(a.nivel)-ord.indexOf(b.nivel)||(a.orden||0)-(b.orden||0)); iniciar(); } }; document.body.appendChild(s); }); })();
 </script>
 </body>
 </html>
